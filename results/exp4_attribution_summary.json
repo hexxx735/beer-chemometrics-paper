@@ -1,0 +1,82 @@
+{
+  "semisynthetic": [
+    {
+      "method": "1. Marginal Spearman",
+      "node_TPR@5": 0.14000000000000004,
+      "node_Prec@3": 0.15555555555555553,
+      "module_Prec@3": 0.19999999999999998,
+      "module_FDR@3": 0.8000000000000002
+    },
+    {
+      "method": "2. Plain Ridge (Paper Baseline)",
+      "node_TPR@5": 0.52,
+      "node_Prec@3": 0.5888888888888889,
+      "module_Prec@3": 0.6333333333333333,
+      "module_FDR@3": 0.36666666666666675
+    },
+    {
+      "method": "3. ExtraTrees Importance",
+      "node_TPR@5": 0.4266666666666667,
+      "node_Prec@3": 0.5111111111111111,
+      "module_Prec@3": 0.5666666666666665,
+      "module_FDR@3": 0.43333333333333346
+    },
+    {
+      "method": "4. Deconfounded Ridge (DML only)",
+      "node_TPR@5": 0.8266666666666668,
+      "node_Prec@3": 0.9666666666666667,
+      "module_Prec@3": 0.9666666666666667,
+      "module_FDR@3": 0.03333333333333333
+    },
+    {
+      "method": "5. Proposed: Deconfounded Graph-Grouped Stability",
+      "node_TPR@5": 0.7733333333333335,
+      "node_Prec@3": 0.9666666666666667,
+      "module_Prec@3": 0.9555555555555556,
+      "module_FDR@3": 0.044444444444444446
+    }
+  ],
+  "real_beer": {
+    "n_nodes": 225,
+    "n_modules": 171,
+    "plain_node_stability": {
+      "mean_top3_pi": 0.5221666666666666,
+      "slots_ge_0.6": 45,
+      "slots_ge_0.7": 35,
+      "slots_ge_0.8": 24,
+      "targets_with_ge1_stable0.6": 27
+    },
+    "plain_module_stability": {
+      "mean_top3_pi": 0.54675,
+      "slots_ge_0.6": 54,
+      "slots_ge_0.7": 42,
+      "slots_ge_0.8": 30,
+      "targets_with_ge1_stable0.6": 29
+    },
+    "deconf_graph_node_stability": {
+      "mean_top3_pi": 0.3521666666666666,
+      "slots_ge_0.6": 12,
+      "slots_ge_0.7": 9,
+      "slots_ge_0.8": 6,
+      "targets_with_ge1_stable0.6": 11
+    },
+    "deconf_graph_module_stability": {
+      "mean_top3_pi": 0.3671666666666667,
+      "slots_ge_0.6": 14,
+      "slots_ge_0.7": 9,
+      "slots_ge_0.8": 7,
+      "targets_with_ge1_stable0.6": 11
+    },
+    "cross_method_jaccard": {
+      "plain_vs_ET_node": 0.484,
+      "plain_vs_ET_module": 0.51,
+      "deconfGraph_vs_ET_node": 0.306,
+      "deconfGraph_vs_ET_module": 0.34
+    },
+    "driver_taxonomy_counts": {
+      "Style-Confounded Marker": 41,
+      "Style-Invariant Direct Driver": 13,
+      "Within-Style Masked Driver": 1
+    }
+  }
+}

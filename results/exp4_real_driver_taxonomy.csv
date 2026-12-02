@@ -1,0 +1,56 @@
+sensory,module_id,module_size,rep_compound,short_name,origin,pi_raw_mod,pi_deconf_mod,pi_shift,category
+A_malt_cara,23,1,GFS,Sugars,Malt,0.7375,0.5875,-0.15000000000000002,Style-Confounded Marker
+body,5,6,glycerol,Glycerol,Yeast,0.925,0.5875,-0.3375,Style-Confounded Marker
+F_hops_all,20,1,iron,Iron,Others,0.6125,0.575,-0.03750000000000009,Style-Confounded Marker
+F_malt_burn,21,1,pH,pH,Others,0.9875,0.5625,-0.42500000000000004,Style-Confounded Marker
+A_malt_cara,17,2,color.EBC.,Color,Malt,1.0,0.5375,-0.4625,Style-Confounded Marker
+A_malt_all,17,2,color.EBC.,Color,Malt,1.0,0.5,-0.5,Style-Confounded Marker
+A_esters_all,0,1,acetaldehyde,Acetaldehyde,Yeast,0.775,0.5,-0.275,Style-Confounded Marker
+co2,5,6,ethyl_octanoate,Ethyl octanoate,Yeast,0.9875,0.4875,-0.5,Style-Confounded Marker
+coriander,42,6,x.methyl.1.octanol,X-methyl-1-octanol,Yeast,0.7,0.475,-0.22499999999999998,Style-Confounded Marker
+A_malt_burn,21,1,pH,pH,Others,0.85,0.4625,-0.38749999999999996,Style-Confounded Marker
+A_malt_all,21,1,pH,pH,Others,0.9375,0.4125,-0.525,Style-Confounded Marker
+co2,42,6,X3.methyl.2.hexanol,3-methyl-2-hexanol,Yeast,0.85,0.4,-0.44999999999999996,Style-Confounded Marker
+body,0,1,acetaldehyde,Acetaldehyde,Yeast,0.6625,0.375,-0.2875,Style-Confounded Marker
+F_esters_all,0,1,acetaldehyde,Acetaldehyde,Yeast,0.7125,0.35,-0.36250000000000004,Style-Confounded Marker
+bitternes,88,1,cis.dihydro.beta.terpineol,Cis-dihydro-Î²-terpineol,Hops,0.6,0.35,-0.25,Style-Confounded Marker
+lactic,21,1,pH,pH,Others,0.9375,0.35,-0.5875,Style-Confounded Marker
+aftertaste,5,6,ethyl_octanoate,Ethyl octanoate,Yeast,0.8625,0.35,-0.5125000000000001,Style-Confounded Marker
+A_malt_burn,17,2,protein.g.L.,Protein,Others,0.95,0.275,-0.6749999999999999,Style-Confounded Marker
+F_hops_noble,20,1,iron,Iron,Others,0.7,0.275,-0.42499999999999993,Style-Confounded Marker
+F_malt_all,17,2,color.EBC.,Color,Malt,1.0,0.25,-0.75,Style-Confounded Marker
+aftertaste,4,2,ethyl_isovalerate,Ethyl 3-methylbutyrate,Others,0.725,0.2375,-0.4875,Style-Confounded Marker
+acidity,19,1,lactic_acid.mg.L.,Lactic acid,Wild flora,1.0,0.225,-0.775,Style-Confounded Marker
+t2n,86,15,X2.butyloctanoate,2-butyl octanoate,Yeast,0.6875,0.2,-0.4875,Style-Confounded Marker
+F_hops_all,88,1,cis.dihydro.beta.terpineol,Cis-dihydro-Î²-terpineol,Hops,0.875,0.1875,-0.6875,Style-Confounded Marker
+F_malt_all,0,1,acetaldehyde,Acetaldehyde,Yeast,0.6125,0.175,-0.43750000000000006,Style-Confounded Marker
+F_hops_noble,5,6,ethyl_octanoate,Ethyl octanoate,Yeast,0.6625,0.175,-0.4875,Style-Confounded Marker
+F_malt_cara,17,2,color.EBC.,Color,Malt,1.0,0.1625,-0.8375,Style-Confounded Marker
+F_malt_burn,17,2,color.EBC.,Color,Malt,1.0,0.1625,-0.8375,Style-Confounded Marker
+body,42,6,X3.methyl.2.hexanol,3-methyl-2-hexanol,Yeast,0.65,0.1625,-0.48750000000000004,Style-Confounded Marker
+A_hops_noble,5,6,ethyl_octanoate,Ethyl octanoate,Yeast,0.85,0.1375,-0.7124999999999999,Style-Confounded Marker
+acidity,21,1,pH,pH,Others,0.9,0.1375,-0.7625,Style-Confounded Marker
+acetic,19,1,lactic_acid.mg.L.,Lactic acid,Wild flora,0.9875,0.1125,-0.875,Style-Confounded Marker
+sweetness,17,2,protein.g.L.,Protein,Others,0.65,0.1,-0.55,Style-Confounded Marker
+dms,17,2,color.EBC.,Color,Malt,0.925,0.1,-0.8250000000000001,Style-Confounded Marker
+F_esters_all,17,2,protein.g.L.,Protein,Others,0.7375,0.075,-0.6625000000000001,Style-Confounded Marker
+t2n,133,1,germacrene.D,Germacrene D,Hops,0.6625,0.0625,-0.6,Style-Confounded Marker
+lactic,19,1,lactic_acid.mg.L.,Lactic acid,Wild flora,0.9875,0.05,-0.9375,Style-Confounded Marker
+acetic,21,1,pH,pH,Others,0.825,0.0125,-0.8125,Style-Confounded Marker
+A_malt_bread,17,2,color.EBC.,Color,Malt,0.725,0.0,-0.725,Style-Confounded Marker
+F_malt_bread,17,2,protein.g.L.,Protein,Others,0.675,0.0,-0.675,Style-Confounded Marker
+overall,5,6,ethyl_hexanoate,Ethyl hexanoate,Yeast,0.6375,0.0,-0.6375,Style-Confounded Marker
+sweetness,23,1,GFS,Sugars,Malt,1.0,1.0,0.0,Style-Invariant Direct Driver
+X4vg,13,1,X4VG,4-vinylguaiacol,Yeast,1.0,1.0,0.0,Style-Invariant Direct Driver
+F_malt_cara,23,1,GFS,Sugars,Malt,0.8125,0.9625,0.15000000000000002,Style-Invariant Direct Driver
+alcohol,5,6,ethyl_octanoate,Ethyl octanoate,Yeast,1.0,0.9625,-0.03749999999999998,Style-Invariant Direct Driver
+bitternes,5,6,ethyl_decanoate,Ethyl decanoate,Yeast,0.925,0.9125,-0.012500000000000067,Style-Invariant Direct Driver
+metallic,20,1,iron,Iron,Others,0.6375,0.85,0.21250000000000002,Style-Invariant Direct Driver
+orange,94,1,X1.alpha.terpineol,Î±-terpineol,Hops,0.775,0.8375,0.0625,Style-Invariant Direct Driver
+alcohol,0,1,acetaldehyde,Acetaldehyde,Yeast,0.7875,0.725,-0.0625,Style-Invariant Direct Driver
+F_malt_all,21,1,pH,pH,Others,0.975,0.6625,-0.3125,Style-Invariant Direct Driver
+bitternes,20,1,iron,Iron,Others,0.7625,0.65,-0.11249999999999993,Style-Invariant Direct Driver
+acetic,15,1,acetic_acid.g.L.,Acetic acid,Wild flora,0.7875,0.65,-0.13749999999999996,Style-Invariant Direct Driver
+acidity,15,1,acetic_acid.g.L.,Acetic acid,Wild flora,0.8375,0.625,-0.21250000000000002,Style-Invariant Direct Driver
+alcohol,42,6,X3.methyl.2.hexanol,3-methyl-2-hexanol,Yeast,0.8,0.6,-0.20000000000000007,Style-Invariant Direct Driver
+overall,25,1,unfermentables,Unfermentables,Malt,0.5875,0.7625,0.17499999999999993,Within-Style Masked Driver

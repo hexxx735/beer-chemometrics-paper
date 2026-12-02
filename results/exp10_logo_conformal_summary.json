@@ -1,0 +1,494 @@
+{
+  "summary": [
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "90%",
+      "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
+      "sample_cov": 0.8947200000000003,
+      "macro_group_cov": 0.8858484780892922,
+      "worst25pct_group_cov": 0.8272333333333334,
+      "mean_width": 1.411312447961096
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "90%",
+      "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
+      "sample_cov": 0.9323199999999999,
+      "macro_group_cov": 0.9301145987347902,
+      "worst25pct_group_cov": 0.8953071895424836,
+      "mean_width": 1.818946978319076
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "90%",
+      "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
+      "sample_cov": 0.96264,
+      "macro_group_cov": 0.9717332236936773,
+      "worst25pct_group_cov": 0.9323937833197796,
+      "mean_width": 2.7090626910204167
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "90%",
+      "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
+      "sample_cov": 0.90192,
+      "macro_group_cov": 0.8935291374573331,
+      "worst25pct_group_cov": 0.837,
+      "mean_width": 1.4564834607646882
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "90%",
+      "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
+      "sample_cov": 0.93736,
+      "macro_group_cov": 0.9347382317335741,
+      "worst25pct_group_cov": 0.8995320261437909,
+      "mean_width": 1.8716460436600428
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "80%",
+      "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
+      "sample_cov": 0.7859200000000001,
+      "macro_group_cov": 0.7739695102111006,
+      "worst25pct_group_cov": 0.6801999999999999,
+      "mean_width": 1.0056729624417726
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "80%",
+      "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
+      "sample_cov": 0.8564000000000002,
+      "macro_group_cov": 0.8560687724624675,
+      "worst25pct_group_cov": 0.7950888888888888,
+      "mean_width": 1.3053194006298765
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "80%",
+      "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
+      "sample_cov": 0.8606399999999998,
+      "macro_group_cov": 0.8693915613740525,
+      "worst25pct_group_cov": 0.8000840336134452,
+      "mean_width": 1.2541927955341348
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "80%",
+      "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
+      "sample_cov": 0.8039200000000001,
+      "macro_group_cov": 0.7907239022501659,
+      "worst25pct_group_cov": 0.7023104575163398,
+      "mean_width": 1.0498464787093116
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "nominal": "80%",
+      "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
+      "sample_cov": 0.8684000000000001,
+      "macro_group_cov": 0.8674705115337772,
+      "worst25pct_group_cov": 0.8074862745098039,
+      "mean_width": 1.3606112686645295
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "90%",
+      "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
+      "sample_cov": 0.879120879120879,
+      "macro_group_cov": 0.8715782217787122,
+      "worst25pct_group_cov": 0.7880952380952381,
+      "mean_width": 2.6819567612952815
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "90%",
+      "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
+      "sample_cov": 0.9353338968723585,
+      "macro_group_cov": 0.9379377466742702,
+      "worst25pct_group_cov": 0.9202380952380952,
+      "mean_width": 3.888152595563574
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "90%",
+      "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
+      "sample_cov": 0.9530853761622993,
+      "macro_group_cov": 0.9538443007585151,
+      "worst25pct_group_cov": 0.9130952380952381,
+      "mean_width": 5.589933869364187
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "90%",
+      "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
+      "sample_cov": 0.9002535925612849,
+      "macro_group_cov": 0.8922366571248684,
+      "worst25pct_group_cov": 0.8119047619047619,
+      "mean_width": 2.9551841119258055
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "90%",
+      "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
+      "sample_cov": 0.9492814877430261,
+      "macro_group_cov": 0.9519643538836496,
+      "worst25pct_group_cov": 0.9273809523809524,
+      "mean_width": 4.290346490689709
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "80%",
+      "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
+      "sample_cov": 0.7641589180050719,
+      "macro_group_cov": 0.7552147738239334,
+      "worst25pct_group_cov": 0.6702380952380952,
+      "mean_width": 1.9324077408150555
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "80%",
+      "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
+      "sample_cov": 0.8696816004508312,
+      "macro_group_cov": 0.8733167722160079,
+      "worst25pct_group_cov": 0.8504464285714286,
+      "mean_width": 2.817708097603824
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "80%",
+      "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
+      "sample_cov": 0.8440405748098058,
+      "macro_group_cov": 0.8368475487869489,
+      "worst25pct_group_cov": 0.7511904761904762,
+      "mean_width": 2.4294112005891964
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "80%",
+      "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
+      "sample_cov": 0.8067061143984221,
+      "macro_group_cov": 0.800389967016867,
+      "worst25pct_group_cov": 0.7047619047619048,
+      "mean_width": 2.1474288399326786
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "nominal": "80%",
+      "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
+      "sample_cov": 0.8977176669484362,
+      "macro_group_cov": 0.9016276522186294,
+      "worst25pct_group_cov": 0.8714285714285714,
+      "mean_width": 3.1483044121529584
+    }
+  ],
+  "per_group_90": [
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Amber",
+      "n_group": 12,
+      "mean_mahal_ratio": 1.5408541957055766,
+      "std_iid_cov90": 0.915,
+      "mahal_scaled_cov90": 0.9433333333333334,
+      "wcp_cov90": 0.9533333333333334,
+      "group_exch_cov90": 0.92,
+      "combined_cov90": 0.9466666666666667
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Blond",
+      "n_group": 31,
+      "mean_mahal_ratio": 1.458485712143485,
+      "std_iid_cov90": 0.9187096774193548,
+      "mahal_scaled_cov90": 0.9509677419354838,
+      "wcp_cov90": 0.9458064516129032,
+      "group_exch_cov90": 0.9270967741935484,
+      "combined_cov90": 0.9548387096774194
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Brett/cofermented",
+      "n_group": 6,
+      "mean_mahal_ratio": 1.6514327822055723,
+      "std_iid_cov90": 0.8966666666666666,
+      "mahal_scaled_cov90": 0.92,
+      "wcp_cov90": 0.9966666666666667,
+      "group_exch_cov90": 0.9066666666666666,
+      "combined_cov90": 0.9233333333333333
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Brown",
+      "n_group": 12,
+      "mean_mahal_ratio": 1.2042609555144905,
+      "std_iid_cov90": 0.955,
+      "mahal_scaled_cov90": 0.96,
+      "wcp_cov90": 0.9766666666666667,
+      "group_exch_cov90": 0.955,
+      "combined_cov90": 0.9666666666666667
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Brut",
+      "n_group": 4,
+      "mean_mahal_ratio": 2.277442035640746,
+      "std_iid_cov90": 0.755,
+      "mahal_scaled_cov90": 0.89,
+      "wcp_cov90": 0.975,
+      "group_exch_cov90": 0.755,
+      "combined_cov90": 0.89
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Christmas",
+      "n_group": 9,
+      "mean_mahal_ratio": 1.3849689959240552,
+      "std_iid_cov90": 0.8688888888888889,
+      "mahal_scaled_cov90": 0.8911111111111111,
+      "wcp_cov90": 0.9244444444444444,
+      "group_exch_cov90": 0.8733333333333333,
+      "combined_cov90": 0.9044444444444445
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Dubbel",
+      "n_group": 10,
+      "mean_mahal_ratio": 1.1186834949855486,
+      "std_iid_cov90": 0.926,
+      "mahal_scaled_cov90": 0.936,
+      "wcp_cov90": 0.97,
+      "group_exch_cov90": 0.942,
+      "combined_cov90": 0.946
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Faro",
+      "n_group": 3,
+      "mean_mahal_ratio": 1.6568811386060347,
+      "std_iid_cov90": 0.8733333333333333,
+      "mahal_scaled_cov90": 0.9066666666666666,
+      "wcp_cov90": 0.9866666666666667,
+      "group_exch_cov90": 0.88,
+      "combined_cov90": 0.9066666666666666
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Flanders old brown",
+      "n_group": 5,
+      "mean_mahal_ratio": 1.346544755030087,
+      "std_iid_cov90": 0.88,
+      "mahal_scaled_cov90": 0.916,
+      "wcp_cov90": 0.996,
+      "group_exch_cov90": 0.892,
+      "combined_cov90": 0.92
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Fruitbeer",
+      "n_group": 8,
+      "mean_mahal_ratio": 2.2679156322311873,
+      "std_iid_cov90": 0.8425,
+      "mahal_scaled_cov90": 0.9375,
+      "wcp_cov90": 0.995,
+      "group_exch_cov90": 0.8625,
+      "combined_cov90": 0.9425
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Hoppy",
+      "n_group": 17,
+      "mean_mahal_ratio": 1.43523079210658,
+      "std_iid_cov90": 0.8588235294117647,
+      "mahal_scaled_cov90": 0.8976470588235295,
+      "wcp_cov90": 0.9423529411764706,
+      "group_exch_cov90": 0.8623529411764705,
+      "combined_cov90": 0.9058823529411765
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Kriek",
+      "n_group": 10,
+      "mean_mahal_ratio": 2.2553449352086155,
+      "std_iid_cov90": 0.844,
+      "mahal_scaled_cov90": 0.936,
+      "wcp_cov90": 1.0,
+      "group_exch_cov90": 0.86,
+      "combined_cov90": 0.954
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Lambic",
+      "n_group": 11,
+      "mean_mahal_ratio": 1.5069045082828674,
+      "std_iid_cov90": 0.92,
+      "mahal_scaled_cov90": 0.9418181818181818,
+      "wcp_cov90": 0.9872727272727273,
+      "group_exch_cov90": 0.9163636363636364,
+      "combined_cov90": 0.9436363636363636
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Low/No alcohol",
+      "n_group": 8,
+      "mean_mahal_ratio": 3.6621708505333577,
+      "std_iid_cov90": 0.8525,
+      "mahal_scaled_cov90": 0.985,
+      "wcp_cov90": 0.9925,
+      "group_exch_cov90": 0.86,
+      "combined_cov90": 0.9825
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Pils/Lager",
+      "n_group": 11,
+      "mean_mahal_ratio": 1.3898983520656079,
+      "std_iid_cov90": 0.9636363636363636,
+      "mahal_scaled_cov90": 0.9745454545454545,
+      "wcp_cov90": 0.9963636363636363,
+      "group_exch_cov90": 0.9672727272727273,
+      "combined_cov90": 0.9745454545454545
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Saison",
+      "n_group": 10,
+      "mean_mahal_ratio": 1.332561710255505,
+      "std_iid_cov90": 0.882,
+      "mahal_scaled_cov90": 0.914,
+      "wcp_cov90": 0.964,
+      "group_exch_cov90": 0.888,
+      "combined_cov90": 0.924
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Scotch",
+      "n_group": 5,
+      "mean_mahal_ratio": 1.6500148406511679,
+      "std_iid_cov90": 0.848,
+      "mahal_scaled_cov90": 0.908,
+      "wcp_cov90": 0.984,
+      "group_exch_cov90": 0.86,
+      "combined_cov90": 0.904
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Stout/Porter",
+      "n_group": 13,
+      "mean_mahal_ratio": 1.7133174811403105,
+      "std_iid_cov90": 0.8738461538461538,
+      "mahal_scaled_cov90": 0.9261538461538461,
+      "wcp_cov90": 0.9676923076923077,
+      "group_exch_cov90": 0.8907692307692308,
+      "combined_cov90": 0.9338461538461539
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Strong ale",
+      "n_group": 18,
+      "mean_mahal_ratio": 1.3731974297564495,
+      "std_iid_cov90": 0.8466666666666667,
+      "mahal_scaled_cov90": 0.8911111111111111,
+      "wcp_cov90": 0.9122222222222223,
+      "group_exch_cov90": 0.85,
+      "combined_cov90": 0.8933333333333333
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Tripel",
+      "n_group": 28,
+      "mean_mahal_ratio": 1.2635549502043597,
+      "std_iid_cov90": 0.9128571428571428,
+      "mahal_scaled_cov90": 0.9271428571428572,
+      "wcp_cov90": 0.9371428571428572,
+      "group_exch_cov90": 0.9192857142857143,
+      "combined_cov90": 0.9321428571428572
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "West Flanders ale",
+      "n_group": 7,
+      "mean_mahal_ratio": 1.5537720496428198,
+      "std_iid_cov90": 0.9085714285714286,
+      "mahal_scaled_cov90": 0.9428571428571428,
+      "wcp_cov90": 0.98,
+      "group_exch_cov90": 0.92,
+      "combined_cov90": 0.9485714285714286
+    },
+    {
+      "dataset": "Belgian Beer LOGO (22 unseen styles)",
+      "group": "Wheat",
+      "n_group": 12,
+      "mean_mahal_ratio": 1.3943487419971188,
+      "std_iid_cov90": 0.9466666666666667,
+      "mahal_scaled_cov90": 0.9666666666666667,
+      "wcp_cov90": 0.995,
+      "group_exch_cov90": 0.95,
+      "combined_cov90": 0.9666666666666667
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Aliphatic_O",
+      "n_group": 92,
+      "mean_mahal_ratio": 1.6018266856048133,
+      "std_iid_cov90": 0.8980331262939959,
+      "mahal_scaled_cov90": 0.9347826086956522,
+      "wcp_cov90": 0.9265010351966874,
+      "group_exch_cov90": 0.9166666666666666,
+      "combined_cov90": 0.9503105590062112
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Aromatic_O",
+      "n_group": 64,
+      "mean_mahal_ratio": 1.298790300387288,
+      "std_iid_cov90": 0.9129464285714286,
+      "mahal_scaled_cov90": 0.9300595238095238,
+      "wcp_cov90": 0.9441964285714286,
+      "group_exch_cov90": 0.9375,
+      "combined_cov90": 0.9486607142857143
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Ester",
+      "n_group": 90,
+      "mean_mahal_ratio": 1.8015483682222124,
+      "std_iid_cov90": 0.8793650793650793,
+      "mahal_scaled_cov90": 0.9407407407407408,
+      "wcp_cov90": 0.9931216931216931,
+      "group_exch_cov90": 0.8989417989417989,
+      "combined_cov90": 0.9497354497354498
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Hydrocarbon_Other",
+      "n_group": 11,
+      "mean_mahal_ratio": 4.512908606086133,
+      "std_iid_cov90": 0.8787878787878788,
+      "mahal_scaled_cov90": 0.961038961038961,
+      "wcp_cov90": 0.974025974025974,
+      "group_exch_cov90": 0.8917748917748918,
+      "combined_cov90": 0.974025974025974
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Nitrogen",
+      "n_group": 41,
+      "mean_mahal_ratio": 1.844219620244419,
+      "std_iid_cov90": 0.8722415795586528,
+      "mahal_scaled_cov90": 0.9407665505226481,
+      "wcp_cov90": 0.9721254355400697,
+      "group_exch_cov90": 0.8966318234610917,
+      "combined_cov90": 0.9616724738675958
+    },
+    {
+      "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
+      "group": "Sulfur",
+      "n_group": 40,
+      "mean_mahal_ratio": 2.5930328167037513,
+      "std_iid_cov90": 0.7880952380952381,
+      "mahal_scaled_cov90": 0.9202380952380952,
+      "wcp_cov90": 0.9130952380952381,
+      "group_exch_cov90": 0.8119047619047619,
+      "combined_cov90": 0.9273809523809524
+    }
+  ]
+}

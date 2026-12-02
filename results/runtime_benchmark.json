@@ -1,0 +1,112 @@
+{
+  "platform": "Darwin arm64",
+  "cpu_count": 10,
+  "total_runtime_sec": 497.65,
+  "stages": [
+    {
+      "stage": "Exp 1",
+      "script": "src/exp1_stale_hops_proxy.py",
+      "description": "Beer stale_hops L1 proxy & Conformal UQ (5x5 CV)",
+      "runtime_sec": 39.61,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 2",
+      "script": "src/exp2_style_gate.py",
+      "description": "Beer 22-style calibrated gate & LAC sets (5x3 CV)",
+      "runtime_sec": 103.35,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 3",
+      "script": "src/exp3_dual_graph_ordinal_conformal.py",
+      "description": "Beer 50-target Dual-Graph + LOGO + Ordinal Cal.",
+      "runtime_sec": 19.88,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 4",
+      "script": "src/exp4_deconfounded_graph_attribution.py",
+      "description": "Beer linear oracle (30x) + DML module attribution",
+      "runtime_sec": 13.9,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 5",
+      "script": "src/exp5_sparse_conformal_counterfactual.py",
+      "description": "Beer SM-CSCE Pareto sweep (44 transfers x 6 budgets)",
+      "runtime_sec": 38.03,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 6",
+      "script": "src/exp6_ext_wine_quality.py",
+      "description": "UCI Wine Quality full 3-module benchmark (n=6,497)",
+      "runtime_sec": 68.8,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 7",
+      "script": "src/exp7_ext_dream_olfaction.py",
+      "description": "DREAM Olfaction full 4-part benchmark (n=338, p=206)",
+      "runtime_sec": 78.09,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 8",
+      "script": "src/exp8_nonlinear_oracle.py",
+      "description": "Nonlinear + synergy oracle across 3 benchmarks (90 trials)",
+      "runtime_sec": 14.43,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 9",
+      "script": "src/exp9_nested_cv_stacking.py",
+      "description": "Nested inner-CV adaptive stacking across 3 benchmarks",
+      "runtime_sec": 63.99,
+      "status": "PASS"
+    },
+    {
+      "stage": "Exp 10",
+      "script": "src/exp10_logo_weighted_conformal.py",
+      "description": "LOGO / LOCO shift-aware conformal UQ (5 schemes)",
+      "runtime_sec": 52.67,
+      "status": "PASS"
+    },
+    {
+      "stage": "Figs",
+      "script": "src/generate_graphical_abstract.py",
+      "description": "Fig. 1 framework architecture diagram (PDF + PNG)",
+      "runtime_sec": 1.01,
+      "status": "PASS"
+    },
+    {
+      "stage": "Figs",
+      "script": "src/generate_cils_graphical_abstract.py",
+      "description": "Standalone CILS Graphical Abstract (PNG + PDF)",
+      "runtime_sec": 0.5,
+      "status": "PASS"
+    },
+    {
+      "stage": "Figs",
+      "script": "src/generate_paper_figures.py",
+      "description": "Figs. 2-5 Beer primary multi-panel plots",
+      "runtime_sec": 1.61,
+      "status": "PASS"
+    },
+    {
+      "stage": "Figs",
+      "script": "src/generate_cross_dataset_figure.py",
+      "description": "Fig. 6 cross-dataset master figure + Table 1 CSV",
+      "runtime_sec": 0.96,
+      "status": "PASS"
+    },
+    {
+      "stage": "Figs",
+      "script": "src/generate_supp_figure.py",
+      "description": "Fig. S1 3-panel robustness diagnostics",
+      "runtime_sec": 0.84,
+      "status": "PASS"
+    }
+  ]
+}

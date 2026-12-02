@@ -1,0 +1,299 @@
+{
+  "pareto_table": [
+    {
+      "method": "0. Unedited Source (Pils/Lager)",
+      "mean_L0_edited": 0.0,
+      "style_top1_rate": 0.0,
+      "style_top3_rate": 0.18181818181818182,
+      "dual_gate_rate": 0.0,
+      "mean_P_target": 0.0016592620261104867,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": 0.0,
+      "mean_sensory_dist": 3.5029334677587842,
+      "mean_norm_mahal": 0.7905879026147276,
+      "mean_edit_L2_yj": 0.0
+    },
+    {
+      "method": "1. Paper Baseline: Dense Gaussian Copula (k=225)",
+      "mean_L0_edited": 209.86363636363637,
+      "style_top1_rate": 1.0,
+      "style_top3_rate": 1.0,
+      "dual_gate_rate": 1.0,
+      "mean_P_target": 0.8663194007140103,
+      "chem_violations": 0,
+      "stale_noninc_rate": 0.9318181818181818,
+      "mean_delta_stale": -0.10980316776443612,
+      "mean_sensory_dist": 0.9392541759187174,
+      "mean_norm_mahal": 1.2686460304226463,
+      "mean_edit_L2_yj": 18.728231727053878
+    },
+    {
+      "method": "2. Baseline: Dense Prototype Shift (k=225)",
+      "mean_L0_edited": 210.3409090909091,
+      "style_top1_rate": 1.0,
+      "style_top3_rate": 1.0,
+      "dual_gate_rate": 1.0,
+      "mean_P_target": 0.8857746174215791,
+      "chem_violations": 0,
+      "stale_noninc_rate": 0.7727272727272727,
+      "mean_delta_stale": -0.12524724239483476,
+      "mean_sensory_dist": 0.9645556584028216,
+      "mean_norm_mahal": 0.5671661093233288,
+      "mean_edit_L2_yj": 16.160071666185157
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=5)",
+      "mean_L0_edited": 4.5,
+      "style_top1_rate": 0.045454545454545456,
+      "style_top3_rate": 0.5227272727272727,
+      "dual_gate_rate": 0.0,
+      "mean_P_target": 0.06924689881128485,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.001171357421712442,
+      "mean_sensory_dist": 2.9667231380558516,
+      "mean_norm_mahal": 1.065105465848998,
+      "mean_edit_L2_yj": 6.73759064267421
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=10)",
+      "mean_L0_edited": 9.090909090909092,
+      "style_top1_rate": 0.18181818181818182,
+      "style_top3_rate": 0.7954545454545454,
+      "dual_gate_rate": 0.0,
+      "mean_P_target": 0.20519413964663313,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.0017541661350564523,
+      "mean_sensory_dist": 2.676026554752674,
+      "mean_norm_mahal": 1.213001816600337,
+      "mean_edit_L2_yj": 9.30000796126536
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=15)",
+      "mean_L0_edited": 14.022727272727273,
+      "style_top1_rate": 0.5227272727272727,
+      "style_top3_rate": 0.9318181818181818,
+      "dual_gate_rate": 0.0,
+      "mean_P_target": 0.39652888102376804,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.0026721470481292768,
+      "mean_sensory_dist": 2.389387340425886,
+      "mean_norm_mahal": 1.2512670482128396,
+      "mean_edit_L2_yj": 10.591197851731282
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=25)",
+      "mean_L0_edited": 24.0,
+      "style_top1_rate": 0.8636363636363636,
+      "style_top3_rate": 1.0,
+      "dual_gate_rate": 0.25,
+      "mean_P_target": 0.6288399048261645,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.008878459603610363,
+      "mean_sensory_dist": 1.98217008700289,
+      "mean_norm_mahal": 1.1919418304036846,
+      "mean_edit_L2_yj": 11.324354165454858
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=40)",
+      "mean_L0_edited": 38.88636363636363,
+      "style_top1_rate": 1.0,
+      "style_top3_rate": 1.0,
+      "dual_gate_rate": 0.6136363636363636,
+      "mean_P_target": 0.7438576402038923,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.022204279984262856,
+      "mean_sensory_dist": 1.6877619943768223,
+      "mean_norm_mahal": 1.0447719602869725,
+      "mean_edit_L2_yj": 11.523010337803434
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=225)",
+      "mean_L0_edited": 215.1818181818182,
+      "style_top1_rate": 1.0,
+      "style_top3_rate": 1.0,
+      "dual_gate_rate": 1.0,
+      "mean_P_target": 0.8255944571100193,
+      "chem_violations": 0,
+      "stale_noninc_rate": 1.0,
+      "mean_delta_stale": -0.12009175824509426,
+      "mean_sensory_dist": 1.3525542657705134,
+      "mean_norm_mahal": 0.4134177155908212,
+      "mean_edit_L2_yj": 12.604504723827402
+    }
+  ],
+  "conformal_q80_stale_margin": 0.3318315750082911,
+  "case_studies_k15": [
+    {
+      "source_beer": "124",
+      "target_style": "Tripel",
+      "P_target_before": 6.77256017785462e-05,
+      "P_target_after": 0.6725352155431742,
+      "stale_before": -0.2517193555831909,
+      "stale_after": -0.25371840596199036,
+      "n_edited": 15,
+      "top_edits": [
+        {
+          "compound": "ethyl_hexanoate",
+          "short_name": "Ethyl hexanoate",
+          "origin": "Yeast",
+          "before": -1.358972312,
+          "after": -0.14773639412014838,
+          "delta_raw": 1.2112359178798515,
+          "delta_z": 4.343900956094421
+        },
+        {
+          "compound": "ethyl_octanoate",
+          "short_name": "Ethyl octanoate",
+          "origin": "Yeast",
+          "before": -1.012534844,
+          "after": 0.11010170233999994,
+          "delta_raw": 1.1226365463399999,
+          "delta_z": 3.5587251634699775
+        },
+        {
+          "compound": "ethyl_acetate",
+          "short_name": "Ethyl acetate",
+          "origin": "Yeast",
+          "before": 0.949666111,
+          "after": 1.8082863067000003,
+          "delta_raw": 0.8586201957000004,
+          "delta_z": 3.5558383074065434
+        },
+        {
+          "compound": "glycerol",
+          "short_name": "Glycerol",
+          "origin": "Yeast",
+          "before": 0.131939295,
+          "after": 0.6399875207323484,
+          "delta_raw": 0.5080482257323484,
+          "delta_z": 3.5112138915015736
+        },
+        {
+          "compound": "styrene",
+          "short_name": "Styrene",
+          "origin": "Yeast",
+          "before": 0.001159386,
+          "after": 0.41606230475117645,
+          "delta_raw": 0.41490291875117646,
+          "delta_z": 3.464086485871544
+        },
+        {
+          "compound": "ethanol..v.v.",
+          "short_name": "Ethanol",
+          "origin": "Yeast",
+          "before": 0.612783857,
+          "after": 1.0368105982799998,
+          "delta_raw": 0.42402674127999973,
+          "delta_z": 3.4025387310485247
+        },
+        {
+          "compound": "isoamyl_alcohol",
+          "short_name": "Isoamyl alcohol",
+          "origin": "Yeast",
+          "before": 1.297638191,
+          "after": 1.9201650902399998,
+          "delta_raw": 0.6225268992399997,
+          "delta_z": 3.335196579538233
+        },
+        {
+          "compound": "isopentyl_acetate",
+          "short_name": "Isoamyl acetate",
+          "origin": "Yeast",
+          "before": -0.161213855,
+          "after": 0.9588130228139942,
+          "delta_raw": 1.1200268778139941,
+          "delta_z": 3.0808783493771026
+        }
+      ]
+    },
+    {
+      "source_beer": "124",
+      "target_style": "Hoppy",
+      "P_target_before": 0.00033294752746612557,
+      "P_target_after": 0.06597247169078033,
+      "stale_before": -0.2517193555831909,
+      "stale_after": -0.2535068094730377,
+      "n_edited": 12,
+      "top_edits": [
+        {
+          "compound": "hexyl.acetate",
+          "short_name": "Hexyl acetate",
+          "origin": "Yeast",
+          "before": 0.00900063,
+          "after": 0.9534729307599987,
+          "delta_raw": 0.9444723007599988,
+          "delta_z": 3.546911726316707
+        },
+        {
+          "compound": "isobutanol",
+          "short_name": "Isobutanol",
+          "origin": "Yeast",
+          "before": 0.550857929,
+          "after": 1.3929178057799998,
+          "delta_raw": 0.8420598767799998,
+          "delta_z": 3.513854121422553
+        },
+        {
+          "compound": "isobutyl_acetate",
+          "short_name": "Isobutyl acetate",
+          "origin": "Yeast",
+          "before": -2.031517051,
+          "after": -0.5901605505000005,
+          "delta_raw": 1.4413565004999993,
+          "delta_z": 3.434373852302302
+        },
+        {
+          "compound": "ethanol..v.v.",
+          "short_name": "Ethanol",
+          "origin": "Yeast",
+          "before": 0.612783857,
+          "after": 1.0338338996879597,
+          "delta_raw": 0.42105004268795965,
+          "delta_z": 3.364221489301321
+        },
+        {
+          "compound": "camphor",
+          "short_name": "Camphor",
+          "origin": "Spices",
+          "before": -1.81781854,
+          "after": 7.123604847681204,
+          "delta_raw": 8.941423387681203,
+          "delta_z": 3.3189322319935926
+        },
+        {
+          "compound": "X2.undecanone",
+          "short_name": "2-undecanone",
+          "origin": "Hops",
+          "before": -1.81781854,
+          "after": 6.261568182439996,
+          "delta_raw": 8.079386722439995,
+          "delta_z": 3.0269426855922807
+        },
+        {
+          "compound": "isopentyl.butanoate",
+          "short_name": "Isopentyl butanoate",
+          "origin": "Yeast",
+          "before": -1.81781854,
+          "after": 6.8154570015000004,
+          "delta_raw": 8.6332755415,
+          "delta_z": 2.905894849546252
+        },
+        {
+          "compound": "ethyl_acetate",
+          "short_name": "Ethyl acetate",
+          "origin": "Yeast",
+          "before": 0.949666111,
+          "after": 1.702124914872463,
+          "delta_raw": 0.7524588038724631,
+          "delta_z": 2.9011255259216053
+        }
+      ]
+    }
+  ]
+}

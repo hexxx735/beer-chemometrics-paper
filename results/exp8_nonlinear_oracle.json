@@ -1,0 +1,107 @@
+[
+  {
+    "dataset": "Belgian Beer (n=250, p=225)",
+    "method": "1. Marginal Spearman",
+    "node_Prec@3": 0.3555555555555555,
+    "module_Prec@3": 0.3888888888888889,
+    "module_FDR@3": 0.6111111111111112
+  },
+  {
+    "dataset": "Belgian Beer (n=250, p=225)",
+    "method": "2. Plain Ridge (no deconf.)",
+    "node_Prec@3": 0.5333333333333333,
+    "module_Prec@3": 0.5666666666666664,
+    "module_FDR@3": 0.43333333333333335
+  },
+  {
+    "dataset": "Belgian Beer (n=250, p=225)",
+    "method": "3. Plain ExtraTrees (no deconf.)",
+    "node_Prec@3": 0.4555555555555556,
+    "module_Prec@3": 0.5,
+    "module_FDR@3": 0.5
+  },
+  {
+    "dataset": "Belgian Beer (n=250, p=225)",
+    "method": "4. Deconfounded DML + ExtraTrees (nonlinear)",
+    "node_Prec@3": 0.8555555555555557,
+    "module_Prec@3": 0.888888888888889,
+    "module_FDR@3": 0.11111111111111113
+  },
+  {
+    "dataset": "Belgian Beer (n=250, p=225)",
+    "method": "5. Deconfounded DML + Size-Norm Module (hybrid)",
+    "node_Prec@3": 0.8444444444444446,
+    "module_Prec@3": 0.8666666666666668,
+    "module_FDR@3": 0.13333333333333333
+  },
+  {
+    "dataset": "DREAM Olfaction (n=338, p=206)",
+    "method": "1. Marginal Spearman",
+    "node_Prec@3": 0.15555555555555553,
+    "module_Prec@3": 0.5777777777777778,
+    "module_FDR@3": 0.4222222222222223
+  },
+  {
+    "dataset": "DREAM Olfaction (n=338, p=206)",
+    "method": "2. Plain Ridge (no deconf.)",
+    "node_Prec@3": 0.41111111111111115,
+    "module_Prec@3": 0.5333333333333333,
+    "module_FDR@3": 0.4666666666666667
+  },
+  {
+    "dataset": "DREAM Olfaction (n=338, p=206)",
+    "method": "3. Plain ExtraTrees (no deconf.)",
+    "node_Prec@3": 0.17777777777777773,
+    "module_Prec@3": 0.38888888888888895,
+    "module_FDR@3": 0.6111111111111113
+  },
+  {
+    "dataset": "DREAM Olfaction (n=338, p=206)",
+    "method": "4. Deconfounded DML + ExtraTrees (nonlinear)",
+    "node_Prec@3": 0.6777777777777778,
+    "module_Prec@3": 0.9777777777777777,
+    "module_FDR@3": 0.022222222222222223
+  },
+  {
+    "dataset": "DREAM Olfaction (n=338, p=206)",
+    "method": "5. Deconfounded DML + Size-Norm Module (hybrid)",
+    "node_Prec@3": 0.8333333333333335,
+    "module_Prec@3": 1.0,
+    "module_FDR@3": 0.0
+  },
+  {
+    "dataset": "UCI Wine Quality (n=800 sub, p=11)",
+    "method": "1. Marginal Spearman",
+    "node_Prec@3": 0.4222222222222222,
+    "module_Prec@3": 0.4222222222222222,
+    "module_FDR@3": 0.5777777777777778
+  },
+  {
+    "dataset": "UCI Wine Quality (n=800 sub, p=11)",
+    "method": "2. Plain Ridge (no deconf.)",
+    "node_Prec@3": 0.5555555555555554,
+    "module_Prec@3": 0.5555555555555554,
+    "module_FDR@3": 0.4444444444444445
+  },
+  {
+    "dataset": "UCI Wine Quality (n=800 sub, p=11)",
+    "method": "3. Plain ExtraTrees (no deconf.)",
+    "node_Prec@3": 0.4555555555555556,
+    "module_Prec@3": 0.4555555555555556,
+    "module_FDR@3": 0.5444444444444444
+  },
+  {
+    "dataset": "UCI Wine Quality (n=800 sub, p=11)",
+    "method": "4. Deconfounded DML + ExtraTrees (nonlinear)",
+    "node_Prec@3": 0.888888888888889,
+    "module_Prec@3": 0.888888888888889,
+    "module_FDR@3": 0.11111111111111113
+  },
+  {
+    "dataset": "UCI Wine Quality (n=800 sub, p=11)",
+    "method": "5. Deconfounded DML + Size-Norm Module (hybrid)",
+    "node_Prec@3": 0.888888888888889,
+    "module_Prec@3": 0.888888888888889,
+    "module_FDR@3": 0.11111111111111113
+  }
+]

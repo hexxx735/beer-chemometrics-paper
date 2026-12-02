@@ -1,0 +1,16 @@
+dataset,method,node_Prec@3,module_Prec@3,module_FDR@3
+"Belgian Beer (n=250, p=225)",1. Marginal Spearman,0.3555555555555555,0.3888888888888889,0.6111111111111112
+"Belgian Beer (n=250, p=225)",2. Plain Ridge (no deconf.),0.5333333333333333,0.5666666666666664,0.43333333333333335
+"Belgian Beer (n=250, p=225)",3. Plain ExtraTrees (no deconf.),0.4555555555555556,0.5,0.5
+"Belgian Beer (n=250, p=225)",4. Deconfounded DML + ExtraTrees (nonlinear),0.8555555555555557,0.888888888888889,0.11111111111111113
+"Belgian Beer (n=250, p=225)",5. Deconfounded DML + Size-Norm Module (hybrid),0.8444444444444446,0.8666666666666668,0.13333333333333333
+"DREAM Olfaction (n=338, p=206)",1. Marginal Spearman,0.15555555555555553,0.5777777777777778,0.4222222222222223
+"DREAM Olfaction (n=338, p=206)",2. Plain Ridge (no deconf.),0.41111111111111115,0.5333333333333333,0.4666666666666667
+"DREAM Olfaction (n=338, p=206)",3. Plain ExtraTrees (no deconf.),0.17777777777777773,0.38888888888888895,0.6111111111111113
+"DREAM Olfaction (n=338, p=206)",4. Deconfounded DML + ExtraTrees (nonlinear),0.6777777777777778,0.9777777777777777,0.022222222222222223
+"DREAM Olfaction (n=338, p=206)",5. Deconfounded DML + Size-Norm Module (hybrid),0.8333333333333335,1.0,0.0
+"UCI Wine Quality (n=800 sub, p=11)",1. Marginal Spearman,0.4222222222222222,0.4222222222222222,0.5777777777777778
+"UCI Wine Quality (n=800 sub, p=11)",2. Plain Ridge (no deconf.),0.5555555555555554,0.5555555555555554,0.4444444444444445
+"UCI Wine Quality (n=800 sub, p=11)",3. Plain ExtraTrees (no deconf.),0.4555555555555556,0.4555555555555556,0.5444444444444444
+"UCI Wine Quality (n=800 sub, p=11)",4. Deconfounded DML + ExtraTrees (nonlinear),0.888888888888889,0.888888888888889,0.11111111111111113
+"UCI Wine Quality (n=800 sub, p=11)",5. Deconfounded DML + Size-Norm Module (hybrid),0.888888888888889,0.888888888888889,0.11111111111111113

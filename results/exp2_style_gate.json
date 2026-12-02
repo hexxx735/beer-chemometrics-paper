@@ -1,0 +1,317 @@
+{
+  "summary": [
+    {
+      "model": "Paper Baseline: RidgeClassifier(a=100)",
+      "acc_mean": 0.43360000000000004,
+      "acc_std": 0.022141364004956882,
+      "top3_mean": 0.68,
+      "macro_f1": 0.3889334335706728,
+      "super5_acc": 0.6512,
+      "log_loss": 2.663357267981545,
+      "ece": 0.34150947623255445,
+      "cp90_cov": 0.9079651941097724,
+      "cp90_set_size": 10.54134633773188
+    },
+    {
+      "model": "Paper Baseline: ExtraTrees(400)",
+      "acc_mean": 0.5136000000000001,
+      "acc_std": 0.014444376068214243,
+      "top3_mean": 0.7664,
+      "macro_f1": 0.4471707057414222,
+      "super5_acc": 0.7263999999999999,
+      "log_loss": 1.7761935847825225,
+      "ece": 0.2409180330551918,
+      "cp90_cov": 0.9087875310766875,
+      "cp90_set_size": 5.1696117804551545
+    },
+    {
+      "model": "Chemometrics: Shrinkage-LDA [asinh]",
+      "acc_mean": 0.4856,
+      "acc_std": 0.021256528408938272,
+      "top3_mean": 0.7168000000000001,
+      "macro_f1": 0.43512784184873965,
+      "super5_acc": 0.7208,
+      "log_loss": 5.3274411978739575,
+      "ece": 0.4434183946860575,
+      "cp90_cov": 0.9032510996366417,
+      "cp90_set_size": 13.17534901510805
+    },
+    {
+      "model": "Chemometrics: Shrinkage-LDA [Yeo-Johnson]",
+      "acc_mean": 0.544,
+      "acc_std": 0.02290851370124215,
+      "top3_mean": 0.7832000000000001,
+      "macro_f1": 0.5043977942206354,
+      "super5_acc": 0.7744000000000002,
+      "log_loss": 4.544271626123807,
+      "ece": 0.3918671348152952,
+      "cp90_cov": 0.9079460699942627,
+      "cp90_set_size": 10.42130426467776
+    },
+    {
+      "model": "LogisticRegression(C=0.1) [YJ+Modules]",
+      "acc_mean": 0.4928,
+      "acc_std": 0.01483778959279314,
+      "top3_mean": 0.7487999999999999,
+      "macro_f1": 0.43604704054044496,
+      "super5_acc": 0.7328000000000001,
+      "log_loss": 1.7037576661975844,
+      "ece": 0.08264082124255429,
+      "cp90_cov": 0.9055459934978007,
+      "cp90_set_size": 5.367096959265634
+    },
+    {
+      "model": "LogisticRegression(C=0.3) [YJ+Modules]",
+      "acc_mean": 0.496,
+      "acc_std": 0.01338656042454522,
+      "top3_mean": 0.7552000000000001,
+      "macro_f1": 0.4431439906030869,
+      "super5_acc": 0.7392,
+      "log_loss": 1.7438377839345915,
+      "ece": 0.09081100774788957,
+      "cp90_cov": 0.9055459934978007,
+      "cp90_set_size": 5.406368330464716
+    },
+    {
+      "model": "LogisticRegression(C=1.0) [YJ+Modules]",
+      "acc_mean": 0.5024,
+      "acc_std": 0.018521339044464357,
+      "top3_mean": 0.7543999999999998,
+      "macro_f1": 0.45264484492327706,
+      "super5_acc": 0.744,
+      "log_loss": 1.837220811321631,
+      "ece": 0.14687601065769104,
+      "cp90_cov": 0.9079269458787531,
+      "cp90_set_size": 5.561656148403136
+    },
+    {
+      "model": "Chemometrics: PLS-DA(18) + Shrinkage-LDA",
+      "acc_mean": 0.5152,
+      "acc_std": 0.00960000000000001,
+      "top3_mean": 0.7464000000000001,
+      "macro_f1": 0.4772182836410609,
+      "super5_acc": 0.7343999999999999,
+      "log_loss": 3.156366592543647,
+      "ece": 0.3282320202475349,
+      "cp90_cov": 0.8999139414802066,
+      "cp90_set_size": 5.200525913176516
+    },
+    {
+      "model": "RBF-SVC(C=3) [YJ+Modules]",
+      "acc_mean": 0.4464,
+      "acc_std": 0.015304901175767207,
+      "top3_mean": 0.6848000000000001,
+      "macro_f1": 0.3541638454491915,
+      "super5_acc": 0.676,
+      "log_loss": 2.0388881579961713,
+      "ece": 0.2123337051012022,
+      "cp90_cov": 0.9023235800344235,
+      "cp90_set_size": 7.361990820424556
+    },
+    {
+      "model": "XGBoost(d=3)",
+      "acc_mean": 0.5272,
+      "acc_std": 0.014620533505997665,
+      "top3_mean": 0.7592000000000001,
+      "macro_f1": 0.42050186578770116,
+      "super5_acc": 0.7568000000000001,
+      "log_loss": 1.7087366466297678,
+      "ece": 0.12490309508150621,
+      "cp90_cov": 0.9048288391661885,
+      "cp90_set_size": 6.5598297953719635
+    },
+    {
+      "model": "Ensemble: LDA + LogReg + SVC + ET",
+      "acc_mean": 0.5432,
+      "acc_std": 0.016277591959500657,
+      "top3_mean": 0.7736000000000001,
+      "macro_f1": 0.502257670791944,
+      "super5_acc": 0.772,
+      "log_loss": 1.5660958546362493,
+      "ece": 0.08987257551561222,
+      "cp90_cov": 0.905593803786575,
+      "cp90_set_size": 4.885886402753873
+    },
+    {
+      "model": "Hierarchical 2-Level (Super5 -> Fine)",
+      "acc_mean": 0.5032,
+      "acc_std": 0.022112439937736424,
+      "top3_mean": 0.7456000000000002,
+      "macro_f1": 0.4749904573317602,
+      "super5_acc": 0.748,
+      "log_loss": 1.9892026162509029,
+      "ece": 0.2247956379222717,
+      "cp90_cov": 0.9063013960604321,
+      "cp90_set_size": 5.424201568177472
+    },
+    {
+      "model": "Hybrid: Flat Ensemble + Hierarchical",
+      "acc_mean": 0.5384,
+      "acc_std": 0.012289833196589784,
+      "top3_mean": 0.7768,
+      "macro_f1": 0.49688117703538914,
+      "super5_acc": 0.772,
+      "log_loss": 1.5481005684789746,
+      "ece": 0.0737372302979481,
+      "cp90_cov": 0.9039586919104992,
+      "cp90_set_size": 4.52903040734366
+    }
+  ],
+  "per_style": [
+    {
+      "style": "Amber",
+      "super_style": "Dark_Malty_Ale",
+      "n": 12,
+      "top1_acc": 0.3333333333333333,
+      "top3_acc": 0.6666666666666666
+    },
+    {
+      "style": "Blond",
+      "super_style": "Pale_Strong_Belgian",
+      "n": 31,
+      "top1_acc": 0.7096774193548387,
+      "top3_acc": 0.967741935483871
+    },
+    {
+      "style": "Brett/cofermented",
+      "super_style": "Sour_Wild",
+      "n": 6,
+      "top1_acc": 0.3333333333333333,
+      "top3_acc": 0.8333333333333334
+    },
+    {
+      "style": "Brown",
+      "super_style": "Dark_Malty_Ale",
+      "n": 12,
+      "top1_acc": 0.3333333333333333,
+      "top3_acc": 0.6666666666666666
+    },
+    {
+      "style": "Brut",
+      "super_style": "Pale_Strong_Belgian",
+      "n": 4,
+      "top1_acc": 0.5,
+      "top3_acc": 0.75
+    },
+    {
+      "style": "Christmas",
+      "super_style": "Dark_Malty_Ale",
+      "n": 9,
+      "top1_acc": 0.2222222222222222,
+      "top3_acc": 0.2222222222222222
+    },
+    {
+      "style": "Dubbel",
+      "super_style": "Dark_Malty_Ale",
+      "n": 10,
+      "top1_acc": 0.4,
+      "top3_acc": 0.6
+    },
+    {
+      "style": "Faro",
+      "super_style": "Sour_Wild",
+      "n": 3,
+      "top1_acc": 0.0,
+      "top3_acc": 0.6666666666666666
+    },
+    {
+      "style": "Flanders old brown",
+      "super_style": "Sour_Wild",
+      "n": 5,
+      "top1_acc": 0.0,
+      "top3_acc": 1.0
+    },
+    {
+      "style": "Fruitbeer",
+      "super_style": "Fruit_LowAlc",
+      "n": 8,
+      "top1_acc": 1.0,
+      "top3_acc": 1.0
+    },
+    {
+      "style": "Hoppy",
+      "super_style": "Crisp_Hoppy_Wheat",
+      "n": 17,
+      "top1_acc": 0.6470588235294118,
+      "top3_acc": 0.7647058823529411
+    },
+    {
+      "style": "Kriek",
+      "super_style": "Sour_Wild",
+      "n": 10,
+      "top1_acc": 0.9,
+      "top3_acc": 1.0
+    },
+    {
+      "style": "Lambic",
+      "super_style": "Sour_Wild",
+      "n": 11,
+      "top1_acc": 0.9090909090909091,
+      "top3_acc": 0.9090909090909091
+    },
+    {
+      "style": "Low/No alcohol",
+      "super_style": "Fruit_LowAlc",
+      "n": 8,
+      "top1_acc": 0.625,
+      "top3_acc": 1.0
+    },
+    {
+      "style": "Pils/Lager",
+      "super_style": "Crisp_Hoppy_Wheat",
+      "n": 11,
+      "top1_acc": 0.8181818181818182,
+      "top3_acc": 0.9090909090909091
+    },
+    {
+      "style": "Saison",
+      "super_style": "Pale_Strong_Belgian",
+      "n": 10,
+      "top1_acc": 0.4,
+      "top3_acc": 0.8
+    },
+    {
+      "style": "Scotch",
+      "super_style": "Dark_Malty_Ale",
+      "n": 5,
+      "top1_acc": 0.0,
+      "top3_acc": 0.4
+    },
+    {
+      "style": "Stout/Porter",
+      "super_style": "Dark_Malty_Ale",
+      "n": 13,
+      "top1_acc": 0.38461538461538464,
+      "top3_acc": 0.7692307692307693
+    },
+    {
+      "style": "Strong ale",
+      "super_style": "Pale_Strong_Belgian",
+      "n": 18,
+      "top1_acc": 0.3888888888888889,
+      "top3_acc": 0.7777777777777778
+    },
+    {
+      "style": "Tripel",
+      "super_style": "Pale_Strong_Belgian",
+      "n": 28,
+      "top1_acc": 0.6428571428571429,
+      "top3_acc": 0.8571428571428571
+    },
+    {
+      "style": "West Flanders ale",
+      "super_style": "Sour_Wild",
+      "n": 7,
+      "top1_acc": 0.5714285714285714,
+      "top3_acc": 1.0
+    },
+    {
+      "style": "Wheat",
+      "super_style": "Crisp_Hoppy_Wheat",
+      "n": 12,
+      "top1_acc": 0.6666666666666666,
+      "top3_acc": 1.0
+    }
+  ],
+  "n_modules": 17
+}

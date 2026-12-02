@@ -1,0 +1,349 @@
+{
+  "prediction": [
+    {
+      "model": "ExtraTrees (250)",
+      "mae": 0.37837401877789745,
+      "mae_std": 0.0006965839822608344,
+      "rmse": 0.5868493499870988,
+      "spearman": 0.7472305751513462,
+      "conformal90_cov": 0.9006209510274178,
+      "conformal90_width": 1.950986492207043
+    },
+    {
+      "model": "Proposed Ensemble (ET+RF+XGB-L1/L2)",
+      "mae": 0.4242126286062236,
+      "mae_std": 0.0002329059374248794,
+      "rmse": 0.5950508228807722,
+      "spearman": 0.7406137193684424,
+      "conformal90_cov": 0.9002106946171614,
+      "conformal90_width": 1.9437125231976526
+    },
+    {
+      "model": "RandomForest (200)",
+      "mae": 0.44121531548078413,
+      "mae_std": 0.00024361414492556942,
+      "rmse": 0.6116223246092113,
+      "spearman": 0.7251569778023109,
+      "conformal90_cov": 0.9002104972266635,
+      "conformal90_width": 1.9750681127534226
+    },
+    {
+      "model": "XGBoost-L2",
+      "mae": 0.4762384019962949,
+      "mae_std": 0.0007147418074479157,
+      "rmse": 0.6297114899438752,
+      "spearman": 0.6993637911070615,
+      "conformal90_cov": 0.8999021337912794,
+      "conformal90_width": 2.0480378739496663
+    },
+    {
+      "model": "XGBoost-L1 (MAE-aligned)",
+      "mae": 0.47856303333141365,
+      "mae_std": 0.0009781579447907301,
+      "rmse": 0.6460316877026077,
+      "spearman": 0.6857967633657487,
+      "conformal90_cov": 0.900005487455834,
+      "conformal90_width": 2.08517113100432
+    },
+    {
+      "model": "Chemometrics Baseline: PLS-R(7)",
+      "mae": 0.5698050589219538,
+      "mae_std": 0.00040276358494529196,
+      "rmse": 0.7367233241521777,
+      "spearman": 0.5578769674761601,
+      "conformal90_cov": 0.9000561773356229,
+      "conformal90_width": 2.371145513909347
+    },
+    {
+      "model": "Linear Baseline: Ridge",
+      "mae": 0.5698754181673357,
+      "mae_std": 0.00038504999817791835,
+      "rmse": 0.736552258111332,
+      "spearman": 0.5575650471962367,
+      "conformal90_cov": 0.9000561378575236,
+      "conformal90_width": 2.364188687343766
+    },
+    {
+      "model": "Baseline: Training Median",
+      "mae": 0.6372171771586886,
+      "mae_std": 0.0,
+      "rmse": 0.8918767017365731,
+      "spearman": NaN,
+      "conformal90_cov": 0.9316608041688876,
+      "conformal90_width": 2.0
+    }
+  ],
+  "ordinal": [
+    {
+      "backbone": "RandomForest",
+      "calibration": "naive_round",
+      "exact_hit": 0.6682058385921708,
+      "within1_hit": 0.9706531219537222,
+      "macro_recall_7": 0.3106200846466151,
+      "recall_low_3_4": 0.013550135501355013,
+      "recall_g8": 0.13644214162348878,
+      "recall_g9": 0.0
+    },
+    {
+      "backbone": "RandomForest",
+      "calibration": "variance_calibrated",
+      "exact_hit": 0.6593812528859474,
+      "within1_hit": 0.9699348417218204,
+      "macro_recall_7": 0.36235688258728754,
+      "recall_low_3_4": 0.17750677506775067,
+      "recall_g8": 0.2970639032815198,
+      "recall_g9": 0.0
+    },
+    {
+      "backbone": "RandomForest",
+      "calibration": "quantile_calibrated",
+      "exact_hit": 0.6353701708480838,
+      "within1_hit": 0.965625160330409,
+      "macro_recall_7": 0.36652147465342466,
+      "recall_low_3_4": 0.28997289972899726,
+      "recall_g8": 0.3816925734024179,
+      "recall_g9": 0.0
+    },
+    {
+      "backbone": "Proposed Ensemble",
+      "calibration": "naive_round",
+      "exact_hit": 0.6851880355035659,
+      "within1_hit": 0.972500128264327,
+      "macro_recall_7": 0.3312606526252662,
+      "recall_low_3_4": 0.04878048780487806,
+      "recall_g8": 0.1917098445595855,
+      "recall_g9": 0.0
+    },
+    {
+      "backbone": "Proposed Ensemble",
+      "calibration": "variance_calibrated",
+      "exact_hit": 0.6768765071058437,
+      "within1_hit": 0.9719357652249757,
+      "macro_recall_7": 0.37971979954354146,
+      "recall_low_3_4": 0.2032520325203252,
+      "recall_g8": 0.3454231433506045,
+      "recall_g9": 0.0
+    },
+    {
+      "backbone": "Proposed Ensemble",
+      "calibration": "quantile_calibrated",
+      "exact_hit": 0.6501462213329229,
+      "within1_hit": 0.9682417526037659,
+      "macro_recall_7": 0.3818053263361201,
+      "recall_low_3_4": 0.3116531165311653,
+      "recall_g8": 0.4041450777202073,
+      "recall_g9": 0.0
+    }
+  ],
+  "oracle": [
+    {
+      "method": "1. Marginal Spearman",
+      "Prec@3": 0.46666666666666673,
+      "FDR@3": 0.5333333333333333
+    },
+    {
+      "method": "2. Plain Ridge",
+      "Prec@3": 0.6666666666666666,
+      "FDR@3": 0.33333333333333337
+    },
+    {
+      "method": "3. ExtraTrees Imp.",
+      "Prec@3": 0.5333333333333333,
+      "FDR@3": 0.4666666666666667
+    },
+    {
+      "method": "4. Proposed: Color-Deconfounded DML",
+      "Prec@3": 0.9111111111111112,
+      "FDR@3": 0.08888888888888889
+    }
+  ],
+  "attribution": [
+    {
+      "feature": "volatile acidity",
+      "coef_raw": -0.20424279723050215,
+      "coef_dml": -0.22221769338938982,
+      "pi_raw_top3": 1.0,
+      "pi_dml_top3": 1.0,
+      "abs_coef_shift": 0.01797489615888767
+    },
+    {
+      "feature": "alcohol",
+      "coef_raw": 0.3655423200899271,
+      "coef_dml": 0.36692521264141903,
+      "pi_raw_top3": 1.0,
+      "pi_dml_top3": 1.0,
+      "abs_coef_shift": 0.0013828925514919321
+    },
+    {
+      "feature": "free sulfur dioxide",
+      "coef_raw": 0.15572153894869717,
+      "coef_dml": 0.14741619421493748,
+      "pi_raw_top3": 0.12,
+      "pi_dml_top3": 0.62,
+      "abs_coef_shift": -0.008305344733759684
+    },
+    {
+      "feature": "total sulfur dioxide",
+      "coef_raw": -0.17409097310514376,
+      "coef_dml": -0.13729803333325805,
+      "pi_raw_top3": 0.88,
+      "pi_dml_top3": 0.26,
+      "abs_coef_shift": -0.03679293977188572
+    },
+    {
+      "feature": "residual sugar",
+      "coef_raw": 0.12109850457019267,
+      "coef_dml": 0.12165289888884838,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.12,
+      "abs_coef_shift": 0.0005543943186557126
+    },
+    {
+      "feature": "fixed acidity",
+      "coef_raw": -0.0016203738988741115,
+      "coef_dml": -0.01676225464769882,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": 0.015141880748824707
+    },
+    {
+      "feature": "citric acid",
+      "coef_raw": 0.017825182846531815,
+      "coef_dml": 0.020239732576257947,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": 0.002414549729726132
+    },
+    {
+      "feature": "chlorides",
+      "coef_raw": -0.05619211252363551,
+      "coef_dml": -0.07702389817680692,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": 0.02083178565317141
+    },
+    {
+      "feature": "density",
+      "coef_raw": -8.661958114593725e-18,
+      "coef_dml": -1.0894210132810046e-17,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": 2.232252018216321e-18
+    },
+    {
+      "feature": "pH",
+      "coef_raw": 0.010552496624694494,
+      "coef_dml": -0.00097429586172148,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": -0.009578200762973013
+    },
+    {
+      "feature": "sulphates",
+      "coef_raw": 0.09834565083048231,
+      "coef_dml": 0.08830862533989255,
+      "pi_raw_top3": 0.0,
+      "pi_dml_top3": 0.0,
+      "abs_coef_shift": -0.010037025490589768
+    }
+  ],
+  "counterfactual": [
+    {
+      "method": "0. Unedited Low-Quality Source (q<=5)",
+      "mean_L0_edited": 0.0,
+      "mean_pred_quality": 5.132407946041355,
+      "mean_delta_quality": -8.881784197001253e-18,
+      "upgrade_ge6.5_rate": 0.0,
+      "high_qual_prob": 0.05865613950898174,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.2752907067861008,
+      "mean_edit_L2_yj": 0.0
+    },
+    {
+      "method": "1. Baseline: Dense Gaussian Copula (k=11)",
+      "mean_L0_edited": 10.68,
+      "mean_pred_quality": 7.108102216821505,
+      "mean_delta_quality": 1.9756942707801528,
+      "upgrade_ge6.5_rate": 1.0,
+      "high_qual_prob": 0.6948115597604066,
+      "color_preserved_rate": 0.99,
+      "defect_violations": 0,
+      "mean_norm_mahal": 0.9986343791269483,
+      "mean_edit_L2_yj": 4.045807325400569
+    },
+    {
+      "method": "2. Baseline: Dense Prototype Shift (k=11)",
+      "mean_L0_edited": 10.4,
+      "mean_pred_quality": 6.432674130761057,
+      "mean_delta_quality": 1.3002661847197021,
+      "upgrade_ge6.5_rate": 0.1,
+      "high_qual_prob": 0.4162328762845516,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 0.2271001224702963,
+      "mean_edit_L2_yj": 3.1184750463250714
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=2)",
+      "mean_L0_edited": 1.9,
+      "mean_pred_quality": 6.390248939425982,
+      "mean_delta_quality": 1.2578409933846253,
+      "upgrade_ge6.5_rate": 0.41,
+      "high_qual_prob": 0.44108280209275086,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.3293326363270481,
+      "mean_edit_L2_yj": 3.219287844424908
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=3)",
+      "mean_L0_edited": 2.86,
+      "mean_pred_quality": 6.5577733632678905,
+      "mean_delta_quality": 1.4253654172265353,
+      "upgrade_ge6.5_rate": 0.63,
+      "high_qual_prob": 0.5217385274254517,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.3643118247267214,
+      "mean_edit_L2_yj": 3.7264811140140126
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=5)",
+      "mean_L0_edited": 4.89,
+      "mean_pred_quality": 6.7863064265222945,
+      "mean_delta_quality": 1.6538984804809393,
+      "upgrade_ge6.5_rate": 0.9,
+      "high_qual_prob": 0.6395643690042375,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.458717837646058,
+      "mean_edit_L2_yj": 4.388953322526614
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=7)",
+      "mean_L0_edited": 6.89,
+      "mean_pred_quality": 6.919065046920142,
+      "mean_delta_quality": 1.7866571008787862,
+      "upgrade_ge6.5_rate": 0.97,
+      "high_qual_prob": 0.6935553812156745,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.6253852811290128,
+      "mean_edit_L2_yj": 4.803526855413363
+    },
+    {
+      "method": "3. Proposed SM-CSCE (k=11)",
+      "mean_L0_edited": 10.87,
+      "mean_pred_quality": 7.106320495714596,
+      "mean_delta_quality": 1.9739125496732408,
+      "upgrade_ge6.5_rate": 1.0,
+      "high_qual_prob": 0.7570248500873721,
+      "color_preserved_rate": 1.0,
+      "defect_violations": 0,
+      "mean_norm_mahal": 1.89199364825825,
+      "mean_edit_L2_yj": 5.157767372194105
+    }
+  ],
+  "conformal_q80_lower_margin": 0.4200527219016327
+}

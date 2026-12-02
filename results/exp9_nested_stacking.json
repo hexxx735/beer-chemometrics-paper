@@ -1,0 +1,199 @@
+{
+  "results": [
+    {
+      "macro_mae": 0.3581483513963557,
+      "macro_rmse": 0.4960159947226615,
+      "macro_spearman": 0.3878437448819798,
+      "conformal90_cov": 0.9018666666666667,
+      "conformal90_width": 1.482563917564933,
+      "dataset": "Belgian Beer (n=250, q=50)",
+      "model": "Base: Dual-Graph Linear"
+    },
+    {
+      "macro_mae": 0.34213657328125296,
+      "macro_rmse": 0.4784336287181967,
+      "macro_spearman": 0.41930853905010906,
+      "conformal90_cov": 0.9016533333333334,
+      "conformal90_width": 1.4066609830837042,
+      "dataset": "Belgian Beer (n=250, q=50)",
+      "model": "Base: ExtraTrees"
+    },
+    {
+      "macro_mae": 0.3442797739107999,
+      "macro_rmse": 0.48033881056793515,
+      "macro_spearman": 0.4105505631675792,
+      "conformal90_cov": 0.9004533333333333,
+      "conformal90_width": 1.416702634072307,
+      "dataset": "Belgian Beer (n=250, q=50)",
+      "model": "Base: RandomForest"
+    },
+    {
+      "macro_mae": 0.34155596965642415,
+      "macro_rmse": 0.4770440943354028,
+      "macro_spearman": 0.4322685787626959,
+      "conformal90_cov": 0.9013066666666666,
+      "conformal90_width": 1.4014876101841587,
+      "dataset": "Belgian Beer (n=250, q=50)",
+      "model": "Fixed Ensemble (0.35, 0.45, 0.2)"
+    },
+    {
+      "macro_mae": 0.3410458725966928,
+      "macro_rmse": 0.4769634041536716,
+      "macro_spearman": 0.42994340334748554,
+      "conformal90_cov": 0.9016266666666669,
+      "conformal90_width": 1.4003485364204615,
+      "dataset": "Belgian Beer (n=250, q=50)",
+      "model": "Proposed: Nested-CV Adaptive Stacking"
+    },
+    {
+      "macro_mae": 0.6764059596283621,
+      "macro_rmse": 0.9329265918095105,
+      "macro_spearman": 0.3253909043948491,
+      "conformal90_cov": 0.9005971542845994,
+      "conformal90_width": 2.724221015605756,
+      "dataset": "DREAM Olfaction (n=338, q=21)",
+      "model": "Base: Dual-Graph Linear"
+    },
+    {
+      "macro_mae": 0.6378064877956705,
+      "macro_rmse": 0.887968060318037,
+      "macro_spearman": 0.40485734185175665,
+      "conformal90_cov": 0.9021914238332148,
+      "conformal90_width": 2.6341533568120994,
+      "dataset": "DREAM Olfaction (n=338, q=21)",
+      "model": "Base: ExtraTrees"
+    },
+    {
+      "macro_mae": 0.6448275972571137,
+      "macro_rmse": 0.8959334954087274,
+      "macro_spearman": 0.39125995980662975,
+      "conformal90_cov": 0.9006069094304388,
+      "conformal90_width": 2.604428111394762,
+      "dataset": "DREAM Olfaction (n=338, q=21)",
+      "model": "Base: RandomForest"
+    },
+    {
+      "macro_mae": 0.644337612241091,
+      "macro_rmse": 0.8939221376571845,
+      "macro_spearman": 0.3960952495647099,
+      "conformal90_cov": 0.9013573588639435,
+      "conformal90_width": 2.6076866058558608,
+      "dataset": "DREAM Olfaction (n=338, q=21)",
+      "model": "Fixed Ensemble (0.35, 0.45, 0.2)"
+    },
+    {
+      "macro_mae": 0.6387092280319605,
+      "macro_rmse": 0.8886524717339371,
+      "macro_spearman": 0.4042935359851034,
+      "conformal90_cov": 0.901824909068105,
+      "conformal90_width": 2.62547495881361,
+      "dataset": "DREAM Olfaction (n=338, q=21)",
+      "model": "Proposed: Nested-CV Adaptive Stacking"
+    },
+    {
+      "macro_mae": 0.5698754181673357,
+      "macro_rmse": 0.736552258111332,
+      "macro_spearman": 0.5575650471962367,
+      "conformal90_cov": 0.9000561378575236,
+      "conformal90_width": 2.364188687343766,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Base: Ridge"
+    },
+    {
+      "macro_mae": 0.37843899981809787,
+      "macro_rmse": 0.5869050982394,
+      "macro_spearman": 0.746974439395375,
+      "conformal90_cov": 0.9005695110637376,
+      "conformal90_width": 1.9583026338038845,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Base: ExtraTrees"
+    },
+    {
+      "macro_mae": 0.44118021735629437,
+      "macro_rmse": 0.6115855344715807,
+      "macro_spearman": 0.7252442378938788,
+      "conformal90_cov": 0.9000562562918221,
+      "conformal90_width": 1.9730974196245963,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Base: RandomForest"
+    },
+    {
+      "macro_mae": 0.48091550897435137,
+      "macro_rmse": 0.6332168916757058,
+      "macro_spearman": 0.6954910499808643,
+      "conformal90_cov": 0.9002101024456682,
+      "conformal90_width": 2.0585500982581317,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Base: XGBoost-L2"
+    },
+    {
+      "macro_mae": 0.4814977211384878,
+      "macro_rmse": 0.6485935318202648,
+      "macro_spearman": 0.6831536592079087,
+      "conformal90_cov": 0.8998000829040091,
+      "conformal90_width": 2.086290373911574,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Base: XGBoost-L1"
+    },
+    {
+      "macro_mae": 0.4256720821949355,
+      "macro_rmse": 0.595707459488534,
+      "macro_spearman": 0.7402311225629497,
+      "conformal90_cov": 0.9002618977122443,
+      "conformal90_width": 1.944991669215813,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Fixed Ensemble (0,0.40,0.25,0.20,0.15)"
+    },
+    {
+      "macro_mae": 0.3784389998180981,
+      "macro_rmse": 0.5869050982394,
+      "macro_spearman": 0.7462293514364409,
+      "conformal90_cov": 0.9001590177848839,
+      "conformal90_width": 1.9583026338038847,
+      "dataset": "UCI Wine Quality (n=6497, q=1)",
+      "model": "Proposed: Nested-CV Adaptive Stacking"
+    }
+  ],
+  "learned_weights": {
+    "Beer": {
+      "mean_weights": {
+        "Dual-Graph Linear": 0.15250834413578346,
+        "ExtraTrees": 0.7560767118958361,
+        "RandomForest": 0.09141494396838051
+      },
+      "std_weights": {
+        "Dual-Graph Linear": 0.03087619688607557,
+        "ExtraTrees": 0.11641945174449682,
+        "RandomForest": 0.11524531521180581
+      }
+    },
+    "DREAM": {
+      "mean_weights": {
+        "Dual-Graph Linear": 0.018371305632778667,
+        "ExtraTrees": 0.8670516826295802,
+        "RandomForest": 0.11457701173764122
+      },
+      "std_weights": {
+        "Dual-Graph Linear": 0.02613738755716482,
+        "ExtraTrees": 0.16765469397483101,
+        "RandomForest": 0.17103997902872545
+      }
+    },
+    "Wine": {
+      "mean_weights": {
+        "Ridge": 6.166016189544479e-17,
+        "ExtraTrees": 0.9999999999999994,
+        "RandomForest": 7.968163166320131e-17,
+        "XGBoost-L2": 2.904791719960122e-16,
+        "XGBoost-L1": 2.859768885207482e-16
+      },
+      "std_weights": {
+        "Ridge": 1.0888741692345702e-16,
+        "ExtraTrees": 3.96169724909157e-16,
+        "RandomForest": 1.61305613020318e-16,
+        "XGBoost-L2": 2.026811281153211e-16,
+        "XGBoost-L1": 3.8616367793089375e-16
+      }
+    }
+  }
+}
