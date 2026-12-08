@@ -1,10 +1,10 @@
-# Structure-Constrained Multi-Output Prediction and Conformal-Safe Counterfactual Editing for High-Dimensional Small-Sample Chemical–Sensory Profiles
+# Structure-Constrained Multi-Output Learning and Conformal-Safe Counterfactual Recourse for High-Dimensional Small-Sample Chemical–Sensory Profiles
 
 **Author:** Xuewei He (Zhejiang A&F University, Hangzhou 311300, China)  
 **ORCID:** [0009-0001-8908-2246](https://orcid.org/0009-0001-8908-2246)  
 **Contact:** `3441472104@qq.com`
 
-Reproducible code, experimental benchmarks, and LaTeX manuscript sources accompanying the study submitted to *Chemometrics and Intelligent Laboratory Systems*.
+Reproducible code, experimental benchmarks, and LaTeX manuscript sources accompanying the research manuscript.
 
 ## Benchmarks Covered
 
@@ -37,9 +37,10 @@ beer-chemometrics-paper/
 ├── results/                                    # Reproducible CSV & JSON experimental logs
 ├── figures/                                    # Generated vector PDF & PNG figures
 ├── manuscript/
-│   ├── main.tex / main.pdf                     # Elsevier elsarticle manuscript (23 pp.)
-│   ├── supplementary.tex / supplementary.pdf   # Supplementary Information (4 pp.)
-│   ├── references.bib                          # 25 verified BibTeX references
+│   ├── main.tex / main.pdf                     # Springer Nature sn-jnl manuscript (33 pp., 3 Propositions, 10 Tables, 6 Figures)
+│   ├── supplementary.tex / supplementary.pdf   # Online Resource 1 / Supplementary Information (8 pp., Tables S1–S4, Fig. S1)
+│   ├── references.bib                          # 39 verified BibTeX references
+│   ├── sn-jnl.cls / sn-mathphys-num.bst        # Springer Nature LaTeX document class and bibliography style
 │   └── graphical_abstract.png                  # Standalone 300-DPI Graphical Abstract
 ├── run_all.sh                                  # One-command full reproduction script
 ├── requirements.txt                            # Python dependency specification

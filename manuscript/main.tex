@@ -1,134 +1,158 @@
-\documentclass[preprint,12pt,authoryear]{elsarticle}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
-\usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{array}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
 \usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{array}
 
-\journal{Chemometrics and Intelligent Laboratory Systems}
+\newtheoremstyle{plainnormal}{6pt}{6pt}{\normalfont}{0pt}{\bfseries}{.}{0.5em}{}\theoremstyle{plainnormal}
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
 
 \begin{document}
 
-\begin{frontmatter}
+\title[Structure-Constrained Multi-Output Learning and Conformal-Safe Counterfactual Recourse]{Structure-Constrained Multi-Output Learning and Conformal-Safe Counterfactual Recourse for High-Dimensional Small-Sample Chemical--Sensory Profiles}
 
-\title{Structure-Constrained Multi-Output Prediction and Conformal-Safe Counterfactual Editing for High-Dimensional Small-Sample Chemical--Sensory Profiles}
+\author*[1]{\fnm{Xuewei} \sur{He}}\email{3441472104@qq.com \textcolor{black}{(ORCID: 0009-0001-8908-2246)}}
 
-\author[inst1]{Xuewei He\corref{cor1}}
-\ead{3441472104@qq.com}
+\affil*[1]{\orgname{Zhejiang A\&F University}, \orgaddress{\city{Hangzhou}, \postcode{311300}, \state{Zhejiang}, \country{China}}}
 
-\cortext[cor1]{Corresponding author.}
-\affiliation[inst1]{organization={Zhejiang A\&F University},
-            city={Hangzhou},
-            postcode={311300},
-            country={China}}
+\abstract{Intelligent decision support in complex scientific domains such as foodomics, metabolomics, and computational olfaction routinely operates in a high-dimensional small-sample tabular regime characterized by strongly correlated predictors, skewed multi-output responses, extreme-grade class imbalance, group-level confounding, and unsafe dense counterfactual interventions. Standard machine learning pipelines address prediction, feature attribution, and actionable recourse separately, causing squared-error regressors to trail trivial medians on zero-inflated defect targets, mean-shrunk predictions to miss rare extreme grades, collinearity and group confounding to inflate attribution false discovery rates, and unconstrained generative transfers to modify nearly all variables while risking defect deterioration. We propose a unified, leak-free statistical learning framework coupling three modules: (i) closed-form dual-graph multi-output regression hybridized with randomized tree ensembles, skewness-aware absolute-error gradient boosting for defect proxies, fold-calibrated quantile ordinal thresholding, and finite-sample cross-conformal prediction intervals; (ii) empirical-Bayes double machine learning orthogonalization paired with size-normalized graph-grouped stability selection; and (iii) sparse, manifold-feasible, and conformal-safe counterfactual editing equipped with calibrated discriminant gating and a selective coordinate-wise defect guard. Across three independent real-world benchmarks---Belgian Beer, DREAM Olfaction, and UCI Wine Quality---and matched semi-synthetic ground-truth oracles, the framework consistently attains 90.0\%--90.2\% conformal coverage with the narrowest interval widths, increases rare-grade recall by 6-fold to 68-fold, lowers oracle attribution false discovery rates from 33.3\%--45.6\% down to 1.1\%--8.9\%, and achieves 90\%--100\% counterfactual recourse success with 100\% defect safety while modifying 55\%--91\% fewer features than dense copula screening.}
 
-\begin{abstract}
-Quantitative chemical--sensory modeling in foodomics, metabolomics, and computational olfaction routinely operates in a challenging statistical regime characterized by high-dimensional small-sample predictors ($p \approx n$), strong chemical co-expression, correlated and heavily skewed multi-output sensory responses, rare extreme-grade ordinal collapse, group-level confounding, and unsafe dense counterfactual interventions. Existing machine learning pipelines typically address prediction, feature attribution, and profile generation as disconnected tasks, leaving critical failure modes unresolved: L2 regressors underperform trivial median baselines on zero-inflated off-flavor targets, mean-shrunk predictions yield near-zero recall on extreme high-intensity grades, collinearity and style confounding inflate attribution false discovery rates (FDR), and unconstrained generative transfers simultaneously modify nearly all chemical variables while risking off-flavor deterioration. Here, we introduce a unified, leak-free statistical framework integrating three coupled modules: (i) dual-graph multi-output prediction with skewness-aware $L_1$ defect proxies, fold-calibrated quantile-matched ordinal thresholding, and finite-sample cross-conformal prediction intervals; (ii) empirical-Bayes style/class-deconfounded orthogonalization paired with size-normalized co-expression module stability selection; and (iii) Sparse, Manifold-Feasible, and Conformal-Safe Counterfactual Editing (SM-CSCE) equipped with calibrated discriminant gating and a selective coordinate-wise defect guard. Across three independent chemical--sensory benchmarks spanning $n=250$ to $6{,}497$ samples and $p=11$ to $225$ descriptors---Belgian Beer ($n=250, p=225, q=50$), DREAM Olfaction ($n=338, p=206, q=21$), and UCI Wine Quality ($n=6{,}497, p=11, q=1$)---our framework consistently achieves exact $90.0\%\text{--}90.2\%$ conformal coverage with the narrowest interval widths, rescues rare-grade recall by 6$\times$--68$\times$ ($2.0\% \to 32.0\%$ in Beer; $0.3\% \to 21.6\%$ in DREAM; $4.9\% \to 31.2\%$ in Wine), slashes semi-synthetic oracle attribution FDR@3 from $33.3\%\text{--}45.6\%$ down to $1.1\%\text{--}8.9\%$, and achieves $90\%\text{--}100\%$ counterfactual transfer success with $100\%$ defect non-worsening and zero hard chemical violations while modifying $55\%\text{--}91\%$ fewer variables than dense Gaussian Copula screening.
-\end{abstract}
+\keywords{Multi-output regression, Conformal prediction, Counterfactual recourse, Double machine learning, Stability selection, High-dimensional small-sample learning}
 
-\begin{highlights}
-\item Unified chemometrics framework for small-sample multi-output sensory modeling.
-\item Domain-guided $L_1$ boosting rescues skewed off-flavor proxies over median/L2 baselines.
-\item Leak-free quantile ordinal calibration boosts rare extreme-grade recall by 6$\times$--68$\times$.
-\item Style-deconfounded normalized module selection cuts oracle attribution FDR to $1\text{--}9\%$.
-\item Sparse counterfactual editing achieves $100\%$ safety modifying $82\%$ fewer compounds.
-\end{highlights}
-
-\begin{keyword}
-Chemometrics \sep Multi-output regression \sep Conformal prediction \sep Double machine learning \sep Stability selection \sep Counterfactual editing
-\end{keyword}
-
-\end{frontmatter}
+\maketitle
 
 % ==============================================================================
 \section{Introduction}
 \label{sec:intro}
 % ==============================================================================
 
-Predicting human sensory perception from analytical chemical profiles and prescribing actionable chemical modifications to shift flavor or aroma profiles are foundational goals in chemometrics, foodomics, and computational olfaction \citep{wold2001pls,cortez2009wine,keller2017dream,schreurs2024beer}. Recent large-scale analytical campaigns pairing gas chromatography--mass spectrometry (GC--MS) or cheminformatic descriptors with trained sensory panels---exemplified by commercial Belgian beer profiling ($n=250$ beers, $231$ chemical compounds, $50$ sensory descriptors; \citealp{schreurs2024beer}), the DREAM Olfaction Challenge ($476$ odorants, $21$ human perceptual attributes; \citealp{keller2016olfactory,keller2017dream,hamel2024pyrfume}), and wine physicochemical profiling ($n=6{,}497$ wines; \citealp{cortez2009wine})---have demonstrated that tree ensembles and regularized regression can map chemical spectra to sensory ratings with meaningful accuracy.
+Building trustworthy intelligent decision-support systems that predict complex multi-attribute human responses from high-dimensional physicochemical profiles and prescribe actionable, safe interventions is an open challenge spanning machine learning, multi-output regression, causal attribution, and algorithmic recourse~\cite{borchani2015multioutput,karimi2022recourse,cortez2009wine,keller2017dream,schreurs2024beer}. Recent scientific benchmarking efforts pairing gas chromatography--mass spectrometry (GC--MS) or molecular descriptors with trained human sensory panels---exemplified by commercial Belgian beer profiling ($n=250$ samples, $231$ chemical features, $50$ sensory targets~\cite{schreurs2024beer}), the DREAM Olfaction Challenge ($476$ odorants, $21$ human perceptual targets~\cite{keller2016olfactory,keller2017dream,hamel2024pyrfume}), and wine physicochemical quality evaluation ($n=6{,}497$ wines~\cite{cortez2009wine})---provide rigorous real-world testbeds where tree ensembles and regularized regression achieve nontrivial predictive accuracy.
 
-Despite these advances, deploying machine learning for chemical--sensory interpretation and inverse formulation exposes five interlocking statistical pathologies that remain poorly addressed in standard pipelines:
+Despite these advances, deploying machine learning for interpretable modeling and actionable inverse formulation in high-dimensional small-sample ($p \approx n$) tabular domains exposes five interlocking statistical failure modes that remain poorly handled when prediction, feature selection, and counterfactual generation are treated as disconnected steps:
 
 \begin{enumerate}
-    \item \textbf{Skewness--loss mismatch on off-flavor proxies:} Sensory defect attributes (e.g., oxidized \emph{stale hops} in beer or \emph{garlic}/\emph{decayed}/\emph{fish} malodors in olfaction) are severely right-skewed and zero-inflated. Standard $L_2$-loss models (Ridge, mean-squared Random Forests) predict toward the conditional mean rather than the conditional median, causing systematic mean absolute error (MAE) inflation---sometimes performing worse than predicting a constant training median \citep{koenker1978quantiles}.
-    \item \textbf{Rare-grade ordinal collapse and unquantified small-sample uncertainty:} Trained sensory scorecards typically follow discrete ordinal scales (e.g., $0\text{--}6$ or $3\text{--}9$) where extreme high-intensity or defective grades represent $<1\%\text{--}4\%$ of cells. Regression-to-the-mean shrinkage causes naive rounding or fixed cutpoints to yield near-$0\%$ recall on extreme grades, while point predictions provide no finite-sample coverage guarantees across unseen product styles or small subclasses \citep{barber2021jackknife,angelopoulos2023conformal}.
-    \item \textbf{Collinearity dilution and structural confounding in attribution:} Chemical compounds produced by shared metabolic or biosynthetic pathways (e.g., yeast ethyl esters, hop sesquiterpenes, or correlated molecular topological indices) exhibit strong pairwise collinearity. Standard linear weights split across collinear clusters, while group-level product categories (beer style, wine color, or heteroatom structural class) confound marginal feature importance---causing broad class markers (e.g., beer color or total $\mathrm{SO}_2$) to masquerade as direct flavor drivers \citep{mehmood2012pls,meinshausen2010stability,shah2013complementary,chernozhukov2018dml}.
-    \item \textbf{Poorly calibrated class gating in $p \approx n$ regimes:} Counterfactual style transfer relies on a style classifier to verify target membership. Uncalibrated linear classifiers in high-dimensional multi-class regimes (e.g., $22$ fine beer styles with minority classes as small as $n=3$) suffer low accuracy and severe expected calibration error (ECE), undermining downstream transfer evaluation \citep{ledoit2004shrinkage,sadinle2019lac}.
-    \item \textbf{Dense, unactionable, and unsafe counterfactual transfers:} Sampling-based conditional generators such as Gaussian Copulas or unconstrained prototype interpolations simultaneously alter $>93\%$ of all chemical coordinates, rendering the resulting spectra physically unactionable for brewers, oenologists, or flavor chemists, while offering no coordinate-selective protection against proxy off-flavor deterioration \citep{wachter2018counterfactual,mothilal2020dice}.
+    \item \textbf{Skewness--loss mismatch on safety-critical defect proxies:} Defect targets (such as oxidized \emph{stale hops} in beer or \emph{garlic}/\emph{decayed}/\emph{fish} malodors in olfaction) are severely right-skewed and zero-inflated. Standard $L_2$-loss regressors (Ridge, mean-squared Random Forests) target the conditional mean rather than the conditional median, causing systematic mean absolute error (MAE) inflation---sometimes performing worse than predicting a constant training median~\cite{koenker1978quantiles}.
+    \item \textbf{Rare-grade ordinal collapse and unquantified finite-sample uncertainty:} Domain scorecards typically follow discrete ordinal scales (e.g., $0\text{--}6$ or $3\text{--}9$) in which extreme high-intensity or defective grades represent $<1\%\text{--}4\%$ of observations. Regression-to-the-mean shrinkage causes naive rounding or fixed cutpoints to yield near-$0\%$ recall on extreme grades, while point predictions offer no distribution-free finite-sample coverage guarantees under small samples or unseen product groups~\cite{barber2021jackknife,angelopoulos2023conformal}.
+    \item \textbf{Collinearity dilution and structural confounding in feature attribution:} Co-expressed variables generated by shared underlying pathways or molecular descriptors exhibit strong pairwise collinearity. Standard linear weights dilute across correlated clusters, while discrete group labels (beer style, wine color, or chemical heteroatom class) confound marginal feature importance---causing broad class markers (e.g., beer color or total $\mathrm{SO}_2$) to masquerade as direct drivers~\cite{wold2001pls,mehmood2012pls,meinshausen2010stability,shah2013complementary,chernozhukov2018dml}.
+    \item \textbf{Poorly calibrated multi-class gating in $p \approx n$ regimes:} Algorithmic counterfactual recourse relies on a probabilistic gate to certify target-class membership. Uncalibrated linear classifiers in high-dimensional multi-class settings (e.g., $22$ fine beer styles with minority classes as small as $n=3$) suffer low accuracy and severe expected calibration error (ECE), undermining downstream recourse verification~\cite{ledoit2004shrinkage,sadinle2019lac}.
+    \item \textbf{Dense, unactionable, and unsafe counterfactual interventions:} Sampling-based conditional generators such as Gaussian Copulas or unconstrained prototype shifts simultaneously perturb $>93\%$ of all input coordinates, violating the sparsity and manifold-feasibility requirements of real-world algorithmic recourse~\cite{wachter2018counterfactual,mothilal2020dice,poyiadzi2020face,karimi2022recourse,zhu2024counterfactual} while offering no coordinate-selective protection against proxy off-flavor escalation.
 \end{enumerate}
 
-To resolve all five challenges within one cohesive methodology, we present a unified three-module statistical learning framework designed specifically for high-dimensional small-sample chemical--sensory profiles. Rather than treating prediction, attribution, and editing as isolated heuristics, each module feeds calibrated structural and uncertainty information into the next:
+To resolve all five failure modes within a single cohesive architecture, we present a unified three-module statistical learning and decision-support framework designed for high-dimensional small-sample multi-output profiles. Rather than applying isolated off-the-shelf models, each module transmits calibrated structural, deconfounded, and uncertainty information to the next:
 
 \begin{itemize}
-    \item \textbf{Module 1 (Structure-Constrained Multi-Output Prediction, Skewness-Aware $L_1$ Proxies, and Ordinal--Conformal Calibration):} We formulate an exact closed-form Sylvester eigendecomposition solver for dual-graph regularized multi-output regression exploiting both the chemical co-expression Laplacian $L_X$ and the sensory co-variation Laplacian $L_Y$ \citep{belkin2006manifold}, hybridize it with nonlinear tree ensembles \citep{breiman2001rf,geurts2006et}, introduce domain-origin-filtered $L_1$ gradient boosting (\texttt{XGB-L1}; \citealp{chen2016xgboost}) for skewed defect proxies, apply strictly fold-calibrated quantile-matched ordinal thresholding to break extreme-grade collapse, and attach distribution-free cross-conformal prediction intervals \citep{barber2021jackknife,angelopoulos2023conformal}.
-    \item \textbf{Module 2 (Deconfounded \& Size-Normalized Graph-Grouped Stability Attribution):} We integrate empirical-Bayes Frisch--Waugh--Lovell (double/debiased machine learning; \citealp{chernozhukov2018dml}) group orthogonalization with size-normalized co-expression cluster aggregation and complementary half-sample stability selection \citep{shah2013complementary}. We further prove empirically via semi-synthetic ground-truth oracles built on real covariance matrices that unnormalized $L_2$ cluster norms induce cluster-size bias, whereas size-normalized aggregation reduces attribution FDR@3 by up to $98\%$.
-    \item \textbf{Module 3 (Calibrated Discriminant Gating and Sparse Manifold-Feasible Conformal-Safe Counterfactual Editing, SM-CSCE):} We replace brittle single-model gates with a calibrated ensemble combining Ledoit--Wolf Shrinkage-LDA \citep{ledoit2004shrinkage}, regularized multinomial logistic regression with co-expression module features, hierarchical class modeling, and Least Ambiguous Set-Valued (LAC) conformal sets \citep{sadinle2019lac}. We then solve bounded sparse counterfactual optimization in Yeo--Johnson space \citep{yeo2000power} regularized by Ledoit--Wolf Mahalanobis manifold plausibility and guarded by exact chemical bounds plus a selective coordinate-wise defect guard.
-    \item \textbf{Multi-Benchmark and Oracle Verification:} We validate the complete pipeline across three independent public chemical--sensory benchmarks---Belgian Beer, DREAM Olfaction, and UCI Wine Quality---together with three matched semi-synthetic ground-truth oracles and systematic ablations, demonstrating consistent generalization from $n=250$ to $n=6{,}497$ and from $p=11$ to $p=225$.
+    \item \textbf{Module 1 (Structure-Constrained Multi-Output Learning, Skewness-Aware $L_1$ Proxies, and Ordinal--Conformal Calibration):} We derive an exact closed-form Sylvester eigendecomposition solver for dual-graph regularized multi-output regression exploiting both the feature co-expression Laplacian $L_X$ and the target co-variation Laplacian $L_Y$~\cite{belkin2006manifold,borchani2015multioutput}, hybridize it with randomized tree ensembles~\cite{breiman2001rf,geurts2006et}, introduce domain-origin-filtered $L_1$ gradient boosting (\texttt{XGB-L1}~\cite{chen2016xgboost}) for skewed defect proxies, apply strictly fold-calibrated quantile-matched ordinal thresholding to break extreme-grade collapse, and attach distribution-free cross-conformal prediction intervals~\cite{barber2021jackknife,angelopoulos2023conformal}.
+    \item \textbf{Module 2 (Deconfounded and Size-Normalized Graph-Grouped Stability Attribution):} We integrate empirical-Bayes Frisch--Waugh--Lovell double/debiased machine learning (DML) group orthogonalization~\cite{chernozhukov2018dml} with size-normalized co-expression cluster aggregation and complementary half-sample stability selection~\cite{shah2013complementary}. Through semi-synthetic ground-truth oracles built directly on real covariance matrices, we demonstrate that unnormalized $L_2$ cluster norms induce a mechanical $\sqrt{|C_m|}$ big-cluster bias, whereas size-normalized aggregation reduces attribution false discovery rate (FDR@3) by up to $98\%$.
+    \item \textbf{Module 3 (Calibrated Discriminant Gating and Sparse Manifold-Feasible Conformal-Safe Counterfactual Editing, SM-CSCE):} We replace brittle single-model gates with a calibrated ensemble combining Ledoit--Wolf Shrinkage-LDA~\cite{ledoit2004shrinkage}, regularized multinomial logistic regression with co-expression module features, RBF-SVC, ExtraTrees, a two-level hierarchical taxonomy classifier, and Least Ambiguous Set-Valued (LAC) conformal prediction sets~\cite{sadinle2019lac}. We then solve bounded sparse counterfactual recourse optimization in Yeo--Johnson space~\cite{yeo2000power}, regularized by Ledoit--Wolf Mahalanobis manifold plausibility and protected by exact hard domain bounds plus a selective coordinate-wise defect guard.
+    \item \textbf{Cross-Domain Benchmarks, Stress Tests, and Open Reproducibility:} We validate the complete methodology across three independent real-world public benchmarks---Belgian Beer, DREAM Olfaction, and UCI Wine Quality---together with linear and nonlinear semi-synthetic ground-truth oracles, nested-CV adaptive stacking, and unseen-group covariate-shift conformal stress tests~\cite{tibshirani2019covariate} (detailed in Online Resource~1). All code, benchmark datasets, and scripts execute end-to-end in $8.3\,\mathrm{min}$ on a standard workstation CPU.
 \end{itemize}
 
 % ==============================================================================
-\section{Materials and Benchmark Datasets}
+\section{Related Work}
+\label{sec:related}
+% ==============================================================================
+
+Our framework bridges four active research lines in applied intelligence and statistical machine learning that have largely evolved in isolation. Table~\ref{tab:related_work} summarizes how our coupled three-module design addresses the specific gaps left by each paradigm.
+
+\subsection{High-Dimensional Multi-Output Tabular Learning and Stacking}
+Multi-output regression aims to exploit inter-target dependencies when predicting $q > 1$ correlated responses jointly~\cite{borchani2015multioutput}. In small-sample scientific tables ($p \approx n$), classical latent-variable models such as Partial Least Squares Regression (PLS-R)~\cite{wold2001pls} remain widely used, while large-scale tabular benchmarks confirm that randomized tree ensembles (Random Forests~\cite{breiman2001rf}, ExtraTrees~\cite{geurts2006et}, and gradient-boosted trees~\cite{chen2016xgboost}) routinely outperform deep neural architectures on medium- and small-sample heterogeneous tabular data~\cite{grinsztajn2022tabular}. Graph and manifold regularization~\cite{belkin2006manifold} offer principled smoothing across correlated variables, yet existing pipelines rarely couple dual feature--target graph regularization with stacked generalization~\cite{wolpert1992stacked} learned strictly inside nested cross-validation, nor do they resolve $L_2$ loss--skewness mismatch on zero-inflated defect responses~\cite{koenker1978quantiles}.
+
+\subsection{Conformal Uncertainty Quantification Under Small Samples and Shift}
+Conformal prediction provides distribution-free, finite-sample marginal coverage guarantees without parametric residual assumptions~\cite{vovk2022alrw,angelopoulos2023conformal}. Recent advances include conformalized quantile regression for heteroscedastic intervals~\cite{romano2019cqr}, jackknife+ and cross-conformal resampling for data-efficient small-sample calibration~\cite{barber2021jackknife}, and Least Ambiguous Set-Valued (LAC) classifiers for multi-class prediction sets~\cite{sadinle2019lac}. Beyond exchangeable data, covariate-shift weighted conformal prediction~\cite{tibshirani2019covariate}, online adaptive conformal inference~\cite{gibbs2021aci}, and out-of-distribution conformal classification~\cite{nanopoulos2025conformal} address distribution shifts. However, combining cross-conformal two-sided and one-sided safety bounds with leak-free quantile-matched ordinal tail calibration and unseen-group shift calibration (LOGO/LOCO) in $p \approx n$ multi-output domains remains underexplored.
+
+\subsection{Confounding-Aware Feature Attribution and Stability Selection}
+Post-hoc explainability methods such as SHAP~\cite{lundberg2017shap}, tree impurity scores, and PLS variable-importance rankings~\cite{mehmood2012pls} measure marginal or conditional predictive associations, which are heavily distorted when collinear feature clusters interact with strong discrete group confounders (such as product style or color). Stability selection via complementary subsampling~\cite{meinshausen2010stability,shah2013complementary} provides finite-sample error control for high-dimensional variable selection, while double/debiased machine learning (DML)~\cite{chernozhukov2018dml} isolates direct structural effects through Neyman-orthogonal residualization. Existing attribution pipelines seldom unify empirical-Bayes DML group orthogonalization with collinearity-aware module grouping---and, as shown in Proposition~\ref{prop:cluster_bias}, naive unnormalized $L_2$ cluster norms inadvertently introduce a polynomial big-cluster bias.
+
+\subsection{Actionable, Manifold-Feasible, and Safe Counterfactual Recourse}
+Algorithmic recourse shifts explainable AI from passive attribution to actionable intervention design~\cite{wachter2018counterfactual,karimi2022recourse,verma2024counterfactual}. Foundational methods enforce linear actionability constraints~\cite{ustun2019actionable}, diversity across candidate recourses (DiCE~\cite{mothilal2020dice}), density-weighted feasible paths on the data manifold (FACE~\cite{poyiadzi2020face}), generative latent-space plausibility (C-CHVAE~\cite{pawelczyk2020cchvae}), and selection-bias-mitigated counterfactual embeddings~\cite{zhu2024counterfactual}. In scientific formulation, however, dense conditional samplers (such as Gaussian Copulas) still modify nearly every feature simultaneously while lacking coordinate-selective protection against nonlinear off-flavor or defect proxies. Our SM-CSCE module bridges this gap by enforcing exact $k$-sparsity, Mahalanobis manifold plausibility, hard domain caps, and provable coordinate-wise defect non-worsening.
+
+\begin{sidewaystable}
+\caption{Comparison of existing methodological paradigms against the proposed unified framework across key requirements for trustworthy high-dimensional small-sample decision support}
+\label{tab:related_work}
+\begingroup\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{p{3.5cm}p{2.5cm}p{2.5cm}p{2.6cm}p{2.8cm}p{2.5cm}}
+\toprule
+Methodological Paradigm (Key Refs.) & Dual-Graph Multi-Output & Rare-Tail Ordinal + CP UQ & Group-Deconf.\ Attribution & Sparse Manifold Recourse & Selective Defect Guard \\
+\midrule
+Classical PLS-R / VIP~\cite{wold2001pls,mehmood2012pls} & Partial (latent) & No & No & No & No \\
+Tree Ensembles + SHAP~\cite{breiman2001rf,geurts2006et,chen2016xgboost,lundberg2017shap} & Tree-only & No & No (confounded) & No & No \\
+Conformal Prediction / Shift UQ~\cite{barber2021jackknife,tibshirani2019covariate,angelopoulos2023conformal,nanopoulos2025conformal} & Agnostic & Yes (UQ only) & No & No & No \\
+DML / Stability Selection~\cite{meinshausen2010stability,shah2013complementary,chernozhukov2018dml} & No & No & Yes (feature-level) & No & No \\
+Dense Copula Screening~\cite{schreurs2024beer} & No & No & No & No ($>93\%$ edited) & Partial (unselective) \\
+Counterfactual Recourse (DiCE/FACE)~\cite{mothilal2020dice,poyiadzi2020face,pawelczyk2020cchvae,karimi2022recourse} & No & No & No & Partial (unbounded proxy) & No \\
+\textbf{Proposed Unified Framework} & \textbf{Yes (Exact Sylvester + Stacking)} & \textbf{Yes (Quantile + CP/Shift)} & \textbf{Yes (EB-DML + Peak Norm)} & \textbf{Yes ($\|\Delta x\|_0 \le k$, Mahal.)} & \textbf{Yes (Provable 100\% Safe)} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{sidewaystable}
+
+% ==============================================================================
+\section{Benchmark Datasets and Validation Protocols}
 \label{sec:data}
 % ==============================================================================
 
-To prevent single-dataset overfitting and establish cross-domain generality across sample sizes, dimensionalities, and sensory modalities, all three modules were evaluated on three publicly archived chemical--sensory benchmarks summarized in Table~\ref{tab:datasets}.
+To avoid single-dataset overfitting and establish cross-domain generality across sample sizes, feature dimensionalities, target counts, and confounding structures, all three modules were evaluated on three publicly archived chemical--sensory benchmarks summarized in Table~\ref{tab:datasets}.
 
-\begin{table}[!htbp]
+\begin{table}[t]
 \centering
-\caption{Summary of the three independent public chemical--sensory benchmark datasets evaluated in this study.}
+\caption{Summary of the three independent public real-world benchmark datasets evaluated in this study}
 \label{tab:datasets}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccl}
+\begingroup\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{1.9cm}rrrp{2.0cm}p{1.0cm}p{2.7cm}}
 \toprule
-Benchmark (Source) & $n$ & $p$ & $q$ & Group Confounder & Missingness & Domain Safety Constraints \\
+Benchmark (Source) & $n$ & $p$ & $q$ & Group Confounder & Miss. & Domain Safety Constraints \\
 \midrule
-Belgian Beer \citep{schreurs2024beer} & 250 & 225 & 50 & 22 fine styles ($n_g \in [3,31]$) & $0.126\%$ (73 cells) & 9 off-flavor thresholds + \texttt{stale\_hops} proxy \\
-DREAM Olfaction \citep{keller2017dream} & 338 & 206 & 21 & 6 chemical classes ($n_g \in [11,92]$) & $<0.5\%$ & Constitutional $\text{nS}, \text{nN}$ non-increase + 4-note malodor proxy \\
-UCI Wine Quality \citep{cortez2009wine} & 6{,}497 & 11 & 1 & 2 colors (1{,}599 Red, 4{,}898 White) & $0\%$ & Volatile acidity, $\mathrm{SO}_2 \le 160\,$mg/L, chlorides non-increase \\
+Belgian Beer~\cite{schreurs2024beer} & 250 & 225 & 50 & 22 fine styles ($n_g \in [3,31]$) & $0.126\%$ (73 cells) & 9 off-flavor thresholds + \texttt{stale\_hops} proxy \\
+DREAM Olfaction~\cite{keller2017dream} & 338 & 206 & 21 & 6 chemical classes ($n_g \in [11,92]$) & $<0.5\%$ & Constitutional $\text{nS}, \text{nN}$ non-increase + 4-note malodor proxy \\
+UCI Wine Quality~\cite{cortez2009wine} & 6{,}497 & 11 & 1 & 2 colors (1{,}599 Red, 4{,}898 White) & $0\%$ & Volatile acidity, $\mathrm{SO}_2 \le 160\,$mg/L, chlorides non-increase \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
+\endgroup
 \end{table}
 
 \subsection{Primary Benchmark: Belgian Commercial Beer Profiles}
-The primary dataset comprises $n=250$ commercial Belgian beers profiled across $231$ analytical chemical/physicochemical variables and evaluated by a trained descriptive sensory panel across $50$ standardized continuous sensory attributes ($15$ aroma, $15$ flavor, and $20$ palate/off-flavor/overall attributes) \citep{schreurs2024beer}. To avoid circularity in attribution and editing, five deterministic composite aggregates (\texttt{kcalperc}, \texttt{esters\_sum}, \texttt{aroma\_hops\_sum}, \texttt{acids\_sum}, \texttt{sulfur\_sum}) and one internal standard (\texttt{X3.methyl.2.butenal}) were excluded, yielding $p=225$ candidate predictors. Missing values ($73/57{,}750$ cells, $0.1264\%$, distributed across $9$ compounds and $63$ beers) were imputed strictly inside every cross-validation training fold using training medians. Chemical co-expression correlations ($225 \times 225$ Spearman matrix) yielded $17$ multi-node co-expression clusters ($171$ total modules including singletons at $|\rho| \ge 0.70$). Sensory threshold metadata from \citet{schreurs2024beer} provided non-target-leaking chemical-origin annotations ($77$ hop-derived compounds, $24$ literature aging-annotated compounds) and nine off-flavor upper limits on the dataset scale: seven compounds with literature sensory thresholds (\texttt{DMS}, \texttt{X2.3.butanedione}/diacetyl, \texttt{X4VG}, \texttt{acetaldehyde}, \texttt{H2S}, \texttt{DES}, \texttt{SO2.mg.L.}), bounded by $\max(x_{0,k}, \tau_k)$, and two compounds without consensus thresholds (\texttt{X.E..2.nonenal}, \texttt{MeSH}), constrained to strict non-increase $x'_k \le x_{0,k}$.
+The primary benchmark comprises $n=250$ commercial Belgian beers profiled across $231$ analytical chemical and physicochemical variables and rated by a trained descriptive sensory panel across $50$ standardized continuous sensory targets ($15$ aroma, $15$ flavor, and $20$ palate, off-flavor, and overall attributes)~\cite{schreurs2024beer}. To eliminate algebraic circularity in attribution and recourse, five deterministic composite aggregates (\texttt{kcalperc}, \texttt{esters\_sum}, \texttt{aroma\_hops\_sum}, \texttt{acids\_sum}, \texttt{sulfur\_sum}) and one internal standard (\texttt{X3.methyl.2.butenal}) were excluded, yielding $p=225$ predictors. Missing entries ($73/57{,}750$ cells, $0.1264\%$, spread over $9$ variables and $63$ beers) were imputed strictly inside every training fold via training medians. Pairwise Spearman correlations ($225 \times 225$) yielded $17$ multi-node co-expression clusters ($171$ total modules including singletons at $|\rho| \ge 0.70$). Domain metadata from Schreurs et al.~\cite{schreurs2024beer} supplied non-target-leaking feature-origin tags ($77$ hop-derived compounds, $24$ aging-annotated compounds) and nine off-flavor safety caps on the dataset scale: seven variables with published sensory thresholds (\texttt{DMS}, \texttt{X2.3.butanedione}/diacetyl, \texttt{X4VG}, \texttt{acetaldehyde}, \texttt{H2S}, \texttt{DES}, \texttt{SO2.mg.L.}), bounded by $\max(x_{0,k}, \tau_k)$, and two variables without consensus thresholds (\texttt{X.E..2.nonenal}, \texttt{MeSH}), constrained to strict non-increase $x'_k \le x_{0,k}$.
 
 \subsection{External Benchmark 1: DREAM Olfaction Molecular--Perceptual Dataset}
-The DREAM Olfaction benchmark \citep{keller2016olfactory,keller2017dream,hamel2024pyrfume} mirrors the high-dimensional small-sample multi-output regime of Belgian beer. High-intensity human panel mean ratings across $49$ subjects for $q=21$ perceptual descriptors (\texttt{VALENCE/PLEASANTNESS}, \texttt{INTENSITY/STRENGTH}, and $19$ semantic odor notes) were matched by PubChem CID between the official DREAM training perceptual matrix and Dragon physicochemical descriptor table, yielding $n=338$ odorant molecules. Applying strictly unsupervised filtering (missing rate $<5\%$, $>10$ unique values, retaining $14$ core constitutional/physicochemical descriptors and greedy deduplication at $|r| < 0.92$) produced $p=206$ non-redundant descriptors forming $20$ co-expression clusters at $|\rho| \ge 0.70$. Six objective structural classes were defined from constitutional atom counts without target peeking: \emph{Aliphatic\_O} ($92$), \emph{Ester} ($90$), \emph{Aromatic\_O} ($64$), \emph{Nitrogen} ($41$), \emph{Sulfur} ($40$), and \emph{Hydrocarbon\_Other} ($11$). Several malodor notes exhibited severe right-skewness matching \texttt{stale\_hops} in beer: \texttt{GARLIC} (skewness $=4.10$), \texttt{FISH} ($3.35$), \texttt{DECAYED} ($2.97$), and \texttt{SWEATY} ($2.20$).
+The DREAM Olfaction benchmark~\cite{keller2016olfactory,keller2017dream,hamel2024pyrfume} mirrors the high-dimensional small-sample multi-output regime of Belgian Beer. High-intensity human panel mean ratings across $49$ subjects for $q=21$ perceptual descriptors (\texttt{VALENCE/PLEASANTNESS}, \texttt{INTENSITY/STRENGTH}, and $19$ semantic odor notes) were matched by PubChem CID between the official DREAM training perceptual matrix and the Dragon molecular descriptor table, giving $n=338$ molecules. Strictly unsupervised filtering (missingness $<5\%$, $>10$ unique values, retaining $14$ core constitutional/physicochemical descriptors and greedy deduplication at $|r| < 0.92$) produced $p=206$ non-redundant predictors forming $20$ co-expression clusters at $|\rho| \ge 0.70$. Six objective structural classes were constructed solely from constitutional atom counts without target peeking: \emph{Aliphatic\_O} ($92$), \emph{Ester} ($90$), \emph{Aromatic\_O} ($64$), \emph{Nitrogen} ($41$), \emph{Sulfur} ($40$), and \emph{Hydrocarbon\_Other} ($11$). Four malodor targets exhibited strong right-skewness parallel to \texttt{stale\_hops} in beer: \texttt{GARLIC} (skewness $=4.10$), \texttt{FISH} ($3.35$), \texttt{DECAYED} ($2.97$), and \texttt{SWEATY} ($2.20$).
 
 \subsection{External Benchmark 2: UCI Wine Quality Dataset}
-The UCI Wine Quality benchmark \citep{cortez2009wine} combines $1{,}599$ red and $4{,}898$ white Portuguese \emph{Vinho Verde} wines ($n=6{,}497$, $p=11$ physicochemical parameters) rated on a severely imbalanced $7$-grade ordinal sensory quality scale ($3\text{--}9$): grade $3$ ($n=30$, $0.46\%$), grade $4$ ($216$, $3.32\%$), grade $5$ ($2{,}138$, $32.91\%$), grade $6$ ($2{,}836$, $43.65\%$), grade $7$ ($1{,}079$, $16.61\%$), grade $8$ ($193$, $2.97\%$), and grade $9$ ($5$, $0.08\%$). Wine color (\emph{Red} vs.\ \emph{White}) serves as a strong real-world confounder, while enological defect constraints restrict volatile acidity (acetic spoilage) and chlorides to non-increase ($x'_k \le x_{0,k}$) and total $\mathrm{SO}_2$ to $\max(x_{0,k}, 160\,\mathrm{mg/L})$.
+The UCI Wine Quality benchmark~\cite{cortez2009wine} merges $1{,}599$ red and $4{,}898$ white Portuguese \emph{Vinho Verde} wines ($n=6{,}497$, $p=11$ physicochemical features) evaluated on a severely imbalanced $7$-grade ordinal quality scale ($3\text{--}9$): grade $3$ ($n=30$, $0.46\%$), grade $4$ ($216$, $3.32\%$), grade $5$ ($2{,}138$, $32.91\%$), grade $6$ ($2{,}836$, $43.65\%$), grade $7$ ($1{,}079$, $16.61\%$), grade $8$ ($193$, $2.97\%$), and grade $9$ ($5$, $0.08\%$). Wine color (\emph{Red} vs.\ \emph{White}) acts as a strong structural confounder, while domain safety constraints restrict volatile acidity (acetic spoilage) and chlorides to non-increase ($x'_k \le x_{0,k}$) and total $\mathrm{SO}_2$ to $\max(x_{0,k}, 160\,\mathrm{mg/L})$.
 
 \subsection{Leak-Free Validation Protocols}
-All imputers, nonlinear transforms (\texttt{arcsinh} or Yeo--Johnson; \citealp{yeo2000power}), scalers, graph Laplacians $L_Y$, ordinal cutpoints, and conformal quantiles were fitted exclusively on training folds, avoiding the selection-leakage pitfalls highlighted in chemometric validation \citep{krstajic2014cv}. Multi-output regression and defect proxies used $5$-repeat $\times$ $5$-fold cross-validation ($25$ splits) on Beer and DREAM, and $3$-repeat $\times$ $5$-fold stratified CV ($15$ splits) on Wine. Style gating on Beer used $5$-repeat $\times$ $3$-fold stratified CV so the smallest style (\emph{Faro}, $n=3$) appeared in every fold. Out-of-domain generalization was assessed via Leave-One-Style-Out (LOGO, $22$ unseen beer styles) and Leave-One-Chemical-Class-Out (LOCO, $6$ unseen DREAM structural classes). Paired model comparisons employed the Nadeau--Bengio corrected resampled $t$-test \citep{nadeau2003inference} to account for fold overlap.
+Every imputer, nonlinear transform (\texttt{arcsinh} or Yeo--Johnson~\cite{yeo2000power}), scaler, target graph Laplacian $L_Y$, ordinal cutpoint vector, and conformal quantile was fitted strictly on training folds to eliminate selection-leakage bias~\cite{krstajic2014cv}. Multi-output regression and defect proxy evaluations used $5$-repeat $\times$ $5$-fold cross-validation ($25$ splits) on Beer and DREAM, and $3$-repeat $\times$ $5$-fold stratified CV ($15$ splits) on Wine. Style gating on Beer used $5$-repeat $\times$ $3$-fold stratified CV so that the smallest class (\emph{Faro}, $n=3$) appeared in every fold. Out-of-domain generalization was assessed via Leave-One-Style-Out (LOGO, $22$ unseen beer styles) and Leave-One-Chemical-Class-Out (LOCO, $6$ unseen DREAM classes). Paired significance tests employed the Nadeau--Bengio corrected resampled $t$-test~\cite{nadeau2003inference} to account for fold overlap.
 
 % ==============================================================================
 \section{Methodology}
 \label{sec:methods}
 % ==============================================================================
 
-Let $X \in \mathbb{R}^{n \times p}$ denote the analytical chemical matrix, $Y \in \mathbb{R}^{n \times q}$ the sensory response matrix, and $g \in \{1,\dots,G\}^n$ the discrete product style or chemical-class label. Our unified framework couples three modules illustrated in Figure~\ref{fig:architecture} and formulated below.
+Let $X \in \mathbb{R}^{n \times p}$ denote the standardized feature matrix, $Y \in \mathbb{R}^{n \times q}$ the multi-output response matrix, and $g \in \{1,\dots,G\}^n$ the discrete group or class label. Our unified framework integrates three coupled modules illustrated in Fig.~\ref{fig:architecture} and formulated below.
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig0_framework_architecture.pdf}
-    \caption{Overview of the unified three-module chemometrics framework. High-dimensional chemical profiles, co-expression/sensory graphs ($G_X, G_Y$), group confounders, and domain safety priors flow through Module~1 (dual-graph multi-output prediction, skewness-aware $L_1$ defect proxies, ordinal calibration, and cross-conformal UQ), Module~2 (empirical-Bayes DML deconfounding and size-normalized module stability selection), and Module~3 (calibrated discriminant gating and sparse manifold-feasible counterfactual editing with a selective coordinate-wise defect guard).}
+    \caption{Overview of the unified three-module statistical learning and decision-support framework. High-dimensional feature profiles, co-expression and response graphs ($G_X, G_Y$), group confounders, and domain safety constraints flow through Module~1 (dual-graph multi-output learning, skewness-aware $L_1$ defect proxies, ordinal calibration, and cross-conformal UQ), Module~2 (empirical-Bayes DML deconfounding and size-normalized module stability selection), and Module~3 (calibrated discriminant gating and sparse manifold-feasible counterfactual recourse with a selective coordinate-wise defect guard)}
     \label{fig:architecture}
 \end{figure}
 
-\subsection{Module 1: Dual-Graph Multi-Output Prediction, Skewness-Aware $L_1$ Proxies, and Ordinal--Conformal Calibration}
+\subsection{Module 1: Dual-Graph Multi-Output Learning, Skewness-Aware $L_1$ Proxies, and Ordinal--Conformal Calibration}
 
-\subsubsection{Closed-Form Dual-Graph Multi-Task Regression}
-Given a weighted nonnegative chemical co-expression adjacency matrix $A_X \in \mathbb{R}^{p \times p}$ (constructed from pairwise Spearman correlations $|\rho_{ij}| \ge 0.50$) and a training-fold sensory co-variation adjacency matrix $A_Y \in \mathbb{R}^{q \times q}$ ($\rho_{ab} \ge 0.35$), let $L_X = I_p - D_X^{-1/2} A_X D_X^{-1/2}$ and $L_Y = I_q - D_Y^{-1/2} A_Y D_Y^{-1/2}$ denote their normalized graph Laplacians (with diagonal zeroed on isolated nodes so standard ridge handles isolates cleanly). For centered targets $Y_c = Y - \mathbf{1}\bar{y}^\top$, dual-graph regularized multi-output regression solves:
+\subsubsection{Closed-Form Dual-Graph Multi-Output Regression}
+Given a weighted nonnegative feature co-expression adjacency matrix $A_X \in \mathbb{R}^{p \times p}$ (constructed from pairwise Spearman correlations $|\rho_{ij}| \ge 0.50$) and a training-fold target co-variation adjacency matrix $A_Y \in \mathbb{R}^{q \times q}$ ($\rho_{ab} \ge 0.35$), let $L_X = I_p - D_X^{-1/2} A_X D_X^{-1/2}$ and $L_Y = I_q - D_Y^{-1/2} A_Y D_Y^{-1/2}$ denote their normalized graph Laplacians (with diagonal zeroed on isolated nodes so standard ridge handles isolates cleanly). For centered responses $Y_c = Y - \mathbf{1}\bar{y}^\top$, dual-graph regularized multi-output regression solves:
 \begin{equation}
 \label{eq:dual_graph}
 \min_{W \in \mathbb{R}^{p \times q}}\ \frac{1}{2}\|Y_c - XW\|_F^2 + \frac{\lambda_0}{2}\|W\|_F^2 + \frac{\lambda_X}{2}\operatorname{tr}(W^\top L_X W) + \frac{\lambda_Y}{2}\operatorname{tr}(W L_Y W^\top).
@@ -138,62 +162,76 @@ Setting the matrix gradient to zero yields the symmetric Sylvester equation:
 \label{eq:sylvester}
 \underbrace{(X^\top X + \lambda_0 I_p + \lambda_X L_X)}_{A} W + W \underbrace{(\lambda_Y L_Y)}_{B} = X^\top Y_c.
 \end{equation}
-Because $A \succeq 0$ and $B \succeq 0$ are real symmetric, eigendecompositions $A = U_A \operatorname{diag}(\alpha) U_A^\top$ and $B = U_B \operatorname{diag}(\beta) U_B^\top$ yield the exact global optimum in $O(p^3 + q^3)$ time:
+Because $A \succeq 0$ and $B \succeq 0$ are real symmetric, eigendecompositions $A = U_A \operatorname{diag}(\alpha) U_A^\top$ and $B = U_B \operatorname{diag}(\beta) U_B^\top$ produce the exact global optimum in $O(p^3 + q^3)$ time:
 \begin{equation}
 \label{eq:sylvester_sol}
 \widehat{W} = U_A \left[ \frac{U_A^\top (X^\top Y_c) U_B}{\alpha \mathbf{1}_q^\top + \mathbf{1}_p \beta^\top} \right] U_B^\top,
 \end{equation}
-where division is element-wise. Setting $\lambda_X=0$ or $\lambda_Y=0$ recovers clean graph ablations ($G_Y$-only, $G_X$-only, and plain Ridge). To capture higher-order chemical interactions alongside global linear covariance structure, we form a convex hybrid ensemble combining Dual-Graph predictions with Multi-Output ExtraTrees \citep{geurts2006et} and Random Forest \citep{breiman2001rf}.
+where division is element-wise. Setting $\lambda_X=0$ or $\lambda_Y=0$ recovers clean structural ablations ($G_Y$-only, $G_X$-only, and plain Ridge).
+
+\begin{proposition}[Global Optimality and Complexity of Dual-Graph Regression]
+\label{prop:sylvester}
+Let $L_X \in \mathbb{R}^{p \times p}$ and $L_Y \in \mathbb{R}^{q \times q}$ be symmetric positive semidefinite normalized graph Laplacians. For any $\lambda_0 > 0$ and $\lambda_X, \lambda_Y \ge 0$, the dual-graph objective in Eq.~\eqref{eq:dual_graph} is strictly convex, admits the unique global minimizer $\widehat{W}$ given by Eq.~\eqref{eq:sylvester_sol}, and is computable in $O(p^3 + q^3 + p^2 q + p q^2)$ time.
+\end{proposition}
+\par\noindent\textit{Proof.}\ Vectorizing $W$ yields a quadratic objective with Hessian $H = I_q \otimes (X^\top X + \lambda_0 I_p + \lambda_X L_X) + (\lambda_Y L_Y) \otimes I_p = I_q \otimes A + B \otimes I_p$. Since $X^\top X \succeq 0$, $L_X \succeq 0$, $L_Y \succeq 0$, and $\lambda_0 > 0$, every eigenvalue $\alpha_r$ of $A$ satisfies $\alpha_r \ge \lambda_0 > 0$ and every eigenvalue $\beta_s$ of $B$ satisfies $\beta_s \ge 0$. Hence all eigenvalues of $H$ satisfy $\alpha_r + \beta_s \ge \lambda_0 > 0$, establishing strict convexity and invertibility of every denominator in Eq.~\eqref{eq:sylvester_sol}. Multiplying Eq.~\eqref{eq:sylvester} on the left by $U_A^\top$ and right by $U_B$ diagonalizes the linear system into independent scalar equations $(\alpha_r + \beta_s)\widetilde{W}_{rs} = (U_A^\top X^\top Y_c U_B)_{rs}$, whose solution transforms back to Eq.~\eqref{eq:sylvester_sol}. Two symmetric eigendecompositions require $O(p^3 + q^3)$ flops and matrix multiplications require $O(p^2 q + pq^2)$ flops.\hfill\openbox\par\medskip
+
+To capture higher-order nonlinear feature interactions alongside global dual-graph covariance structure, we combine Dual-Graph predictions with Multi-Output ExtraTrees~\cite{geurts2006et} and Random Forest~\cite{breiman2001rf} via both a fixed convex blend and strictly leak-free \emph{nested inner-CV adaptive simplex stacking}~\cite{wolpert1992stacked}, which solves $\min_{w \ge 0,\,\sum_m w_m = 1} \frac{1}{|I_{\text{tr}}|q}\sum_{i \in I_{\text{tr}}}\|y_i - \sum_m w_m \hat{y}_{i,\text{inner}}^{(m)}\|_1$ exclusively on training-fold inner out-of-fold predictions so linear and tree weights adapt automatically across $n/p$ regimes (detailed in Section~\ref{sec:robustness} and Online Resource~1).
 
 \subsubsection{Skewness-Aware Domain-Guided $L_1$ Defect Proxies}
-For severely right-skewed sensory defects (e.g., \texttt{stale\_hops} in Beer or \texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, and \texttt{FISH} in DREAM), minimizing squared error targets $\mathbb{E}[y \mid x]$, which lies substantially above the conditional median and inflates MAE. We therefore align both the loss geometry and predictor subspace: (i) restricting predictors to non-target-leaking domain-origin subsets when chemical provenance is annotated (e.g., the $77$ hop-origin compounds for \texttt{stale\_hops}), and (ii) training regularized gradient-boosted trees directly under the $L_1$ absolute-error objective (\texttt{XGB-L1}; \citealp{chen2016xgboost}):
+For severely right-skewed defect attributes (\texttt{stale\_hops} in Beer or \texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, and \texttt{FISH} in DREAM), squared-error minimization targets $\mathbb{E}[y \mid x]$, which sits substantially above the conditional median and inflates MAE. We therefore align both the loss geometry and feature subspace: (i) restricting predictors to non-target-leaking domain-origin subsets when feature provenance is annotated (e.g., the $77$ hop-origin compounds for \texttt{stale\_hops}), and (ii) training regularized gradient-boosted trees directly under the $L_1$ absolute-error objective (\texttt{XGB-L1}~\cite{chen2016xgboost}):
 \begin{equation}
 \label{eq:xgb_l1}
 \hat{f}_{\text{defect}} = \arg\min_{f} \sum_{i=1}^{n} \left| y_i - f(x_{i,\mathcal{S}_{\text{dom}}}) \right| + \Omega(f).
 \end{equation}
 
 \subsubsection{Leak-Free Ordinal Tail Calibration and Cross-Conformal Prediction}
-To prevent regression-to-the-mean shrinkage from collapsing extreme ordinal grades (grades $5\text{--}6$ on $0\text{--}6$ scorecards or grades $3\text{--}4, 8\text{--}9$ on $3\text{--}9$ wine scales), let $\mathbf{c} = (c_1, \dots, c_{K-1})$ denote the empirical cumulative class proportions observed on the training fold. Rather than applying raw true-label cutpoints directly to shrunk continuous predictions $\hat{y}$, we compute fold-calibrated quantile-matched cutpoints $\hat{\theta}_m = \widehat{Q}_{c_m}(\{\hat{y}_i^{\text{tr}}\})$ strictly from training-fold out-of-fold predictions and assign discrete grades via $\hat{g}(x) = \sum_{m=1}^{K-1} \mathbb{I}(\hat{y}(x) > \hat{\theta}_m)$. We also evaluate moderated per-target variance restoration as a smooth MAE--recall compromise.
+To prevent regression-to-the-mean shrinkage from collapsing rare extreme ordinal grades (grades $5\text{--}6$ on $0\text{--}6$ scorecards or grades $3\text{--}4, 8\text{--}9$ on $3\text{--}9$ wine scales), let $\mathbf{c} = (c_1, \dots, c_{K-1})$ denote the empirical cumulative class proportions observed on the training fold. Instead of applying raw label cutpoints to shrunk continuous predictions $\hat{y}$, we compute fold-calibrated quantile-matched cutpoints $\hat{\theta}_m = \widehat{Q}_{c_m}(\{\hat{y}_i^{\text{tr}}\})$ strictly from training-fold out-of-fold predictions and assign discrete grades via $\hat{g}(x) = \sum_{m=1}^{K-1} \mathbb{I}(\hat{y}(x) > \hat{\theta}_m)$. We also evaluate moderated per-target variance restoration as an intermediate MAE--recall compromise.
 
-To rigorously quantify finite-sample predictive uncertainty without Gaussian error assumptions \citep{barber2021jackknife,angelopoulos2023conformal}, for each target $j$ we collect non-test calibration residuals $r_{i,j} = |y_{i,j} - \hat{y}_{i,j}^{\text{oof}}|$ across $n_{\text{cal}}$ calibration samples and set $\hat{q}_{1-\alpha,j} = \operatorname{Quantile}\!\big(\{r_{i,j}\},\, \lceil (n_{\text{cal}}+1)(1-\alpha)\rceil / n_{\text{cal}}\big)$, yielding two-sided intervals $[\hat{y}_j(x) - \hat{q}_{1-\alpha,j},\, \hat{y}_j(x) + \hat{q}_{1-\alpha,j}]$ with finite-sample coverage guarantee $\mathbb{P}(y_j \in \mathcal{C}_{1-\alpha,j}(x)) \ge 1 - \alpha$ under exchangeability. For safety-critical defect proxies, we analogously compute one-sided upper conformal bounds $\widehat{U}_{1-\alpha}(x) = \hat{f}_{\text{defect}}(x) + \hat{q}_{1-\alpha}^+$ using signed residuals $y_i - \hat{f}_{\text{defect}}(x_i)$.
+To quantify finite-sample predictive uncertainty without parametric error assumptions~\cite{barber2021jackknife,angelopoulos2023conformal}, for each target $j$ we collect non-test calibration residuals $r_{i,j} = |y_{i,j} - \hat{y}_{i,j}^{\text{oof}}|$ across $n_{\text{cal}}$ calibration instances and set $\hat{q}_{1-\alpha,j} = \operatorname{Quantile}\!\big(\{r_{i,j}\},\, \lceil (n_{\text{cal}}+1)(1-\alpha)\rceil / n_{\text{cal}}\big)$, yielding two-sided intervals $[\hat{y}_j(x) - \hat{q}_{1-\alpha,j},\, \hat{y}_j(x) + \hat{q}_{1-\alpha,j}]$ with finite-sample marginal guarantee $\mathbb{P}(y_j \in \mathcal{C}_{1-\alpha,j}(x)) \ge 1 - \alpha$ under exchangeability. For safety-critical defect proxies, we analogously compute one-sided upper conformal bounds $\widehat{U}_{1-\alpha}(x) = \hat{f}_{\text{defect}}(x) + \hat{q}_{1-\alpha}^+$ using signed residuals $y_i - \hat{f}_{\text{defect}}(x_i)$.
 
-\subsection{Module 2: Style-Deconfounded and Size-Normalized Graph-Grouped Attribution}
+\subsection{Module 2: Group-Deconfounded and Size-Normalized Graph-Grouped Stability Attribution}
 
-To disentangle direct chemical flavor drivers from group-level confounders (beer style, wine color, or heteroatom class) while avoiding over-demeaning minority groups ($n_g \le 4$), we apply empirical-Bayes Frisch--Waugh--Lovell (DML) orthogonalization \citep{chernozhukov2018dml}:
+To separate direct feature drivers from group-level confounders (beer style, wine color, or structural heteroatom class) without over-demeaning small minority groups ($n_g \le 4$), we apply empirical-Bayes Frisch--Waugh--Lovell (DML) orthogonalization~\cite{chernozhukov2018dml}:
 \begin{equation}
 \label{eq:eb_orth}
 \tilde{x}_i = x_i - \left(\gamma_{g_i}\bar{x}_{g_i} + (1-\gamma_{g_i})\bar{x}\right), \qquad
 \tilde{y}_i = y_i - \left(\gamma_{g_i}\bar{y}_{g_i} + (1-\gamma_{g_i})\bar{y}\right), \qquad
 \gamma_g = \frac{n_g}{n_g + \tau_0},
 \end{equation}
-with shrinkage constant $\tau_0 = 2$. On each complementary half-sample split $(I_b^{(1)}, I_b^{(2)})$ ($b=1,\dots,B$; \citealp{shah2013complementary}), we estimate mild graph-regularized orthogonalized weights $\hat{w}^{(h)} = (\tilde{X}_h^\top \tilde{X}_h + \lambda_0 I_p + \lambda_X L_X)^{-1} \tilde{X}_h^\top \tilde{y}_h$.
+with shrinkage parameter $\tau_0 = 2$. On each complementary half-sample split $(I_b^{(1)}, I_b^{(2)})$ ($b=1,\dots,B$~\cite{shah2013complementary}), we estimate mild graph-regularized orthogonalized weights $\hat{w}^{(h)} = (\tilde{X}_h^\top \tilde{X}_h + \lambda_0 I_p + \lambda_X L_X)^{-1} \tilde{X}_h^\top \tilde{y}_h$.
 
-Crucially, aggregating collinear clusters $\{C_m\}_{m=1}^M$ (connected components of $G_X$ at $|\rho| \ge 0.70$) via an unnormalized Euclidean norm $\|\hat{w}_{C_m}\|_2$ introduces a mechanical $\sqrt{|C_m|}$ bias favoring large clusters (e.g., the $15$-compound cluster in Beer). We eliminate this artifact via size-normalized peak module attribution:
+Crucially, aggregating collinear clusters $\{C_m\}_{m=1}^M$ (connected components of $G_X$ at $|\rho| \ge 0.70$) using an unnormalized Euclidean norm $\|\hat{w}_{C_m}\|_2$ introduces a mechanical $\sqrt{|C_m|}$ bias favoring large clusters (such as the $15$-compound cluster in Beer). We eliminate this artifact via size-normalized peak module attribution:
 \begin{equation}
 \label{eq:mod_score}
 s_m^{(h)} = \max_{j \in C_m} \big|\hat{w}_j^{(h)}\big|, \qquad \pi_m^{\text{deconf}} = \frac{1}{2B}\sum_{h=1}^{2B} \mathbb{I}\!\left(m \in \operatorname{TopK}\big(s^{(h)}\big)\right).
 \end{equation}
-Comparing raw module stability $\pi_m^{\text{raw}}$ against deconfounded stability $\pi_m^{\text{deconf}}$ at threshold $\pi \ge 0.60$ partitions discoveries into three interpretable classes: \emph{Style-Invariant Direct Drivers} ($\pi^{\text{raw}} \ge 0.60$ and $\pi^{\text{deconf}} \ge 0.60$), \emph{Style-Confounded Markers} ($\pi^{\text{raw}} \ge 0.60$ and $\pi^{\text{deconf}} < 0.60$), and \emph{Within-Style Masked Drivers} ($\pi^{\text{raw}} < 0.60$ and $\pi^{\text{deconf}} \ge 0.60$).
+Comparing raw module stability $\pi_m^{\text{raw}}$ against deconfounded stability $\pi_m^{\text{deconf}}$ at threshold $\pi \ge 0.60$ partitions discoveries into three interpretable categories: \emph{Group-Invariant Direct Drivers} ($\pi^{\text{raw}} \ge 0.60$ and $\pi^{\text{deconf}} \ge 0.60$), \emph{Group-Confounded Markers} ($\pi^{\text{raw}} \ge 0.60$ and $\pi^{\text{deconf}} < 0.60$), and \emph{Within-Group Masked Drivers} ($\pi^{\text{raw}} < 0.60$ and $\pi^{\text{deconf}} \ge 0.60$).
+
+\begin{proposition}[Cardinality Bias of Unnormalized $L_2$ Aggregation vs.\ Peak Normalization]
+\label{prop:cluster_bias}
+Suppose orthogonalized null noise estimates satisfy $\mathbb{E}[\hat{w}_j] = 0$ and $\operatorname{Var}(\hat{w}_j) = \sigma^2$ across coordinates $j \in C_m$. Then the unnormalized Euclidean cluster energy satisfies $\mathbb{E}[\|\hat{w}_{C_m}\|_2^2] = \sigma^2 |C_m|$, inducing a mechanical $\Theta(\sigma\sqrt{|C_m|})$ cardinality bias toward large clusters. Under exact collinear duplication ($x_j = x_k$ for all $j,k \in C_m$), the peak score $s_m = \max_{j \in C_m}|\hat{w}_j|$ is invariant to cluster size $|C_m|$, and under independent sub-Gaussian noise grows at most logarithmically as $O(\sigma\sqrt{\log |C_m|})$.
+\end{proposition}
+\par\noindent\textit{Proof.}\ By linearity of expectation, $\mathbb{E}[\|\hat{w}_{C_m}\|_2^2] = \sum_{j \in C_m} \mathbb{E}[\hat{w}_j^2] = \sigma^2 |C_m|$ regardless of within-cluster correlation structure, so root-energy norms scale as $\Theta(\sigma\sqrt{|C_m|})$. By contrast, under exact duplication within $C_m$, symmetric ridge/graph regularization assigns identical coordinates $\hat{w}_j = \hat{w}_k$ for all $j,k \in C_m$, yielding $s_m = \max_{j \in C_m}|\hat{w}_j| = |\hat{w}_{j_0}|$ independent of $|C_m|$; under independent $\sigma^2$-sub-Gaussian entries, standard maximal inequalities bound $\mathbb{E}[\max_{j \in C_m}|\hat{w}_j|] \le \sigma\sqrt{2\log(2|C_m|)}$.\hfill\openbox\par\medskip
 
 \subsection{Module 3: Calibrated Discriminant Gating and Sparse Manifold-Feasible Conformal-Safe Counterfactual Editing (SM-CSCE)}
 
-\subsubsection{Calibrated Multi-Style Discriminant Gate and LAC Conformal Sets}
-In $p \approx n$ multi-class settings (22 Belgian beer styles), ordinary linear classifiers suffer ill-conditioned covariance estimates and severe overconfidence. We transform $X$ via fold-fitted Yeo--Johnson power transformation \citep{yeo2000power}, append $17$ unsupervised co-expression cluster mean features from $G_X$, and construct a calibrated soft-voting ensemble combining Ledoit--Wolf Shrinkage-LDA \citep{ledoit2004shrinkage}, regularized multinomial logistic regression, RBF-SVC, ExtraTrees, and a 2-level brewing-taxonomy hierarchical classifier (5 macro-families $\to$ 22 fine styles). To quantify classification ambiguity, we construct Least Ambiguous Set-Valued (LAC) conformal prediction sets \citep{sadinle2019lac} using non-conformity scores $1 - \hat{p}(g_i \mid x_i)$.
+\subsubsection{Calibrated Multi-Class Discriminant Gate and LAC Conformal Sets}
+In $p \approx n$ multi-class settings ($22$ Belgian beer styles), standard linear classifiers suffer ill-conditioned covariance estimates and severe overconfidence. We transform $X$ via fold-fitted Yeo--Johnson power transformations~\cite{yeo2000power}, append $17$ unsupervised co-expression cluster mean features from $G_X$, and construct a calibrated soft-voting ensemble uniting Ledoit--Wolf Shrinkage-LDA~\cite{ledoit2004shrinkage}, regularized multinomial logistic regression, RBF-SVC, ExtraTrees, and a two-level domain-taxonomy hierarchical classifier ($5$ macro-families $\to$ $22$ fine styles). To quantify classification ambiguity, we construct Least Ambiguous Set-Valued (LAC) conformal prediction sets~\cite{sadinle2019lac} using non-conformity scores $1 - \hat{p}(g_i \mid x_i)$.
 
 \subsubsection{SM-CSCE Optimization and Selective Coordinate-Wise Defect Guard}
-Given a source profile $x_0 \in \mathbb{R}^p$ (Yeo--Johnson image $z_0 = \Psi(x_0)$), target class $c^*$ with empirical centroid $\mu_{z,c^*}$, Ledoit--Wolf precision matrix $\widehat{\Theta}$, hard chemical safety upper bounds $\{u_d\}_{d \in \mathcal{D}}$, and an editable sparsity budget $k \ll p$, SM-CSCE selects the top-$k$ non-worsening actionable coordinates $\mathcal{A}_k$ ranked by discriminant leverage:
+Given a source profile $x_0 \in \mathbb{R}^p$ (Yeo--Johnson image $z_0 = \Psi(x_0)$), target class $c^*$ with empirical centroid $\mu_{z,c^*}$, Ledoit--Wolf precision matrix $\widehat{\Theta}$, hard domain safety upper limits $\{u_d\}_{d \in \mathcal{D}}$, and an editable sparsity budget $k \ll p$, SM-CSCE selects the top-$k$ non-worsening actionable coordinates $\mathcal{A}_k$ ranked by discriminant leverage:
 \begin{equation}
 \label{eq:leverage}
 \ell_j = \big|(w_{c^*,j}^{\text{disc}} - w_{c_0,j}^{\text{disc}})(\mu_{z,c^*,j} - z_{0,j})\big| + \eta\,|\mu_{z,c^*,j} - z_{0,j}|,
 \end{equation}
-and solves the bounded manifold-regularized counterfactual program over $z_{\mathcal{A}_k}$ only (keeping all $p - k$ remaining coordinates strictly untouched):
+and solves the bounded manifold-regularized counterfactual recourse program over $z_{\mathcal{A}_k}$ only (holding all $p - k$ remaining features strictly fixed):
 \begin{equation}
 \label{eq:smcsce}
 \min_{z_{\mathcal{A}_k} \in [b_{\text{lo}},\, b_{\text{hi}}]}\ -\log \hat{p}_{\text{lin}}(c^* \mid z) + \beta_{\text{man}} \frac{(z - \mu_{z,c^*})^\top \widehat{\Theta} (z - \mu_{z,c^*})}{p} + \beta_{\text{prox}} \|z_{\mathcal{A}_k} - z_{0,\mathcal{A}_k}\|_2^2,
 \end{equation}
-where box bounds $[b_{\text{lo}}, b_{\text{hi}}]$ map the empirical commercial support $[q_{0.02}, q_{0.98}]$ intersected with hard defect limits $u_d$ into Yeo--Johnson space. After inverting $x_{\text{cand}} = \Psi^{-1}(z^*)$ and projecting hard defect bounds to guarantee zero chemical violations, SM-CSCE invokes a \emph{Selective Coordinate-Wise Defect Guard} (Algorithm~\ref{alg:smcsce}): if the nonlinear $L_1$ defect proxy $\hat{f}_{\text{defect}}(x_{\text{cand}})$ exceeds $\hat{f}_{\text{defect}}(x_0)$, SM-CSCE evaluates the leave-one-coordinate-reverted marginal impact on each edited domain-defect feature and selectively damps only those coordinates driving defect escalation---preserving desirable target aroma compounds (e.g., fresh hop monoterpenes) while suppressing oxidized aging markers.
+where box bounds $[b_{\text{lo}}, b_{\text{hi}}]$ map the empirical commercial support $[q_{0.02}, q_{0.98}]$ intersected with hard safety caps $u_d$ into Yeo--Johnson space. After inverting $x_{\text{cand}} = \Psi^{-1}(z^*)$ and projecting hard safety bounds to ensure zero chemical violations, SM-CSCE activates a \emph{Selective Coordinate-Wise Defect Guard} (Algorithm~\ref{alg:smcsce}): whenever the nonlinear $L_1$ defect proxy $\hat{f}_{\text{defect}}(x_{\text{cand}})$ exceeds $\hat{f}_{\text{defect}}(x_0)$, SM-CSCE computes the leave-one-coordinate-reverted marginal effect on each edited defect-subset feature and damps exclusively those coordinates driving defect escalation---preserving beneficial target features (such as fresh hop monoterpenes) while suppressing aging-related markers.
 
-\begin{algorithm}[!htbp]
+\begin{algorithm}[t]
 \caption{Sparse, Manifold-Feasible, and Conformal-Safe Counterfactual Editing (SM-CSCE)}
 \label{alg:smcsce}
 \begin{algorithmic}[1]
@@ -212,60 +250,65 @@ where box bounds $[b_{\text{lo}}, b_{\text{hi}}]$ map the empirical commercial s
 \end{algorithmic}
 \end{algorithm}
 
+\begin{proposition}[Sparsity, Hard-Bound Feasibility, and Defect-Safety Invariance of SM-CSCE]
+\label{prop:smcsce_safety}
+Let $x_0 \in \mathbb{R}^p$ be any feasible source profile satisfying $x_{0,d} \le u_d$ for all hard-constrained indices $d \in \mathcal{D}$, and let $\hat{f}_{\text{defect}}(x)$ depend exclusively on the defect-origin subset $\mathcal{S}_{\text{def}}$. Then Algorithm~\ref{alg:smcsce} terminates in at most $1 + 4|\mathcal{A}_k \cap \mathcal{S}_{\text{def}}|$ evaluations of $\hat{f}_{\text{defect}}$ and returns $x'$ guaranteeing: (a) exact $k$-sparsity $\|x' - x_0\|_0 \le k$, (b) zero hard-bound violations $x'_d \le u_d\ \forall d \in \mathcal{D}$, and (c) strict defect non-worsening $\hat{f}_{\text{defect}}(x') \le \hat{f}_{\text{defect}}(x_0)$.
+\end{proposition}
+\par\noindent\textit{Proof.}\ Line~3 modifies only coordinates in $\mathcal{A}_k$ ($|\mathcal{A}_k| \le k$) and projects $x_{\text{cand},d} \gets \min(x_{\text{cand},d}, u_d)$, ensuring $\|x_{\text{cand}} - x_0\|_0 \le k$ and $x_{\text{cand},d} \le u_d\ \forall d \in \mathcal{D}$. During selective damping (Lines~4--9), each coordinate $g \in \mathcal{A}_k \cap \mathcal{S}_{\text{def}}$ is replaced by convex combinations $(1-\alpha_g)x_{0,g} + \alpha_g x_{\text{cand},g}$ with $\alpha_g \in \{0.5, 0.25, 0.0\}$, which preserves support inside $\mathcal{A}_k$ (so $\|x' - x_0\|_0 \le k$) and preserves $x'_d \le \max(x_{0,d}, x_{\text{cand},d}) \le u_d$ for all $d \in \mathcal{D}$. If the guard does not terminate earlier, setting $\alpha_g = 0$ for all $g \in \mathcal{A}_k \cap \mathcal{S}_{\text{def}}$ restores $x'_{\mathcal{S}_{\text{def}}} = x_{0,\mathcal{S}_{\text{def}}}$, yielding $\hat{f}_{\text{defect}}(x') = \hat{f}_{\text{defect}}(x_0)$. The loop evaluates $\hat{f}_{\text{defect}}$ once initially, once per coordinate in Line~6, and at most $3$ damping steps per coordinate in Line~8, giving at most $1 + 4|\mathcal{A}_k \cap \mathcal{S}_{\text{def}}|$ calls.\hfill\openbox\par\medskip
+
 % ==============================================================================
 \section{Experimental Results}
 \label{sec:results}
 % ==============================================================================
 
 \subsection{Cross-Dataset Generalization Overview}
-Table~\ref{tab:cross_master} and Figure~\ref{fig:cross_dataset} summarize the end-to-end performance of our unified framework across all three independent benchmarks. Every core methodological claim---predictive accuracy with exact $90\%$ finite-sample conformal coverage, 6$\times$--68$\times$ rare-grade ordinal recall recovery, $73\%\text{--}98\%$ oracle FDR reduction under group confounding, and $55\%\text{--}91\%$ sparser counterfactual editing at $100\%$ defect safety---generalizes cleanly across disparate sample sizes ($250$ to $6{,}497$), dimensionalities ($11$ to $225$), and sensory domains.
+Table~\ref{tab:cross_master} and Fig.~\ref{fig:cross_dataset} summarize end-to-end performance across all three independent benchmarks. Every core methodological property---accurate multi-output prediction with exact $90\%$ finite-sample conformal coverage, $6\times\text{--}68\times$ rare-grade ordinal recall recovery, $73\%\text{--}98\%$ oracle attribution FDR reduction under group confounding, and $55\%\text{--}91\%$ sparser counterfactual recourse at $100\%$ defect safety---generalizes reliably across disparate sample sizes ($250$ to $6{,}497$), feature dimensionalities ($11$ to $225$), and target domains.
 
-\begin{table}[!htbp]
-\centering
-\caption{Cross-dataset master summary across Belgian Beer, DREAM Olfaction, and UCI Wine Quality. Proposed framework metrics consistently outperform linear, tree, naive-rounding, and dense Copula baselines across all four methodological pillars.}
+\begin{sidewaystable}
+\caption{Cross-dataset master summary across Belgian Beer, DREAM Olfaction, and UCI Wine Quality. Proposed framework metrics consistently outperform linear, tree, naive-rounding, and dense Copula baselines across all four methodological pillars}
 \label{tab:cross_master}
-\resizebox{\textwidth}{!}{%
+\begingroup\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{lccccccc}
 \toprule
-\multirow{2}{*}{Benchmark $(n, p, q)$} & \multicolumn{2}{c}{Prediction \& Conformal UQ} & \multicolumn{1}{c}{Rare-Tail Recall} & \multicolumn{1}{c}{Oracle FDR@3} & \multicolumn{3}{c}{Counterfactual Editing (SM-CSCE vs.\ Copula)} \\
+\multirow{2}{*}{Benchmark $(n, p, q)$} & \multicolumn{2}{c}{Prediction \& CP90} & \multicolumn{1}{c}{Rare Recall} & \multicolumn{1}{c}{FDR@3} & \multicolumn{3}{c}{Recourse (SM-CSCE vs.\ Copula)} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-4} \cmidrule(lr){5-5} \cmidrule(lr){6-8}
- & Spearman $\rho$ (Ridge / RF / \textbf{Ours}) & CP90 Cov. & Naive $\to$ \textbf{Cal.} & Ridge $\to$ \textbf{DML} & Edited \% (Cop. $\to$ \textbf{Ours}) & Success & Safety / Viol. \\
+ & $\rho$ (Ridge / RF / \textbf{Ours}) & Cov. & Naive$\to$\textbf{Cal.} & Ridge$\to$\textbf{DML} & Edited \% (Cop.$\to$\textbf{Ours}) & Succ. & Safe/Viol. \\
 \midrule
 Belgian Beer $(250, 225, 50)$ & 0.388 / 0.402 / \textbf{0.432} & \textbf{90.16\%} & 2.0\% $\to$ \textbf{32.0\%} & 36.7\% $\to$ \textbf{4.4\%} & 93.3\% $\to$ \textbf{17.3\%} ($k{=}40$) & \textbf{100\%} & \textbf{100\%} / 0 \\
-DREAM Olfaction $(338, 206, 21)$ & 0.326 / 0.397 / \textbf{0.401} & \textbf{90.17\%} & 0.3\% $\to$ \textbf{21.6\%} & 45.6\% $\to$ \textbf{1.1\%} & 99.2\% $\to$ \textbf{18.0\%} ($k{=}40$)$^\dagger$ & \textbf{100\%} & \textbf{100\%} / 0 \\
-UCI Wine Quality $(6497, 11, 1)$ & 0.558 / 0.725 / \textbf{0.741} & \textbf{90.02\%} & 4.9\% $\to$ \textbf{31.2\%}$^\ddagger$ & 33.3\% $\to$ \textbf{8.9\%} & 97.1\% $\to$ \textbf{44.5\%} ($k{=}5$) & \textbf{90\%} & \textbf{100\%} / 0 \\
+DREAM Olfaction $(338, 206, 21)$ & 0.326 / 0.397 / \textbf{0.401} & \textbf{90.17\%} & 0.3\% $\to$ \textbf{21.6\%} & 45.6\% $\to$ \textbf{1.1\%} & 99.2\% $\to$ \textbf{18.0\%} ($k{=}40$)\footnotemark[1] & \textbf{100\%} & \textbf{100\%} / 0 \\
+UCI Wine Quality $(6497, 11, 1)$ & 0.558 / 0.725 / \textbf{0.741} & \textbf{90.02\%} & 4.9\% $\to$ \textbf{31.2\%}\footnotemark[2] & 33.3\% $\to$ \textbf{8.9\%} & 97.1\% $\to$ \textbf{44.5\%} ($k{=}5$) & \textbf{90\%} & \textbf{100\%} / 0 \\
 \bottomrule
-\multicolumn{8}{l}{\footnotesize $^\dagger$ In DREAM Olfaction, SM-CSCE already reaches $100\%$ pleasant-gate success and $100\%$ malodor safety at $k=20$ ($9.1\%$ descriptors edited).} \\
-\multicolumn{8}{l}{\footnotesize $^\ddagger$ UCI Wine low-tail grades $3\text{--}4$ recall ($4.9\% \to 31.2\%$); high-tail grade $8$ recall rises simultaneously from $19.2\% \to 40.4\%$.}
-\end{tabular}%
-}
-\end{table}
+\end{tabular}
+\endgroup
+\footnotetext[1]{In DREAM Olfaction, SM-CSCE already reaches $100\%$ pleasant-gate success and $100\%$ malodor safety at $k=20$ ($9.1\%$ descriptors edited).}
+\footnotetext[2]{UCI Wine low-tail grades $3\text{--}4$ recall ($4.9\% \to 31.2\%$); high-tail grade $8$ recall rises simultaneously from $19.2\% \to 40.4\%$.}
+\end{sidewaystable}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig5_cross_dataset_validation.pdf}
-    \caption{Cross-dataset generalization across Belgian Beer, DREAM Olfaction, and UCI Wine Quality. (A) Out-of-fold macro Spearman $\rho$ with exact $90\%$ cross-conformal empirical coverage. (B) Recovery of severely imbalanced rare-grade recall via leak-free fold-calibrated quantile ordinal thresholding. (C) Semi-synthetic ground-truth oracle FDR@3 reduction under real covariance structures and group confounding. (D) Fraction of features modified by Dense Gaussian Copula vs.\ Proposed SM-CSCE alongside counterfactual transfer success and defect-safety rates (zero hard chemical violations across all three datasets).}
+    \caption{Cross-dataset generalization across Belgian Beer, DREAM Olfaction, and UCI Wine Quality. (A) Out-of-fold macro Spearman $\rho$ with exact $90\%$ cross-conformal empirical coverage. (B) Recovery of severely imbalanced rare-grade recall via leak-free fold-calibrated quantile ordinal thresholding. (C) Semi-synthetic ground-truth oracle FDR@3 reduction under real covariance structures and group confounding. (D) Fraction of features modified by Dense Gaussian Copula vs.\ Proposed SM-CSCE alongside counterfactual transfer success and defect-safety rates (zero hard domain violations across all three datasets)}
     \label{fig:cross_dataset}
 \end{figure}
 
-\subsection{Skewness-Aware $L_1$ Defect Proxies and Calibrated Style Gating}
+\subsection{Skewness-Aware $L_1$ Defect Proxies and Calibrated Multi-Class Gating}
 
-Table~\ref{tab:proxy_and_gate} and Figure~\ref{fig:proxy_gate} detail the two foundational fixes required before reliable counterfactual editing can operate: skewed off-flavor prediction and multi-style probabilistic gating.
+Table~\ref{tab:proxy_and_gate} and Fig.~\ref{fig:proxy_gate} present the two foundational modules required prior to trustworthy counterfactual recourse: skewed defect prediction and calibrated probabilistic multi-class gating.
 
-On Belgian Beer \texttt{stale\_hops} (median $-0.201$, mean $-0.049$, max $+2.731$), full-spectrum $L_2$ Ridge yielded $5\times 5$ CV MAE $= 0.2961$, performing $4.65\%$ \emph{worse} than the trivial training median ($0.2830$). Aligning the loss function to $L_1$ absolute error and restricting predictors strictly via non-target-leaking metadata to the $77$ hop-origin compounds (\texttt{XGB-L1 [hops\_only]}) reduced MAE to $\mathbf{0.2751}$---beating the training median by $-2.76\%$ and significantly outperforming $L_2$ Ridge by $-7.08\%$ (Nadeau--Bengio corrected paired $t = -2.321$, two-sided $p = 0.0291$) while achieving the lowest RMSE ($0.4273$) and narrowing the $90\%$ one-sided conformal safety upper margin by $18.7\%$ ($0.5734$ vs.\ $0.7049$ at $90.24\%$ coverage). The exact same mechanism replicated strongly on DREAM Olfaction's four right-skewed malodor notes (\texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, \texttt{FISH}): \texttt{XGB-L1} achieved MAE $= \mathbf{0.5348}$, outperforming Training Median ($0.5943$, $-10.0\%$), $L_2$ Ridge ($0.5810$, $-8.0\%$), and $L_2$ Random Forest ($0.5635$, $-5.1\%$), with $90.11\%$ conformal coverage and a $23.4\%$ tighter upper safety bound ($1.094$ vs.\ $1.429$).
+On Belgian Beer \texttt{stale\_hops} (median $-0.201$, mean $-0.049$, max $+2.731$), full-feature $L_2$ Ridge yielded $5\times 5$ CV MAE $= 0.2961$, performing $4.65\%$ \emph{worse} than the constant training median ($0.2830$). Aligning the objective to $L_1$ loss and restricting inputs strictly via non-target-leaking metadata to the $77$ hop-origin compounds (\texttt{XGB-L1 [hops\_only]}) lowered MAE to $\mathbf{0.2751}$---beating the training median by $-2.76\%$ and significantly outperforming $L_2$ Ridge by $-7.08\%$ (Nadeau--Bengio corrected paired $t = -2.321$, two-sided $p = 0.0291$) while attaining the lowest RMSE ($0.4273$) and tightening the $90\%$ one-sided conformal safety upper margin by $18.7\%$ ($0.5734$ vs.\ $0.7049$ at $90.24\%$ coverage). The same behavior replicated cleanly on DREAM Olfaction's four right-skewed malodor targets (\texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, \texttt{FISH}): \texttt{XGB-L1} achieved MAE $= \mathbf{0.5348}$, surpassing Training Median ($0.5943$, $-10.0\%$), $L_2$ Ridge ($0.5810$, $-8.0\%$), and $L_2$ Random Forest ($0.5635$, $-5.1\%$), with $90.11\%$ conformal coverage and a $23.4\%$ narrower upper safety bound ($1.094$ vs.\ $1.429$).
 
-For 22-class Belgian beer style gating (Table~\ref{tab:proxy_and_gate}B), Yeo--Johnson Shrinkage-LDA boosted Top-1 accuracy from $43.36\%$ (Ridge) and $51.36\%$ (ExtraTrees) to $\mathbf{54.40\%}$, Macro-F1 from $0.3889$ to $\mathbf{0.5044}$, and 5-superclass accuracy to $\mathbf{77.44\%}$, but suffered severe overconfidence ($\text{ECE} = 0.3919$, Log-Loss $= 4.544$). Combining Shrinkage-LDA with regularized logistic regression (augmented by $17$ co-expression module means), RBF-SVC, ExtraTrees, and our 2-level hierarchical taxonomy (\emph{Hybrid Ensemble}) preserved strong discrimination ($53.84\%\text{--}54.32\%$ Top-1, $77.68\%$ Top-3, $77.20\%$ Super-5) while slashing Log-Loss to $\mathbf{1.548}$, cutting ECE by $>70\%$ to $\mathbf{0.0737}$, and compressing the $90\%$ LAC conformal prediction set size from $10.54$ classes (Ridge) and $5.17$ (ExtraTrees) down to $\mathbf{4.53}$ classes at $90.40\%$ coverage. Per-class diagnostics further revealed that chemically distinct target styles already achieve $64\%\text{--}100\%$ Top-1 accuracy (\emph{Fruitbeer} $100\%$, \emph{Lambic} $90.9\%$, \emph{Kriek} $90.0\%$, \emph{Pils/Lager} $81.8\%$, \emph{Blond} $71.0\%$, \emph{Hoppy} $64.7\%$, \emph{Tripel} $64.3\%$), whereas errors concentrate among overlapping dark/malty ales and $n \le 5$ styles.
+For 22-class Belgian beer style gating (Table~\ref{tab:proxy_and_gate}, Panel~B), Yeo--Johnson Shrinkage-LDA lifted Top-1 accuracy from $43.36\%$ (Ridge) and $51.36\%$ (ExtraTrees) to $\mathbf{54.40\%}$, Macro-F1 from $0.3889$ to $\mathbf{0.5044}$, and 5-superclass accuracy to $\mathbf{77.44\%}$, but suffered severe overconfidence ($\text{ECE} = 0.3919$, Log-Loss $= 4.544$). Blending Shrinkage-LDA with regularized logistic regression (augmented with $17$ co-expression module means), RBF-SVC, ExtraTrees, and our two-level hierarchical classifier (\emph{Hybrid Ensemble}) maintained strong discrimination ($53.84\%\text{--}54.32\%$ Top-1, $77.68\%$ Top-3, $77.20\%$ Super-5) while lowering Log-Loss to $\mathbf{1.548}$, reducing ECE by $>70\%$ to $\mathbf{0.0737}$, and compressing the $90\%$ LAC conformal prediction set size from $10.54$ classes (Ridge) and $5.17$ (ExtraTrees) down to $\mathbf{4.53}$ classes at $90.40\%$ coverage. Per-class diagnostics confirmed that chemically distinct styles already attain $64\%\text{--}100\%$ Top-1 accuracy (\emph{Fruitbeer} $100\%$, \emph{Lambic} $90.9\%$, \emph{Kriek} $90.0\%$, \emph{Pils/Lager} $81.8\%$, \emph{Blond} $71.0\%$, \emph{Hoppy} $64.7\%$, \emph{Tripel} $64.3\%$), whereas misclassifications concentrate among overlapping dark/malty ales and rare $n \le 5$ styles.
 
-\begin{table}[!htbp]
+\begin{table}[t]
 \centering
-\caption{Performance of (A) skewness-aware $L_1$ off-flavor/malodor proxies across Belgian Beer (\texttt{stale\_hops}) and DREAM Olfaction (mean of 4 skewed malodors), and (B) 22-class Belgian beer style classification gates ($5\times 3$ stratified CV).}
+\caption{Performance of (A) skewness-aware $L_1$ off-flavor/malodor proxies across Belgian Beer (\texttt{stale\_hops}) and DREAM Olfaction (mean of 4 skewed malodors), and (B) 22-class Belgian beer style classification gates ($5\times 3$ stratified CV)}
 \label{tab:proxy_and_gate}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
+\begingroup\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{4.6cm}ccccc}
 \toprule
 \multicolumn{6}{l}{\textbf{Panel A: Skewed Off-Flavor / Malodor Proxies ($5\times 5$ Repeated CV)}} \\
 \midrule
-Model (Dataset / Subset) & MAE $\downarrow$ & RMSE $\downarrow$ & Spearman $\rho$ $\uparrow$ & CP90 Cov. & CP90 Upper Margin $\downarrow$ \\
+Model (Dataset / Subset) & MAE $\downarrow$ & RMSE $\downarrow$ & $\rho$ $\uparrow$ & CP90 & Upper $\downarrow$ \\
 \midrule
 Training Median (Beer \texttt{stale\_hops}) & 0.2830 & 0.4666 & $-0.063$ & 90.00\% & 0.7049 \\
 $L_2$ Ridge (Beer full $p=225$) & 0.2961 & 0.4303 & 0.278 & 90.08\% & 0.4970 \\
@@ -279,7 +322,7 @@ $L_2$ Random Forest (DREAM $p=206$) & 0.5635 & --- & 0.376 & 90.03\% & 0.8626 \\
 \midrule
 \multicolumn{6}{l}{\textbf{Panel B: 22-Style Belgian Beer Classification Gate ($5\times 3$ Stratified CV)}} \\
 \midrule
-Classifier & Top-1 Acc. $\uparrow$ & Macro-F1 $\uparrow$ & Super-5 Acc. $\uparrow$ & ECE $\downarrow$ & CP90 Set Size (Cov.) $\downarrow$ \\
+Classifier & Top-1 $\uparrow$ & Mac-F1 $\uparrow$ & Sup-5 $\uparrow$ & ECE $\downarrow$ & Set (Cov.) $\downarrow$ \\
 \midrule
 Ridge Classifier ($\alpha=100$) & 43.36\% & 0.3889 & 65.12\% & 0.3415 & 10.54 (90.80\%) \\
 ExtraTrees (400 trees) & 51.36\% & 0.4472 & 72.64\% & 0.2409 & 5.17 (90.88\%) \\
@@ -289,32 +332,32 @@ Shrinkage-LDA [Yeo--Johnson] & \textbf{54.40\%} & \textbf{0.5044} & \textbf{77.4
 Ensemble (LDA + LogReg + SVC + ET) & 54.32\% & 0.5023 & 77.20\% & 0.0899 & 4.89 (90.56\%) \\
 \textbf{Proposed Hybrid (Flat + Hierarchical)} & 53.84\% & 0.4969 & 77.20\% & \textbf{0.0737} & \textbf{4.53 (90.40\%)} \\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize $^*$ Statistically significant reduction vs.\ $L_2$ Ridge (Nadeau--Bengio corrected paired $t = -2.321$, $p = 0.0291$).}
-\end{tabular}%
-}
+\end{tabular}
+\endgroup
+\footnotetext{$^*$ Statistically significant reduction vs.\ $L_2$ Ridge (Nadeau--Bengio corrected paired $t = -2.321$, $p = 0.0291$).}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig1_proxy_and_gate.pdf}
-    \caption{Upgraded safety proxy and style gate on Belgian Beer. (A) Domain-guided $L_1$ gradient boosting on $77$ hop-origin compounds (\texttt{XGB-L1}) is the sole model surpassing the training median ($0.2830$) and significantly beating $L_2$ Ridge ($0.2961$). (B) Style gate Top-1 accuracy vs.\ expected calibration error (ECE), with bubble area encoding $90\%$ LAC conformal set size; the proposed Hybrid Ensemble occupies the optimal upper-left Pareto corner ($\text{ECE}=0.074$, set size $=4.53$).}
+    \caption{Safety proxy and probabilistic class gate performance on Belgian Beer. (A) Domain-guided $L_1$ gradient boosting on $77$ hop-origin compounds (\texttt{XGB-L1}) is the sole model surpassing the training median ($0.2830$) and significantly outperforming $L_2$ Ridge ($0.2961$). (B) Style gate Top-1 accuracy vs.\ expected calibration error (ECE), with bubble area encoding $90\%$ LAC conformal set size; the proposed Hybrid Ensemble occupies the optimal upper-left Pareto corner ($\text{ECE}=0.074$, set size $=4.53$)}
     \label{fig:proxy_gate}
 \end{figure}
 
 \subsection{Multi-Output Prediction, Graph Ablations, and Ordinal Tail Calibration}
 
-Table~\ref{tab:multioutput} reports multi-output prediction and cross-conformal uncertainty results across all three datasets, including exact Sylvester graph ablations on Beer and DREAM. On Belgian Beer ($q=50$), the proposed Dual-Graph + ExtraTrees + RF ensemble achieved the lowest $5\times 5$ CV macro MAE ($\mathbf{0.3415}$), lowest RMSE ($\mathbf{0.4773}$), highest macro Spearman ($\mathbf{0.4317}$, $+0.0296$ over Multi-Output RF and $+0.0438$ over Ridge), narrowest $90\%$ conformal interval width ($\mathbf{1.4023}$, $-22.7\%$ vs.\ Median at $90.16\%$ coverage), and lowest Leave-One-Style-Out unseen-style error ($\mathbf{0.3558}$ vs.\ $0.3702$ Ridge and $0.3965$ Median, $-10.3\%$). Linear ablations revealed an informative asymmetry: on Beer, sensory-graph smoothing ($G_Y$ only, MAE $= 0.3572$) outperformed plain Ridge ($0.3576\text{--}0.3609$) and PLS-R ($0.3652$), whereas heavy feature-graph smoothing ($\lambda_X = 500$) slightly over-smoothed collinear compounds carrying opposite sensory signs ($0.3590$); on DREAM ($q=21$), combining both $G_X$ and $G_Y$ with moderate regularization ($\lambda_X=200, \lambda_Y=80$) improved over plain Ridge, $G_Y$-only, and PLS-R across every metric. On UCI Wine Quality ($n=6{,}497$), standalone ExtraTrees achieved the lowest point MAE ($0.3784$, mirroring DREAM's $0.6364$), whereas the proposed hybrid ensemble delivered the narrowest $90\%$ cross-conformal interval width on both Belgian Beer ($\mathbf{1.4023}$) and UCI Wine ($\mathbf{1.9437}$ at $90.02\%$ coverage) and narrower intervals than ExtraTrees on DREAM ($\mathbf{2.6009}$ vs.\ $2.6237$). This contrast reflects a systematic variance-stabilization trade-off: blending convex graph-linear or $L_1$-boosted components with randomized trees curbs extreme tail residual spikes, tightening worst-case conformal safety bounds even when pure tree ensembles slightly edge out mean point error in higher-$n/p$ regimes.
+Table~\ref{tab:multioutput} reports multi-output predictive accuracy and cross-conformal uncertainty across all three benchmarks, including exact Sylvester graph ablations on Beer and DREAM as well as leak-free nested inner-CV adaptive simplex stacking. On Belgian Beer ($q=50$), the fixed Dual-Graph + ExtraTrees + RF ensemble already outperformed every standalone baseline in $5\times 5$ CV macro MAE ($\mathbf{0.3415}$), RMSE ($\mathbf{0.4773}$), macro Spearman ($\mathbf{0.4317}$, $+0.0296$ over Multi-Output RF and $+0.0438$ over Ridge), $90\%$ conformal interval width ($\mathbf{1.4023}$, $-22.7\%$ vs.\ Median at $90.16\%$ coverage), and Leave-One-Style-Out unseen-style error ($\mathbf{0.3558}$ vs.\ $0.3702$ Ridge and $0.3965$ Median, $-10.3\%$). Linear ablations revealed an informative structural asymmetry: on Beer, target-graph smoothing ($G_Y$ only, MAE $= 0.3572$) improved over plain Ridge ($0.3576\text{--}0.3609$) and PLS-R ($0.3652$), whereas aggressive feature-graph smoothing ($\lambda_X = 500$) slightly over-smoothed collinear compounds with opposing sensory signs ($0.3590$); on DREAM ($q=21$), combining both $G_X$ and $G_Y$ with moderate penalties ($\lambda_X=200, \lambda_Y=80$) improved over plain Ridge, $G_Y$-only, and PLS-R on every metric. Crucially, while fixed ensemble weights delivered the narrowest $90\%$ conformal widths on Beer ($\mathbf{1.4023}$) and UCI Wine ($\mathbf{1.9437}$) and narrower intervals than ExtraTrees on DREAM ($\mathbf{2.6009}$ vs.\ $2.6237$), replacing fixed weights with \emph{Nested-CV Adaptive Stacking} eliminated point-MAE drag across disparate $n/p$ regimes: on Beer ($n/p = 1.11$), adaptive stacking achieved the best overall MAE ($\mathbf{0.3410}$) and narrowest $90\%$ conformal width ($\mathbf{1.4003}$); on DREAM ($n/p = 1.64$), it reduced ensemble MAE from $0.6432$ to $\mathbf{0.6387}$; and on large-sample UCI Wine ($n/p = 590.6$), it automatically converged to standalone ExtraTrees ($\mathbf{0.3784}$ MAE) while preserving exact $90.02\%$ conformal coverage.
 
-Table~\ref{tab:ordinal} and Figure~\ref{fig:dual_ordinal}B demonstrate the decisive impact of leak-free fold-calibrated ordinal thresholding. Under naive direct cutpoints or rounding, rare extreme grades collapsed across all three benchmarks: grades $5\text{--}6$ recall was $2.0\%$ on Beer and $0.3\%$ on DREAM, while low-tail grades $3\text{--}4$ recall was $4.9\%$ ($1.4\%$ for RF) on Wine. Fold-calibrated quantile-matched cutpoints boosted rare-tail recall to $\mathbf{32.0\%}$ on Beer ($35.5\%$ on RF, breaking $0\%$ recall on grade $6$ to $6.0\%$), $\mathbf{21.6\%}$ on DREAM ($+68\times$), and $\mathbf{31.2\%}$ (grades $3\text{--}4$) / $\mathbf{40.4\%}$ (grade $8$) on Wine---while simultaneously \emph{increasing} exact-hit accuracy on Beer ($35.9\% \to 41.0\%$) and DREAM ($30.8\% \to 37.8\%$) and maintaining $96.8\%$ within-one-grade accuracy on Wine.
+Table~\ref{tab:ordinal} and Fig.~\ref{fig:dual_ordinal}B demonstrate the decisive gains from leak-free fold-calibrated ordinal thresholding. Under naive direct cutpoints or rounding, rare extreme grades collapsed across every benchmark: grades $5\text{--}6$ recall was $2.0\%$ on Beer and $0.3\%$ on DREAM, while low-tail grades $3\text{--}4$ recall was $4.9\%$ ($1.4\%$ for RF) on Wine. Fold-calibrated quantile-matched cutpoints lifted rare-tail recall to $\mathbf{32.0\%}$ on Beer ($35.5\%$ on RF, raising grade $6$ recall from $0\%$ to $6.0\%$), $\mathbf{21.6\%}$ on DREAM ($+68\times$), and $\mathbf{31.2\%}$ (grades $3\text{--}4$) / $\mathbf{40.4\%}$ (grade $8$) on Wine---while simultaneously \emph{increasing} exact-hit accuracy on Beer ($35.9\% \to 41.0\%$) and DREAM ($30.8\% \to 37.8\%$) and retaining $96.8\%$ within-one-grade accuracy on Wine.
 
 \begin{table}[!htbp]
 \centering
-\caption{Multi-output prediction, graph regularization ablations, and $90\%$ cross-conformal uncertainty quantification across Belgian Beer ($5\times 5$ CV, $q=50$), DREAM Olfaction ($5\times 5$ CV, $q=21$), and UCI Wine Quality ($3\times 5$ CV, $q=1$).}
+\caption{Multi-output prediction, graph regularization ablations, nested-CV adaptive stacking, and $90\%$ cross-conformal uncertainty quantification across Belgian Beer ($5\times 5$ CV, $q=50$), DREAM Olfaction ($5\times 5$ CV, $q=21$), and UCI Wine Quality ($3\times 5$ CV, $q=1$)}
 \label{tab:multioutput}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
+\begingroup\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{4.8cm}ccccc}
 \toprule
-Dataset / Model & Macro MAE $\downarrow$ & Macro RMSE $\downarrow$ & Macro Spearman $\uparrow$ & CP90 Cov. & CP90 Width $\downarrow$ \\
+Dataset / Model & MAE $\downarrow$ & RMSE $\downarrow$ & $\rho$ $\uparrow$ & CP90 & Width $\downarrow$ \\
 \midrule
 \textbf{Belgian Beer ($n=250, p=225, q=50$)} & & & & & \\
 Baseline: Training Median & 0.3919 & 0.5851 & $-0.0980$ & 90.08\% & 1.8135 \\
@@ -324,36 +367,39 @@ Ablation: Feature-Graph $G_X$ only ($\lambda_X=500$) & 0.3590 & 0.4975 & 0.3860 
 Ablation: Sensory-Graph $G_Y$ only ($\lambda_Y=80$) & 0.3572 & 0.4964 & 0.3919 & 90.12\% & 1.4620 \\
 Multi-Output Random Forest (150) & 0.3441 & 0.4810 & 0.4021 & 90.10\% & 1.4218 \\
 ExtraTrees Multi-Output (250) & 0.3419 & 0.4782 & 0.4208 & 90.17\% & 1.4048 \\
-\textbf{Proposed Ensemble (Dual-Graph + ET + RF)} & \textbf{0.3415} & \textbf{0.4773} & \textbf{0.4317} & \textbf{90.16\%} & \textbf{1.4023} \\
+Proposed Fixed Ensemble (DG + ET + RF) & 0.3415 & 0.4773 & \textbf{0.4317} & 90.16\% & 1.4023 \\
+\textbf{Proposed Nested-CV Adaptive Stacking}\footnotemark[1] & \textbf{0.3410} & \textbf{0.4770} & 0.4299 & \textbf{90.16\%} & \textbf{1.4003} \\
 \midrule
 \textbf{DREAM Olfaction ($n=338, p=206, q=21$)} & & & & & \\
 Baseline: Training Median & 0.6984 & 1.0347 & $-0.0839$ & 90.08\% & 3.1033 \\
 Chemometrics: PLS-R (10 comps) & 0.6944 & 0.9565 & 0.3121 & 90.08\% & 2.8888 \\
 Plain Ridge ($\lambda_0=500$) & 0.6765 & 0.9331 & 0.3262 & 90.08\% & 2.7130 \\
 Dual-Graph Linear ($G_X + G_Y$) & 0.6757 & 0.9320 & 0.3285 & 90.07\% & 2.7158 \\
-Multi-Output Random Forest (150) & 0.6435 & 0.8946 & 0.3968 & 90.12\% & 2.5926 \\
+Multi-Output Random Forest (150) & 0.6435 & 0.8946 & 0.3968 & 90.12\% & \textbf{2.5926} \\
 ExtraTrees Multi-Output (250) & \textbf{0.6364} & \textbf{0.8868} & \textbf{0.4107} & 90.18\% & 2.6237 \\
-\textbf{Proposed Ensemble (Dual-Graph + ET + RF)} & 0.6432 & 0.8930 & 0.4010 & \textbf{90.17\%} & \textbf{2.6009} \\
+Proposed Fixed Ensemble (DG + ET + RF) & 0.6432 & 0.8930 & 0.4010 & 90.17\% & 2.6009 \\
+\textbf{Proposed Nested-CV Adaptive Stacking}\footnotemark[1] & 0.6387 & 0.8887 & 0.4043 & \textbf{90.18\%} & 2.6255 \\
 \midrule
 \textbf{UCI Wine Quality ($n=6{,}497, p=11, q=1$)} & & & & & \\
 Baseline: Training Median & 0.6372 & 0.8919 & --- & 93.17\% & 2.0000 \\
 Plain Ridge / PLS-R (7 comps) & 0.5698 & 0.7366 & 0.5579 & 90.01\% & 2.3642 \\
 Random Forest (200) & 0.4412 & 0.6116 & 0.7252 & 90.02\% & 1.9751 \\
 ExtraTrees (250) & \textbf{0.3784} & \textbf{0.5868} & \textbf{0.7472} & 90.06\% & 1.9510 \\
-\textbf{Proposed Ensemble (ET + RF + XGB-L1/L2)} & 0.4242 & 0.5951 & 0.7406 & \textbf{90.02\%} & \textbf{1.9437} \\
+Proposed Fixed Ensemble (ET + RF + XGB) & 0.4242 & 0.5951 & 0.7406 & 90.02\% & \textbf{1.9437} \\
+\textbf{Proposed Nested-CV Adaptive Stacking}\footnotemark[1] & \textbf{0.3784} & \textbf{0.5869} & 0.7462 & \textbf{90.02\%} & 1.9583 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
+\endgroup
+\footnotetext[1]{Evaluated via strictly leak-free $3\times 5$ outer CV with $3$-fold inner simplex weight learning (learned Dual-Graph linear weight: $15.3\%$ Beer, $1.8\%$ DREAM, $0.0\%$ Wine; full comparison in Online Resource~1, Table~S2).}
 \end{table}
 
-\begin{table}[!htbp]
-\centering
-\caption{Severely imbalanced 7-grade ordinal tail recall recovery via strictly fold-calibrated variance restoration and quantile-matched ordinal thresholding (Proposed Ensemble backbone).}
+\begin{sidewaystable}
+\caption{Severely imbalanced 7-grade ordinal tail recall recovery via strictly fold-calibrated variance restoration and quantile-matched ordinal thresholding (Proposed Ensemble backbone)}
 \label{tab:ordinal}
-\resizebox{\textwidth}{!}{%
+\begingroup\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{llccccc}
 \toprule
-Benchmark & Calibration Mode & Exact Hit $\uparrow$ & Within-1 Hit $\uparrow$ & 7-Grade Macro Recall $\uparrow$ & Tail Recall (G4 / Low 3--4) $\uparrow$ & Extreme Recall (G5--6 / G8) $\uparrow$ \\
+Benchmark & Calibration Mode & Exact $\uparrow$ & Within-1 $\uparrow$ & Macro Rec. $\uparrow$ & Tail (G4 / 3--4) $\uparrow$ & Extreme (G5--6 / G8) $\uparrow$ \\
 \midrule
 \multirow{3}{*}{Belgian Beer ($0\text{--}6$)} & Naive Direct & 35.93\% & \textbf{85.40\%} & 21.41\% & 4.04\% & 2.00\% \\
  & Variance-Restored & 39.37\% & 82.27\% & 25.45\% & 10.77\% & 14.55\% \\
@@ -366,50 +412,49 @@ Benchmark & Calibration Mode & Exact Hit $\uparrow$ & Within-1 Hit $\uparrow$ & 
  & Variance-Restored & 67.69\% & 97.19\% & 37.97\% & 20.33\% & 34.54\% \\
  & \textbf{Quantile-Matched} & 65.01\% & 96.82\% & \textbf{38.18\%} & \textbf{31.17\%} & \textbf{40.41\%} \\
 \bottomrule
-\end{tabular}%
-}
-\end{table}
+\end{tabular}
+\endgroup
+\end{sidewaystable}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig2_dual_graph_and_ordinal.pdf}
-    \caption{Module 1 results on Belgian Beer ($q=50$). (A) $5\times 5$ CV macro MAE and macro Spearman across linear, graph-regularized, PLS-R, and tree-ensemble models (all attaining $90.1\%\text{--}90.2\%$ conformal coverage). (B) Dramatic recovery of severely imbalanced grades $4\text{--}6$ recall via leak-free fold-calibrated ordinal thresholding alongside higher exact-hit accuracy.}
+    \caption{Module 1 performance on Belgian Beer ($q=50$). (A) $5\times 5$ CV macro MAE and macro Spearman across linear, graph-regularized, PLS-R, and tree-ensemble models (all achieving $90.1\%\text{--}90.2\%$ conformal coverage). (B) Dramatic recovery of severely imbalanced grades $4\text{--}6$ recall via leak-free fold-calibrated ordinal thresholding alongside higher exact-hit accuracy}
     \label{fig:dual_ordinal}
 \end{figure}
 
 \subsection{Semi-Synthetic Ground-Truth Oracles and Real-World Confounding Disentanglement}
 
-Because causal ground truth is unobserved in observational chemical--sensory datasets, we constructed 30-trial semi-synthetic ground-truth oracles directly atop the real standardized feature matrices and real group confounders of all three benchmarks (Table~\ref{tab:oracle}, Figure~\ref{fig:oracle}A). Under realistic chemical collinearity and group confounding, marginal Spearman correlation suffered catastrophic false discovery rates ($44.4\%\text{--}80.0\%$ FDR@3), while plain Ridge ($33.3\%\text{--}45.6\%$) and ExtraTrees importance ($43.3\%\text{--}61.1\%$) still misidentified roughly one-third to one-half of top drivers. Empirical-Bayes DML orthogonalization slashed FDR@3 to $3.3\%$ (Beer), $0.0\%$ (DREAM), and $8.9\%$ (Wine), while our proposed size-normalized deconfounded module stability selector achieved $\mathbf{4.4\%}$ (Beer, vs.\ $13.3\%$ with unnormalized $L_2$ cluster norms) and $\mathbf{1.1\%}$ (DREAM) module FDR@3 with $95.6\%\text{--}98.9\%$ precision.
+Because causal ground truth is unobserved in real observational datasets, we constructed 30-trial semi-synthetic ground-truth oracles directly atop the real standardized feature matrices and real group confounders of all three benchmarks (Table~\ref{tab:oracle}, Fig.~\ref{fig:oracle}A). Under realistic feature collinearity and group confounding, marginal Spearman correlation suffered severe false discovery rates ($44.4\%\text{--}80.0\%$ FDR@3), while plain Ridge ($33.3\%\text{--}45.6\%$) and ExtraTrees importance ($43.3\%\text{--}61.1\%$) still misidentified roughly one-third to one-half of top drivers. Empirical-Bayes DML orthogonalization lowered FDR@3 to $3.3\%$ (Beer), $0.0\%$ (DREAM), and $8.9\%$ (Wine), while our proposed size-normalized deconfounded module stability selector achieved $\mathbf{4.4\%}$ (Beer, vs.\ $13.3\%$ with unnormalized $L_2$ cluster norms) and $\mathbf{1.1\%}$ (DREAM) module FDR@3 with $95.6\%\text{--}98.9\%$ precision.
 
-Applied to the real 250-beer dataset across all $50$ sensory targets (Figure~\ref{fig:oracle}B, Table~\ref{tab:drivers}), module aggregation increased cross-method linear--nonlinear (ExtraTrees) Jaccard consistency from $0.484 \to 0.510$ (raw) and $0.306 \to 0.340$ (deconfounded), and partitioned stable raw associations ($\pi^{\text{raw}} \ge 0.60$) into $\mathbf{13}$ \emph{Style-Invariant Direct Drivers} and $\mathbf{41}$ \emph{Style-Confounded Markers}. Every top invariant driver aligns closely with brewing chemistry: residual sugars (\texttt{GFS}) drive \texttt{sweetness} ($1.00 \to 1.00$) and caramel malt flavor ($0.81 \to 0.96$); \texttt{X4VG} drives phenolic \texttt{X4vg} ($1.00 \to 1.00$); \texttt{iron} drives \texttt{metallic} taste ($0.64 \to 0.85$); hop monoterpene \texttt{X1.alpha.terpineol} drives \texttt{orange} aroma ($0.78 \to 0.84$); and \texttt{acetic\_acid} drives \texttt{acetic}/\texttt{acidity} ($0.79 \to 0.65$). Conversely, apparent associations such as \texttt{dms} $\leftarrow$ \texttt{color.EBC.} ($0.925 \to 0.100$) and \texttt{F\_malt\_cara} $\leftarrow$ \texttt{color.EBC.} ($1.000 \to 0.163$) collapse upon deconfounding, exposing color as a between-style proxy rather than a within-style causal driver. Remarkably, the same disentanglement emerged on real UCI Wine Quality: color-deconfounded DML suppressed red/white-confounded \texttt{total sulfur dioxide} ($\pi: 0.88 \to 0.26$) while unmasking the chemically active antioxidant fraction \texttt{free sulfur dioxide} ($\pi: 0.12 \to 0.62$), alongside invariant top drivers \texttt{alcohol} ($1.00 \to 1.00$) and \texttt{volatile acidity} ($1.00 \to 1.00$).
+Applied to the real 250-beer benchmark across all $50$ sensory targets (Fig.~\ref{fig:oracle}B, Table~\ref{tab:drivers}), module aggregation increased cross-method linear--nonlinear (ExtraTrees) Jaccard agreement from $0.484 \to 0.510$ (raw) and $0.306 \to 0.340$ (deconfounded), and partitioned stable raw associations ($\pi^{\text{raw}} \ge 0.60$) into $\mathbf{13}$ \emph{Group-Invariant Direct Drivers} and $\mathbf{41}$ \emph{Group-Confounded Markers}. Every top invariant driver aligns closely with domain biochemistry: residual sugars (\texttt{GFS}) drive \texttt{sweetness} ($1.00 \to 1.00$) and caramel malt flavor ($0.81 \to 0.96$); \texttt{X4VG} drives phenolic \texttt{X4vg} ($1.00 \to 1.00$); \texttt{iron} drives \texttt{metallic} taste ($0.64 \to 0.85$); hop monoterpene \texttt{X1.alpha.terpineol} drives \texttt{orange} aroma ($0.78 \to 0.84$); and \texttt{acetic\_acid} drives \texttt{acetic}/\texttt{acidity} ($0.79 \to 0.65$). Conversely, apparent associations such as \texttt{dms} $\leftarrow$ \texttt{color.EBC.} ($0.925 \to 0.100$) and \texttt{F\_malt\_cara} $\leftarrow$ \texttt{color.EBC.} ($1.000 \to 0.163$) collapse upon deconfounding, exposing color as a between-style proxy rather than a direct within-style driver. The same disentanglement appeared on UCI Wine Quality: color-deconfounded DML suppressed red/white-confounded \texttt{total sulfur dioxide} ($\pi: 0.88 \to 0.26$) while unmasking the chemically active antioxidant fraction \texttt{free sulfur dioxide} ($\pi: 0.12 \to 0.62$), alongside invariant top drivers \texttt{alcohol} ($1.00 \to 1.00$) and \texttt{volatile acidity} ($1.00 \to 1.00$).
 
-\begin{table}[!htbp]
+\begin{table}[t]
 \centering
-\caption{Semi-synthetic ground-truth oracle attribution performance ($30$ Monte Carlo trials per benchmark on real standardized chemical covariance matrices and real group confounders).}
+\caption{Semi-synthetic ground-truth oracle attribution performance ($30$ Monte Carlo trials per benchmark on real standardized feature covariance matrices and real group confounders)}
 \label{tab:oracle}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begingroup\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{3.5cm}cccccc}
 \toprule
-\multirow{2}{*}{Attribution Method} & \multicolumn{2}{c}{Belgian Beer (225-dim, 22 styles)} & \multicolumn{2}{c}{DREAM Olfaction (206-dim, 6 classes)} & \multicolumn{2}{c}{UCI Wine (11-dim, Red/White)} \\
+\multirow{2}{*}{Attribution Method} & \multicolumn{2}{c}{Beer ($p{=}225$)} & \multicolumn{2}{c}{DREAM ($p{=}206$)} & \multicolumn{2}{c}{Wine ($p{=}11$)} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
- & Mod.\ Prec@3 $\uparrow$ & Mod.\ FDR@3 $\downarrow$ & Mod.\ Prec@3 $\uparrow$ & Mod.\ FDR@3 $\downarrow$ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ \\
+ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ \\
 \midrule
 1. Marginal Spearman & 20.0\% & 80.0\% & 55.6\% & 44.4\% & 46.7\% & 53.3\% \\
 2. Plain Ridge (Baseline) & 63.3\% & 36.7\% & 54.4\% & 45.6\% & 66.7\% & 33.3\% \\
 3. ExtraTrees Importance & 56.7\% & 43.3\% & 38.9\% & 61.1\% & 53.3\% & 46.7\% \\
 4. Deconfounded DML Ridge & \textbf{96.7\%} & \textbf{3.3\%} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{91.1\%} & \textbf{8.9\%} \\
-5. \textbf{Proposed: Deconf.\ + Size-Norm Module} & 95.6\%$^\dagger$ & 4.4\%$^\dagger$ & 98.9\% & 1.1\% & --- & --- \\
+5. \textbf{Proposed: Deconf.\ + Size-Norm Module} & 95.6\%\footnotemark[1] & 4.4\%\footnotemark[1] & 98.9\% & 1.1\% & --- & --- \\
 \bottomrule
-\multicolumn{7}{l}{\footnotesize $^\dagger$ Unnormalized $L_2$ cluster energy suffered $13.3\%$ FDR@3 on Beer due to big-cluster bias; size normalization restored $4.4\%$ FDR@3.}
-\end{tabular}%
-}
+\end{tabular}
+\endgroup
+\footnotetext[1]{Unnormalized $L_2$ cluster energy suffered $13.3\%$ FDR@3 on Beer due to big-cluster bias; size normalization restored $4.4\%$ FDR@3.}
 \end{table}
 
-\begin{table}[!htbp]
-\centering
-\caption{Illustrative real-world confounding disentanglement on Belgian Beer (50 targets) and UCI Wine Quality (half-sample module stability $\pi^{\text{raw}}$ vs.\ deconfounded $\pi^{\text{deconf}}$).}
+\begin{sidewaystable}
+\caption{Illustrative real-world confounding disentanglement on Belgian Beer (50 targets) and UCI Wine Quality (half-sample module stability $\pi^{\text{raw}}$ vs.\ deconfounded $\pi^{\text{deconf}}$)}
 \label{tab:drivers}
-\resizebox{\textwidth}{!}{%
+\begingroup\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{llllccc}
 \toprule
 Dataset & Sensory Target & Representative Compound (Origin) & Classification & $\pi^{\text{raw}}$ & $\pi^{\text{deconf}}$ & Shift $\Delta\pi$ \\
@@ -428,35 +473,34 @@ Wine & \texttt{quality} & \texttt{volatile acidity} & Color-Invariant Direct Dri
 Wine & \texttt{quality} & \texttt{free sulfur dioxide} & Color-Masked Direct Driver & 0.120 & 0.620 & $+0.500$ \\
 Wine & \texttt{quality} & \texttt{total sulfur dioxide} & Color-Confounded Marker & 0.880 & 0.260 & $-0.620$ \\
 \bottomrule
-\end{tabular}%
-}
-\end{table}
+\end{tabular}
+\endgroup
+\end{sidewaystable}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig3_oracle_and_deconfounding.pdf}
-    \caption{Module 2 attribution validation. (A) Semi-synthetic ground-truth oracle on Belgian Beer's real 225-dim covariance and 22 styles ($30$ trials), showing FDR@3 drop from $80.0\%$ (Spearman) and $36.7\%$ (Ridge) to $3.3\%\text{--}4.4\%$. (B) Real 250-beer stability scatter cleanly separating $13$ style-invariant biochemical drivers (upper right) from $41$ style-confounded markers (lower right).}
+    \caption{Module 2 attribution validation. (A) Semi-synthetic ground-truth oracle on Belgian Beer's real 225-dim covariance and 22 styles ($30$ trials), reducing FDR@3 from $80.0\%$ (Spearman) and $36.7\%$ (Ridge) to $3.3\%\text{--}4.4\%$. (B) Real 250-beer stability scatter cleanly separating $13$ style-invariant direct drivers (upper right) from $41$ style-confounded markers (lower right)}
     \label{fig:oracle}
 \end{figure}
 
-\subsection{Sparse Conformal-Safe Counterfactual Editing (SM-CSCE): Pareto Frontiers and Biochemical Case Studies}
+\subsection{Sparse Conformal-Safe Counterfactual Recourse (SM-CSCE): Pareto Frontiers and Case Study}
 
-Table~\ref{tab:cf_pareto} and Figure~\ref{fig:cf_pareto} evaluate counterfactual transfer across $44$ canonical beer style transfers ($11$ \emph{Pils/Lager} beers $\to$ \emph{Tripel}, \emph{Blond}, \emph{Hoppy}, \emph{Kriek}), $40$ unpleasant-to-pleasant DREAM odor edits (\texttt{VALENCE} $< 35 \to \ge 55$), and $100$ low-to-high quality wine upgrades ($50$ Red + $50$ White, quality $\le 5 \to \ge 6.5$).
+Table~\ref{tab:cf_pareto} and Fig.~\ref{fig:cf_pareto} evaluate counterfactual recourse across $44$ canonical beer style transfers ($11$ \emph{Pils/Lager} beers $\to$ \emph{Tripel}, \emph{Blond}, \emph{Hoppy}, \emph{Kriek}), $40$ unpleasant-to-pleasant DREAM odor edits (\texttt{VALENCE} $< 35 \to \ge 55$), and $100$ low-to-high quality wine upgrades ($50$ Red + $50$ White, quality $\le 5 \to \ge 6.5$).
 
-On Belgian Beer, Dense Conditional Gaussian Copula screening altered $209.9/225$ compounds ($93.3\%$) with large total chemical perturbation ($L_{2,\text{YJ}} = 18.73$) and still failed the \texttt{stale\_hops} non-increase criterion on $6.8\%$ of transfers ($93.2\%$ safe; Dense Prototype Shift fell to $77.3\%$ safe). By contrast, SM-CSCE with the selective coordinate-wise defect guard achieved $\mathbf{100\%}$ \texttt{stale\_hops} non-increase and $\mathbf{0}$ chemical threshold violations at \emph{every} sparsity level $k \in \{5, 10, 15, 25, 40, 225\}$. Modifying just $24.0/225$ compounds ($k=25$, $10.7\%$ of the metabolome) achieved $86.4\%$ Top-1 / $100\%$ Top-3 style gating while cutting total perturbation by $40\%$ ($11.32$ vs.\ $18.73$) and improving manifold plausibility (normalized Mahalanobis $1.192$ vs.\ $1.269$); at $k=40$ ($38.9/225$ compounds, $82.7\%$ fewer edits than Copula), SM-CSCE reached $\mathbf{100\%}$ Top-1 transfer, $\mathbf{100\%}$ stale safety, and $18\%$ tighter manifold plausibility ($1.045$ vs.\ $1.269$).
+On Belgian Beer, Dense Conditional Gaussian Copula screening altered $209.9/225$ features ($93.3\%$) with large total perturbation ($L_{2,\text{YJ}} = 18.73$) and still violated the \texttt{stale\_hops} non-increase safety criterion on $6.8\%$ of transfers ($93.2\%$ safe; Dense Prototype Shift fell to $77.3\%$ safe). By contrast, SM-CSCE with the selective coordinate-wise defect guard attained $\mathbf{100\%}$ \texttt{stale\_hops} non-increase and $\mathbf{0}$ hard chemical violations at \emph{every} sparsity level $k \in \{5, 10, 15, 25, 40, 225\}$. Modifying just $24.0/225$ coordinates ($k=25$, $10.7\%$ of the profile) achieved $86.4\%$ Top-1 / $100\%$ Top-3 style gating while cutting total perturbation by $40\%$ ($11.32$ vs.\ $18.73$) and improving manifold plausibility (normalized Mahalanobis $1.192$ vs.\ $1.269$); at $k=40$ ($38.9/225$ features, $82.7\%$ fewer edits than Copula), SM-CSCE reached $\mathbf{100\%}$ Top-1 transfer, $\mathbf{100\%}$ stale safety, and $18\%$ tighter manifold plausibility ($1.045$ vs.\ $1.269$).
 
-Table~\ref{tab:case_study} illustrates a single concrete sparse transfer: converting commercial \emph{Pils/Lager} Beer \#124 into \emph{Tripel} under budget $k=15$. Without any biochemical hard-coding of fermentation pathways, SM-CSCE lifted $P(\text{Tripel})$ from $0.000$ to $0.673$ while decreasing the \texttt{stale\_hops} proxy ($-0.252 \to -0.254$) by editing exclusively canonical Belgian abbey-yeast fermentation metabolites: ethyl hexanoate, ethyl octanoate, ethyl acetate, glycerol, styrene, ethanol, isoamyl alcohol, and isoamyl acetate.
+Table~\ref{tab:case_study} illustrates a concrete sparse recourse recommendation: converting commercial \emph{Pils/Lager} Beer \#124 into \emph{Tripel} under budget $k=15$. Without any hard-coded fermentation rules, SM-CSCE raised $P(\text{Tripel})$ from $0.000$ to $0.673$ while decreasing the \texttt{stale\_hops} proxy ($-0.252 \to -0.254$) exclusively via canonical Belgian abbey-yeast fermentation metabolites: ethyl hexanoate, ethyl octanoate, ethyl acetate, glycerol, styrene, ethanol, isoamyl alcohol, and isoamyl acetate.
 
-On DREAM Olfaction, SM-CSCE achieved $\mathbf{100\%}$ pleasant-gate transfer and $\mathbf{100\%}$ malodor non-increase with zero sulfur/nitrogen violations editing only $18.7/206$ descriptors ($k=20$, $9.1\%$ of descriptors; $91\%$ sparser than Dense Copula's $204.3/206$). Tellingly, relaxing the budget to dense unconstrained editing ($k=250$) caused linear valence over-extrapolation (predicted valence $87.2$, Mahalanobis distance $5.30$), demonstrating that sparsity acts directly as a manifold regularizer in high-dimensional counterfactual optimization. On UCI Wine Quality, editing $4.89/11$ parameters ($k=5$) achieved $90\%$ quality upgrade ($\ge 6.5$, $+1.65$ grade points), $100\%$ wine-color preservation, and $0$ enological defect violations, vastly outperforming Dense Prototype Shift ($10.0\%$ upgrade rate despite editing $10.4/11$ features).
+On DREAM Olfaction, SM-CSCE achieved $\mathbf{100\%}$ pleasant-gate recourse and $\mathbf{100\%}$ malodor non-increase with zero sulfur/nitrogen violations while modifying only $18.7/206$ descriptors ($k=20$, $9.1\%$ of features; $91\%$ sparser than Dense Copula's $204.3/206$). Tellingly, relaxing the sparsity budget to dense unconstrained editing ($k=250$) induced linear valence over-extrapolation (predicted valence $87.2$, Mahalanobis distance $5.30$), demonstrating that sparsity serves directly as a manifold regularizer in high-dimensional counterfactual optimization. On UCI Wine Quality, editing $4.89/11$ variables ($k=5$) achieved $90\%$ quality upgrade ($\ge 6.5$, $+1.65$ grade points), $100\%$ wine-color preservation, and $0$ enological violations, dramatically outperforming Dense Prototype Shift ($10.0\%$ upgrade rate despite editing $10.4/11$ variables).
 
-\begin{table}[!htbp]
-\centering
-\caption{Sparsity--transfer--safety Pareto evaluation of SM-CSCE against dense baselines across Belgian Beer ($44$ transfers), DREAM Olfaction ($40$ edits), and UCI Wine Quality ($100$ upgrades).}
+\begin{sidewaystable}
+\caption{Sparsity--transfer--safety Pareto evaluation of SM-CSCE against dense baselines across Belgian Beer ($44$ transfers), DREAM Olfaction ($40$ edits), and UCI Wine Quality ($100$ upgrades)}
 \label{tab:cf_pareto}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
+\begingroup\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{p{5.0cm}ccccccc}
 \toprule
-Dataset / Method & Mean $\| \Delta x \|_0$ $\downarrow$ & Success Rate $\uparrow$ & Target Conf. $\uparrow$ & Proxy Safe $\uparrow$ & Hard Viol. $\downarrow$ & Norm.\ Mahal. $\downarrow$ & Edit $L_{2,\text{YJ}}$ $\downarrow$ \\
+Dataset / Method & $\| \Delta x \|_0$ $\downarrow$ & Succ. $\uparrow$ & Conf. $\uparrow$ & Safe $\uparrow$ & Viol. $\downarrow$ & Mahal. $\downarrow$ & $L_{2,\text{YJ}}$ $\downarrow$ \\
 \midrule
 \textbf{Belgian Beer (44 Pils/Lager $\to$ 4 Styles, $p=225$)} & & (Top-1) & $P(c^*)$ & (\texttt{stale} $\le 0$) & (9 chem.) & & \\
 0. Unedited Source & 0.0 & 0.0\% & 0.002 & 100.0\% & 0 & 0.791 & 0.00 \\
@@ -483,17 +527,18 @@ Dataset / Method & Mean $\| \Delta x \|_0$ $\downarrow$ & Success Rate $\uparrow
 4. \textbf{SM-CSCE ($k=5$, 44.5\% edited)} & \textbf{4.89} & \textbf{90.0\%} & 6.79 & \textbf{100.0\%} & \textbf{0} & 1.459 & 4.39 \\
 5. SM-CSCE ($k=7$, 62.6\% edited) & 6.89 & 97.0\% & 6.92 & \textbf{100.0\%} & \textbf{0} & 1.625 & 4.80 \\
 \bottomrule
-\end{tabular}%
-}
-\end{table}
+\end{tabular}
+\endgroup
+\end{sidewaystable}
 
-\begin{table}[!htbp]
+\begin{table}[t]
 \centering
-\caption{Top-8 actionable compound edits automatically prescribed by SM-CSCE ($k=15$) for converting Beer \#124 (\emph{Pils/Lager}) to \emph{Tripel} ($P(\text{Tripel}): 0.000 \to 0.673$, \texttt{stale\_hops} proxy: $-0.252 \to -0.254$, $0$ defect violations).}
+\caption{Top-8 actionable compound edits automatically prescribed by SM-CSCE ($k=15$) for converting Beer \#124 (\emph{Pils/Lager}) to \emph{Tripel} ($P(\text{Tripel}): 0.000 \to 0.673$, \texttt{stale\_hops} proxy: $-0.252 \to -0.254$, $0$ defect violations)}
 \label{tab:case_study}
+\begingroup\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llcccc}
 \toprule
-Compound & Origin & Source ($x_0$) & Edited ($x'$) & $\Delta x$ (raw scale) & $\Delta z$ (YJ std.) \\
+Compound & Origin & $x_0$ & $x'$ & $\Delta x$ (raw) & $\Delta z$ (YJ) \\
 \midrule
 Ethyl hexanoate & Yeast & $-1.359$ & $-0.148$ & $+1.211$ & $+4.34$ \\
 Ethyl octanoate & Yeast & $-1.013$ & $+0.110$ & $+1.123$ & $+3.56$ \\
@@ -505,65 +550,69 @@ Isoamyl alcohol & Yeast & $+1.298$ & $+1.920$ & $+0.623$ & $+3.34$ \\
 Isoamyl acetate & Yeast & $-0.161$ & $+0.959$ & $+1.120$ & $+3.08$ \\
 \bottomrule
 \end{tabular}
+\endgroup
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig4_counterfactual_pareto.pdf}
-    \caption{Counterfactual editing Pareto evaluation on Belgian Beer ($44$ transfers). (A) Sparsity ($\|\Delta x\|_0$, log scale) vs.\ calibrated style gate Top-1 success and \texttt{stale\_hops} non-increase rate; SM-CSCE achieves $100\%$ style transfer and $100\%$ stale safety at $k=40$ ($38.9/225$ compounds), outperforming Dense Copula's $93.2\%$ stale safety at $209.9/225$ compounds. (B) Predicted 50-dimensional sensory alignment distance and calibrated target style probability across sparse budgets.}
+    \caption{Counterfactual recourse Pareto evaluation on Belgian Beer ($44$ transfers). (A) Sparsity ($\|\Delta x\|_0$, log scale) vs.\ calibrated style gate Top-1 success and \texttt{stale\_hops} non-increase rate; SM-CSCE achieves $100\%$ transfer success and $100\%$ stale safety at $k=40$ ($38.9/225$ features), outperforming Dense Copula's $93.2\%$ stale safety at $209.9/225$ features. (B) Predicted 50-dimensional sensory alignment distance and calibrated target style probability across sparse budgets}
     \label{fig:cf_pareto}
 \end{figure}
 
-\subsection{Robustness Diagnostics: Nonlinear Oracles, Nested-CV Adaptive Stacking, and Unseen-Group Conformal Shift}
+\subsection{Robustness Diagnostics: Nonlinear Oracles, Nested-CV Stacking, and Unseen-Group Conformal Shift}
+\label{sec:robustness}
 
-Three targeted stress tests (detailed in Supplementary Tables~S1--S3 and Figure~S1) further verify the robustness of our methodology beyond linear assumptions, fixed ensemble weights, and i.i.d.\ exchangeability:
+Three targeted stress tests (detailed in Online Resource~1, Tables~S1--S4 and Fig.~S1) verify methodological robustness beyond linear signal assumptions, fixed ensemble weights, and i.i.d.\ exchangeability:
 \begin{enumerate}
-    \item \textbf{Nonlinear saturating and pairwise-synergy oracles:} Replacing the additive linear signal with $\sum_{j \in S^*} \beta_j \tanh(1.2 x_{i,j}) + 0.45\tanh(x_{i,j_1} x_{i,j_2})$ across $30$ trials per benchmark still leaves un-deconfounded Plain ExtraTrees with $50.0\%\text{--}61.1\%$ FDR@3, whereas empirical-Bayes DML combined with nonlinear ExtraTrees or our hybrid size-normalized module selector cuts FDR@3 to $11.1\%$ (Beer), $0.0\%\text{--}2.2\%$ (DREAM), and $11.1\%$ (Wine).
-    \item \textbf{Nested inner-CV automatic stacking:} Learning simplex-constrained MAE-optimal stacking weights strictly inside each outer training fold adapts smoothly across sample-to-feature regimes, automatically assigning $15.3\%$ Dual-Graph linear weight on Beer ($n/p = 1.11$), $1.8\%$ on DREAM ($n/p = 1.64$), and $0.0\%$ on UCI Wine ($n/p = 590.6$). On Beer, nested stacking outperforms every standalone learner and the fixed ensemble simultaneously (MAE $= 0.3410$, $90\%$ conformal width $= 1.4003$), while eliminating fixed-weight MAE drag on DREAM ($0.6443 \to 0.6387$) and Wine ($0.4257 \to 0.3784$).
-    \item \textbf{Covariate-shift and group-exchangeable conformal UQ under LOGO/LOCO:} Under unseen-group extrapolation, standard i.i.d.\ $90\%$ conformal coverage slips to $89.47\%$ on Beer LOGO (worst-$25\%$ exotic styles: $82.72\%$; \emph{Brut} $75.5\%$) and $87.91\%$ on DREAM LOCO (\emph{Sulfur} class: $78.81\%$). Group-exchangeable calibration via inner \texttt{GroupKFold} shift residuals restores overall coverage precisely to nominal $90.19\%$ (Beer) and $90.03\%$ (DREAM) with minimal width inflation ($+3.2\%\text{--}10.2\%$), whereas Mahalanobis-studentized local scaling lifts worst-$25\%$ exotic-group coverage to $89.53\%$ (Beer) and $92.02\%$ (DREAM \emph{Sulfur}) while achieving $30\%\text{--}33\%$ narrower intervals than density-ratio weighted conformal prediction \citep{tibshirani2019covariate}.
+    \item \textbf{Nonlinear saturating and pairwise-synergy oracles:} Replacing the additive linear signal with $\sum_{j \in S^*} \beta_j \tanh(1.2 x_{i,j}) + 0.45\tanh(x_{i,j_1} x_{i,j_2})$ across $30$ trials per benchmark still leaves un-deconfounded Plain ExtraTrees with $50.0\%\text{--}61.1\%$ FDR@3, whereas empirical-Bayes DML combined with ExtraTrees or our hybrid size-normalized module selector cuts FDR@3 to $11.1\%$ (Beer), $0.0\%\text{--}2.2\%$ (DREAM), and $11.1\%$ (Wine).
+    \item \textbf{Nested inner-CV automatic stacking:} Learning simplex-constrained MAE-optimal stacking weights strictly inside each outer training fold adapts smoothly across $n/p$ regimes, automatically assigning $15.3\%$ Dual-Graph linear weight on Beer ($n/p = 1.11$), $1.8\%$ on DREAM ($n/p = 1.64$), and $0.0\%$ on UCI Wine ($n/p = 590.6$). On Beer, nested stacking outperforms every standalone learner and the fixed ensemble simultaneously (MAE $= 0.3410$, $90\%$ conformal width $= 1.4003$), while removing fixed-weight MAE drag on DREAM ($0.6443 \to 0.6387$) and Wine ($0.4257 \to 0.3784$).
+    \item \textbf{Covariate-shift and group-exchangeable conformal UQ under LOGO/LOCO:} Under unseen-group extrapolation, standard i.i.d.\ $90\%$ conformal coverage slips to $89.47\%$ on Beer LOGO (worst-$25\%$ exotic styles: $82.72\%$; \emph{Brut} $75.5\%$) and $87.91\%$ on DREAM LOCO (\emph{Sulfur} class: $78.81\%$). Group-exchangeable calibration via inner \texttt{GroupKFold} shift residuals restores overall coverage precisely to nominal $90.19\%$ (Beer) and $90.03\%$ (DREAM) with minimal width inflation ($+3.2\%\text{--}10.2\%$), whereas Mahalanobis-studentized local scaling lifts worst-$25\%$ exotic-group coverage to $89.53\%$ (Beer) and $92.02\%$ (DREAM \emph{Sulfur}) with $30\%\text{--}33\%$ narrower intervals than density-ratio weighted conformal prediction~\cite{tibshirani2019covariate}.
 \end{enumerate}
+
+\clearpage
 
 % ==============================================================================
 \section{Discussion}
 \label{sec:discussion}
 % ==============================================================================
 
-\subsection{Why Loss--Distribution Alignment and Domain Filtering Rescue Off-Flavor Proxies}
-A key finding of this study is that poor proxy performance on off-flavor sensory targets is often a statistical mismatch rather than a lack of chemical signal. In both Belgian Beer (\texttt{stale\_hops}) and DREAM Olfaction (\texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, \texttt{FISH}), panel ratings cluster near the zero floor with long right tails. Under squared-error loss, shrinkage toward the conditional mean introduces a systematic positive bias across the bulk of fresh samples, causing $L_2$ Ridge to trail the constant training median. Switching to $L_1$ gradient boosting directly targets the conditional median \citep{koenker1978quantiles,chen2016xgboost}, while non-target-leaking domain-origin filtering (restricting \texttt{stale\_hops} to hop-derived compounds) removes $148$ unrelated malt/yeast dimensions that inject variance in small samples. Importantly, attaching one-sided cross-conformal upper bounds provides finite-sample safety margins that are $18.7\%\text{--}23.4\%$ tighter than baseline intervals while maintaining guaranteed $\ge 90\%$ coverage.
+\subsection{Why Loss--Distribution Alignment and Domain Filtering Rescue Skewed Proxies}
+A central empirical finding is that poor predictive accuracy on rare defect attributes frequently stems from loss--distribution mismatch rather than weak signal. Across both Belgian Beer (\texttt{stale\_hops}) and DREAM Olfaction (\texttt{GARLIC}, \texttt{DECAYED}, \texttt{SWEATY}, \texttt{FISH}), observations cluster near the zero floor with heavy right tails. Under squared-error loss, shrinkage toward the conditional mean introduces positive bias across the bulk of normal samples, causing $L_2$ Ridge to trail the constant training median. Switching to $L_1$ gradient boosting targets the conditional median directly~\cite{koenker1978quantiles,chen2016xgboost}, while non-target-leaking domain-origin filtering (restricting \texttt{stale\_hops} to hop-derived features) discards $148$ unrelated dimensions that inject variance under small $n$. Attaching one-sided cross-conformal upper bounds further delivers finite-sample safety margins that are $18.7\%\text{--}23.4\%$ tighter than baseline bounds while maintaining $\ge 90\%$ coverage.
 
-\subsection{Asymmetric Graph Smoothing and Cluster-Size Bias in High-Dimensional Chemometrics}
-Our systematic ablations caution against uncritical application of graph regularization in metabolomics. While target-space smoothing ($L_Y$) consistently stabilized linear multi-output predictions by borrowing strength across correlated sensory ratings (e.g., aroma--flavor pairs), strong feature-space smoothing ($L_X$) degraded linear accuracy on Belgian Beer because tightly co-expressed compounds can act with opposite sensory directions or sparse true effects. Similarly, our semi-synthetic oracle exposed an easily overlooked hazard in group-level attribution: aggregating collinear clusters with unnormalized $L_2$ norms rewards large clusters proportionally to $\sqrt{|C_m|}$, inflating Beer oracle FDR@3 from $4.4\%$ to $13.3\%$. Size-normalized peak aggregation combined with empirical-Bayes DML style orthogonalization resolves both collinearity splitting and group confounding without favoring large modules.
+\subsection{Asymmetric Graph Regularization and Cluster-Size Bias in High-Dimensional Feature Selection}
+Our ablations caution against indiscriminate graph smoothing in high-dimensional correlated tables. Whereas target-space smoothing ($L_Y$) reliably stabilized multi-output linear estimates by borrowing strength across correlated sensory dimensions, aggressive feature-space smoothing ($L_X$) slightly degraded linear accuracy on Belgian Beer because co-expressed features can exhibit opposing effect signs or sparse true weights. Likewise, our semi-synthetic oracle uncovered a subtle flaw in grouped feature attribution: aggregating collinear clusters via unnormalized $L_2$ norms rewards cluster cardinality proportionally to $\sqrt{|C_m|}$, inflating Beer oracle FDR@3 from $4.4\%$ to $13.3\%$. Size-normalized peak aggregation paired with empirical-Bayes DML orthogonalization eliminates both collinearity dilution and group confounding without favoring large modules.
 
-\subsection{Biochemical Interpretability of Deconfounded Drivers and Sparse Counterfactuals}
-Separating style/class confounders from direct within-group effects substantially sharpens chemical interpretability. In Belgian Beer, style deconfounding exposed \texttt{color.EBC.} as a pure dark-vs-pale style marker for DMS and caramel flavor while confirming residual sugars (\texttt{GFS}), \texttt{X4VG}, \texttt{iron}, and $\alpha$-\texttt{terpineol} as robust direct drivers. In UCI Wine Quality, color deconfounding separated active \texttt{free sulfur dioxide} from red/white-confounded \texttt{total sulfur dioxide}---directly matching classical oenology. In inverse editing, SM-CSCE's sparse prescription for converting \emph{Pils/Lager} into \emph{Tripel} spontaneously recovered eight classic Belgian abbey-yeast fermentation compounds (higher alcohols, medium-chain ethyl esters, glycerol, and ethanol), while the selective coordinate-wise defect guard proved essential for \emph{Hoppy} transfers: damping only oxidized sesquiterpenes preserves fresh hop aroma monoterpenes, whereas uniform hop damping suppresses the target style signal. Moreover, DREAM Olfaction revealed that sparsity $k \ll p$ acts as a structural safeguard against linear extrapolation off the feasible molecular manifold.
+\subsection{Domain Interpretability of Deconfounded Drivers and Sparse Algorithmic Recourse}
+Disentangling group confounders from direct within-group effects yields crisp scientific interpretability. In Belgian Beer, style deconfounding exposed \texttt{color.EBC.} as a pure dark-vs-pale style marker for DMS and caramel flavor while confirming residual sugars (\texttt{GFS}), \texttt{X4VG}, \texttt{iron}, and $\alpha$-\texttt{terpineol} as invariant direct drivers. In UCI Wine Quality, color deconfounding separated chemically active \texttt{free sulfur dioxide} from red/white-confounded \texttt{total sulfur dioxide}. In algorithmic recourse, SM-CSCE's sparse prescription for converting \emph{Pils/Lager} into \emph{Tripel} spontaneously identified eight canonical Belgian abbey-yeast fermentation metabolites, while the selective coordinate-wise defect guard proved vital for \emph{Hoppy} transfers: damping exclusively oxidized sesquiterpenes preserves desirable fresh hop monoterpenes, whereas uniform damping erases the target class signal. Furthermore, DREAM Olfaction showed that sparsity $k \ll p$ functions directly as a manifold regularizer preventing linear over-extrapolation into infeasible regions of descriptor space~\cite{poyiadzi2020face,karimi2022recourse}.
 
-\subsection{Limitations and Future Work}
-Several boundaries merit attention. First, while three public benchmarks and real-covariance semi-synthetic oracles establish strong statistical and cross-domain validity, computational counterfactual spectra remain \emph{in silico} hypotheses until confirmed by sensory spiking or pilot-scale brewing trials \citep{schreurs2024beer}. Second, although Yeo--Johnson box bounds and Ledoit--Wolf Mahalanobis penalties keep edits near empirical commercial profiles, stoichiometric conservation laws (e.g., exact sugar--ethanol--calorie fermentation mass balances or molecular synthetic accessibility in DREAM) are enforced only approximately via empirical covariation; integrating explicit stoichiometric constraints or neural flow manifolds represents a natural extension. Third, while standard cross-conformal guarantees require sample exchangeability, our group-shift diagnostics in Section~4.6 and Supplementary Section~S3 confirm that group-exchangeable and Mahalanobis-studentized conformal adaptations \citep{tibshirani2019covariate,angelopoulos2023conformal} are essential when extrapolating to chemically exotic unseen styles or molecular scaffolds. Finally, extending the framework to jointly fuse trained-panel evaluations with large-scale consumer review descriptors offers a promising avenue for bridging expert sensory chemistry and consumer preference.
+\subsection{Limitations and Future Directions}
+Several limitations warrant future investigation. First, while three real-world benchmarks and matched linear/nonlinear semi-synthetic oracles provide rigorous statistical validation, algorithmic counterfactual profiles remain \emph{in silico} hypotheses until verified through laboratory spiking or pilot-scale formulation trials~\cite{schreurs2024beer}. Second, although Yeo--Johnson box bounds and Ledoit--Wolf Mahalanobis penalties keep recourses close to the empirical support, exact physical conservation laws (such as fermentation mass balances or synthetic accessibility constraints in DREAM) are captured only implicitly via empirical covariance; integrating explicit stoichiometric constraints or normalizing-flow manifolds is a promising extension. Third, while standard cross-conformal bounds assume exchangeability, our unseen-group experiments in Section~\ref{sec:robustness} and Online Resource~1 (Section~S3) show that group-exchangeable and Mahalanobis-studentized conformal adaptations~\cite{tibshirani2019covariate,angelopoulos2023conformal} are critical under severe group shift. Finally, extending the pipeline to jointly fuse structured laboratory profiles with large-scale consumer review text represents an appealing multimodal decision-support direction.
 
 % ==============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 % ==============================================================================
 
-We presented a unified, leak-free chemometrics and statistical learning framework addressing multi-output sensory prediction, deconfounded feature attribution, and safe actionable counterfactual editing in high-dimensional small-sample chemical--sensory datasets. Across Belgian Beer, DREAM Olfaction, and UCI Wine Quality, the coupled modules systematically resolved five chronic failure modes: rescuing skewed off-flavor proxies via domain-guided $L_1$ boosting, restoring rare extreme-grade ordinal recall by 6$\times$--68$\times$ via leak-free fold-calibrated cutpoints with exact $90\%$ cross-conformal coverage, cutting confounding attribution FDR@3 to $1.1\%\text{--}8.9\%$ via empirical-Bayes DML and size-normalized module stability, improving 22-class style calibration by $>70\%$, and delivering $90\%\text{--}100\%$ counterfactual transfer success at $100\%$ defect safety with $55\%\text{--}91\%$ fewer edited variables than dense generative baselines. The resulting pipeline offers a reproducible, uncertainty-aware foundation for interpretable chemical--sensory modeling and data-driven formulation design.
+We introduced a unified, leak-free statistical learning and decision-support framework addressing multi-output prediction, group-deconfounded feature attribution, and safe sparse counterfactual recourse for high-dimensional small-sample tabular profiles. Across Belgian Beer, DREAM Olfaction, and UCI Wine Quality, the coupled modules systematically resolved five chronic modeling failures: rescuing skewed defect proxies via domain-guided $L_1$ boosting, restoring rare extreme-grade ordinal recall by $6\times\text{--}68\times$ via fold-calibrated quantile cutpoints with exact $90\%$ cross-conformal coverage, lowering oracle attribution FDR@3 to $1.1\%\text{--}8.9\%$ via empirical-Bayes DML and size-normalized module stability selection, improving 22-class probabilistic calibration by $>70\%$, and attaining $90\%\text{--}100\%$ counterfactual recourse success at $100\%$ defect safety while modifying $55\%\text{--}91\%$ fewer features than dense generative baselines. Executed end-to-end in $8.3\,\mathrm{min}$ on standard CPU hardware with full open-source code, the framework establishes a lightweight, uncertainty-aware foundation for trustworthy scientific decision support.
 
-% ==============================================================================
-\section*{CRediT Authorship Contribution Statement}
-\textbf{Xuewei He:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\backmatter
 
-\section*{Funding}
-This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\bmhead{Supplementary information}
+Online Resource~1 (\texttt{ESM\_1.pdf}) accompanies this article and provides detailed results for: (i) nonlinear saturating and pairwise-interaction semi-synthetic attribution oracles (Section~S1, Table~S1, Fig.~S1A), (ii) strictly leak-free nested inner-CV automatic simplex stacking across $n/p$ regimes (Section~S2, Table~S2, Fig.~S1B), (iii) covariate-shift weighted, Mahalanobis-studentized, and group-exchangeable conformal uncertainty quantification under LOGO and LOCO shifts (Section~S3, Table~S3, Fig.~S1C), and (iv) end-to-end CPU runtime and reproducibility verification across all 15 scripts (Section~S4, Table~S4).
 
-\section*{Declaration of Competing Interest}
-The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\section*{Statements and Declarations}
 
-\section*{Data and Code Availability}
-All three datasets analyzed in this study are publicly available from their original archival repositories: Belgian Beer chemical--sensory data \citep{schreurs2024beer}, DREAM Olfaction / Pyrfume data \citep{keller2017dream,hamel2024pyrfume}, and UCI Wine Quality \citep{cortez2009wine}. All Python scripts, semi-synthetic simulation harnesses, and figure-generation code required to reproduce every table and figure in this manuscript are archived in the accompanying reproducible repository and will be made openly accessible upon publication.
+\begin{itemize}
+    \item \textbf{Funding:} The author declares that no funds, grants, or other support were received during the preparation of this manuscript.
+    \item \textbf{Competing Interests:} The author has no relevant financial or non-financial interests to disclose.
+    \item \textbf{Ethics Approval and Consent to Participate:} Not applicable. This study performs secondary computational analysis exclusively on previously published, publicly archived benchmark datasets and involves no new experiments with human participants or animals.
+    \item \textbf{Consent for Publication:} Not applicable.
+    \item \textbf{Data Availability:} All three benchmark datasets analyzed in this study are publicly archived from their original sources---Belgian Beer~\cite{schreurs2024beer}, DREAM Olfaction / Pyrfume~\cite{keller2017dream,hamel2024pyrfume}, and UCI Wine Quality~\cite{cortez2009wine}---and the complete processed benchmark inputs and experimental logs are mirrored in the accompanying public repository at \url{https://github.com/hexxx735/beer-chemometrics-paper}.
+    \item \textbf{Code Availability:} All Python source code, semi-synthetic oracle harnesses, figure-generation scripts, and one-command reproduction pipeline (MIT License) are publicly available at \url{https://github.com/hexxx735/beer-chemometrics-paper}.
+    \item \textbf{Author Contributions:} Xuewei He conceived the study, designed the mathematical formulations and algorithms, implemented the software, performed all experiments and statistical validations, created all visualizations, and wrote and revised the manuscript.
+\end{itemize}
 
-\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
-During the preparation of this work, the author used generative AI coding and language assistance tools to accelerate software engineering boilerplate, verification scripting, and English language polishing. After using these tools, the author independently reviewed, validated, and edited all mathematical formulations, experimental code, numerical outputs, and manuscript text, and takes full responsibility for the content of the published article.
-
-\bibliographystyle{elsarticle-harv}
 \bibliography{references}
 
 \end{document}

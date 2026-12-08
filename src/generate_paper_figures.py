@@ -62,7 +62,7 @@ def make_fig1():
         "XGB-L1 [full_225, p=225]": "XGB-L1\n(Full 225)",
         "Baseline: Training Median": "Training Median\nBaseline",
         "Quantile-L1(a=0.05) [aging_only, p=24]": "Quantile-L1\n(24 Aging)",
-        "Paper Baseline: Ridge(a=1000) [full_225]": "Paper Baseline:\nRidge (225)",
+        "Paper Baseline: Ridge(a=1000) [full_225]": "L2 Ridge\n(Full 225)",
         "RF-L1 [hops_only, p=77]": "RF-L1\n(77 Hops)",
         "Baseline: Training Mean": "Training Mean\nBaseline",
     }
@@ -109,7 +109,7 @@ def make_fig1():
         is_paper = m.startswith("Paper Baseline")
         col = "#1f77b4" if is_prop else ("#d62728" if is_paper else "#2ca02c" if "LDA" in m else "#7f7f7f")
         ax2.scatter(row["ece"], row["acc_mean"] * 100, s=row["cp90_set_size"] * 38, color=col, alpha=0.85, edgecolor="black", linewidth=0.8)
-        lbl = (m.replace("Paper Baseline: ", "Paper: ")
+        lbl = (m.replace("Paper Baseline: ", "")
                 .replace("Chemometrics: ", "")
                 .replace(" [Yeo-Johnson]", " (YJ)")
                 .replace(" [YJ+Modules]", "")
@@ -151,10 +151,10 @@ def make_fig2():
     lbls3 = {
         "Proposed Ensemble: Dual-Graph + ET + RF": "Proposed Ensemble\n(Dual-Graph+ET+RF)",
         "ExtraTrees Multi-Output (250)": "ExtraTrees\nMulti-Output",
-        "Paper Baseline: Multi-Output RF (150)": "Paper Baseline:\nMulti-Output RF",
+        "Paper Baseline: Multi-Output RF (150)": "Multi-Output\nRandom Forest",
         "Ablation: Sensory-Graph G_Y only (lamY=80)": "Sensory-Graph\nG_Y Linear",
-        "Paper Baseline: Plain Ridge (lam0=1000)": "Paper Baseline:\nPlain Ridge",
-        "Chemometrics Baseline: PLS-R (12 comps)": "Chemometrics:\nPLS-R (12)",
+        "Paper Baseline: Plain Ridge (lam0=1000)": "Plain Ridge\n(L2 Baseline)",
+        "Chemometrics Baseline: PLS-R (12 comps)": "PLS-R\n(12 comps)",
     }
     x = np.arange(len(sub3))
     w = 0.36
@@ -174,7 +174,7 @@ def make_fig2():
     m_labels = ["Exact Hit", "7-Grade\nMacro Recall", "Grade 4\nRecall", "Grade 5\nRecall", "Grades 5–6\nRecall"]
     x2 = np.arange(len(metrics))
     w2 = 0.25
-    modes = [("naive_direct", "Naive Direct (Paper-like)", "#d62728"),
+    modes = [("naive_direct", "Naive Direct Thresholds", "#d62728"),
              ("variance_calibrated", "Variance-Restored Cal.", "#ff7f0e"),
              ("quantile_calibrated", "Quantile-Matched Cal.", "#1f77b4")]
     for idx_m, (mode, label, col) in enumerate(modes):
@@ -206,7 +206,7 @@ def make_fig3():
     # Panel A: Semi-Synthetic Ground-Truth Oracle (Precision@3 vs FDR@3)
     x = np.arange(len(sim_df))
     w = 0.35
-    short_m = ["Marginal\nSpearman", "Plain Ridge\n(Paper)", "ExtraTrees\nImp.", "DML\nRidge", "Proposed:\nDeconf+Module"]
+    short_m = ["Marginal\nSpearman", "Plain\nRidge", "ExtraTrees\nImp.", "DML\nRidge", "Proposed:\nDeconf+Module"]
     ax1.bar(x - w / 2, sim_df["module_Prec@3"] * 100, width=w, color="#1f77b4", edgecolor="black", linewidth=0.6, label="Module Precision@3 ↑")
     ax1.bar(x + w / 2, sim_df["module_FDR@3"] * 100, width=w, color="#d62728", edgecolor="black", linewidth=0.6, label="Module FDR@3 ↓")
     for i, (p_v, f_v) in enumerate(zip(sim_df["module_Prec@3"] * 100, sim_df["module_FDR@3"] * 100)):
@@ -273,8 +273,8 @@ def make_fig4():
     # Panel A: Sparsity Pareto frontier (L0 edited vs Style Top-1 & Stale Non-Increase)
     ax1.plot(sm["mean_L0_edited"], sm["style_top1_rate"] * 100, "o-", color="#1f77b4", lw=2, markersize=7, label="Proposed SM-CSCE: Style Top-1 Gate (%)")
     ax1.plot(sm["mean_L0_edited"], sm["stale_noninc_rate"] * 100, "s--", color="#2ca02c", lw=2, markersize=6, label="Proposed SM-CSCE: Stale Non-Increase (%)")
-    ax1.scatter([cop["mean_L0_edited"]], [cop["style_top1_rate"] * 100], marker="X", s=110, color="#d62728", zorder=5, label=f"Paper Dense Copula (L0=225, Top1={cop['style_top1_rate']*100:.0f}%)")
-    ax1.scatter([cop["mean_L0_edited"]], [cop["stale_noninc_rate"] * 100], marker="^", s=95, color="#ff7f0e", zorder=5, label=f"Paper Dense Copula Stale Safe ({cop['stale_noninc_rate']*100:.0f}%)")
+    ax1.scatter([cop["mean_L0_edited"]], [cop["style_top1_rate"] * 100], marker="X", s=110, color="#d62728", zorder=5, label=f"Dense Copula (L0=225, Top1={cop['style_top1_rate']*100:.0f}%)")
+    ax1.scatter([cop["mean_L0_edited"]], [cop["stale_noninc_rate"] * 100], marker="^", s=95, color="#ff7f0e", zorder=5, label=f"Dense Copula Stale Safe ({cop['stale_noninc_rate']*100:.0f}%)")
     ax1.set_xscale("log")
     ax1.set_xlabel("Number of Modified Compounds ||Δx||₀ (log scale, lower = more actionable)")
     ax1.set_ylabel("Success / Safety Rate (%)")
@@ -286,7 +286,7 @@ def make_fig4():
     # Panel B: Sensory Alignment Distance & Calibrated P(target) comparison
     pick = [
         ("Unedited\nSource", src),
-        ("Paper Dense\nCopula (225)", cop),
+        ("Dense Gaussian\nCopula (225)", cop),
         ("Dense Proto\nShift (225)", proto),
         ("SM-CSCE\n(k=15)", sm[sm["method"].str.contains("k=15")].iloc[0]),
         ("SM-CSCE\n(k=25)", sm[sm["method"].str.contains("k=25")].iloc[0]),

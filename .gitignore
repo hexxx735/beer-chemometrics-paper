@@ -16,8 +16,9 @@ __pycache__/
 # Local private submission prep & Chinese notes (not for public GitHub release)
 data/raw/*.txt
 manuscript/upload_ready/
+manuscript/apin_submission/
 manuscript/overleaf_submission_bundle.zip
 manuscript/cover_letter.md
-manuscript/SUBMISSION_GUIDE_CILS.md
+manuscript/SUBMISSION_GUIDE_*.md
 manuscript/mock_peer_review_and_rebuttal.md
 manuscript/INTERVIEW_AND_DEFENSE_GUIDE_CN.md

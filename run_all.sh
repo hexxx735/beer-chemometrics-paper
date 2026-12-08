@@ -23,7 +23,7 @@ echo "=== Running Supplementary Robustness Stress-Tests (Exp 8 - Exp 10) ==="
 
 echo "=== Generating All Publication Figures & Graphical Abstract ==="
 "$PY" src/generate_graphical_abstract.py
-"$PY" src/generate_cils_graphical_abstract.py
+"$PY" src/generate_standalone_graphical_abstract.py
 "$PY" src/generate_paper_figures.py
 "$PY" src/generate_cross_dataset_figure.py
 "$PY" src/generate_supp_figure.py

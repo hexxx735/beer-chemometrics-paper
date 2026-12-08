@@ -82,8 +82,8 @@
     },
     {
       "stage": "Figs",
-      "script": "src/generate_cils_graphical_abstract.py",
-      "description": "Standalone CILS Graphical Abstract (PNG + PDF)",
+      "script": "src/generate_standalone_graphical_abstract.py",
+      "description": "Standalone Graphical Abstract (PNG + PDF)",
       "runtime_sec": 0.5,
       "status": "PASS"
     },

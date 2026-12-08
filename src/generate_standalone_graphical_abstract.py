@@ -1,10 +1,8 @@
 """
-Generate Dedicated Elsevier CILS-Compliant Graphical Abstract (Distinct from Fig. 1!)
-=====================================================================================
-Per Chemometrics and Intelligent Laboratory Systems Guide for Authors:
-- Must be an ORIGINAL standalone image (NOT a copy of any figure inside the manuscript)
-- Minimal text (~45-55 words total), visual-first pictorial storytelling
-- Wide 5:2 aspect ratio (1500 x 600 px at 300 DPI)
+Generate Standalone High-Resolution Graphical Abstract (Distinct from Fig. 1)
+=============================================================================
+Produces a visual-first 5:2 overview card summarizing the three core empirical
+gains across Belgian Beer, DREAM Olfaction, and UCI Wine Quality.
 """
 
 import os
@@ -16,7 +14,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PNG = os.path.join(PROJECT_DIR, "manuscript", "graphical_abstract.png")
-OUT_PDF = os.path.join(PROJECT_DIR, "figures", "graphical_abstract_cils.pdf")
+OUT_PDF = os.path.join(PROJECT_DIR, "figures", "graphical_abstract.pdf")
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -32,8 +30,8 @@ def main():
     # Subtle header bar
     bg.text(
         0.50, 0.945,
-        "Structure-Constrained Prediction, Deconfounded Attribution & Safe Sparse Counterfactual Editing",
-        ha="center", va="center", fontsize=12.4, fontweight="bold", color="#0f172a"
+        "Structure-Constrained Multi-Output Learning, Deconfounded Attribution & Conformal-Safe Recourse",
+        ha="center", va="center", fontsize=12.1, fontweight="bold", color="#0f172a"
     )
     bg.text(
         0.50, 0.892,
@@ -45,7 +43,7 @@ def main():
     cards = [
         (0.025, 0.06, 0.295, 0.78, "#eff6ff", "#1d4ed8", "1. Ordinal & Conformal UQ", "6×–68× rare-tail recall | 90.0–90.2% cov."),
         (0.352, 0.06, 0.295, 0.78, "#f0fdf4", "#15803d", "2. Deconfounded Drivers", "Oracle FDR@3 slashed 33–46% → 1–9%"),
-        (0.680, 0.06, 0.295, 0.78, "#fef2f2", "#b91c1c", "3. Sparse Safe Editing", "100% defect-safe | 82% fewer edits"),
+        (0.680, 0.06, 0.295, 0.78, "#fef2f2", "#b91c1c", "3. Sparse Safe Recourse", "100% defect-safe | 55–91% fewer edits"),
     ]
     for (x, y, w, h, fc, ec, title, subtitle) in cards:
         box = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.008,rounding_size=0.018",
@@ -111,7 +109,7 @@ def main():
     fig.savefig(OUT_PNG, dpi=300)
     fig.savefig(OUT_PDF)
     plt.close(fig)
-    print("Generated dedicated CILS Graphical Abstract:", OUT_PNG)
+    print("Generated standalone Graphical Abstract:", OUT_PNG)
 
 
 if __name__ == "__main__":

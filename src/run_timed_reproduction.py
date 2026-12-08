@@ -30,7 +30,7 @@ SCRIPTS = [
     ("Exp 9", "src/exp9_nested_cv_stacking.py", "Nested inner-CV adaptive stacking across 3 benchmarks"),
     ("Exp 10", "src/exp10_logo_weighted_conformal.py", "LOGO / LOCO shift-aware conformal UQ (5 schemes)"),
     ("Figs", "src/generate_graphical_abstract.py", "Fig. 1 framework architecture diagram (PDF + PNG)"),
-    ("Figs", "src/generate_cils_graphical_abstract.py", "Standalone CILS Graphical Abstract (PNG + PDF)"),
+    ("Figs", "src/generate_standalone_graphical_abstract.py", "Standalone Graphical Abstract (PNG + PDF)"),
     ("Figs", "src/generate_paper_figures.py", "Figs. 2-5 Beer primary multi-panel plots"),
     ("Figs", "src/generate_cross_dataset_figure.py", "Fig. 6 cross-dataset master figure + Table 1 CSV"),
     ("Figs", "src/generate_supp_figure.py", "Fig. S1 3-panel robustness diagnostics"),
