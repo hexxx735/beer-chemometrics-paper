@@ -62,7 +62,7 @@ def main():
     ]:
         r = pick(e7["prediction"], key)
         rows.append({
-            "dataset": "DREAM Olfaction (n=338, p=206, 5x5 CV)",
+            "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
             "model": label, "mae": r["macro_mae"], "rmse": r["macro_rmse"],
             "spearman": r["macro_spearman"],
             "split_cov90_marginal": r["split_conf90_cov_marginal"],

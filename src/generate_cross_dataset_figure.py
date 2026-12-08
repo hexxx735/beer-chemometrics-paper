@@ -122,9 +122,10 @@ def main():
     ax3.grid(True, axis="x", ls=":", alpha=0.45)
 
     # Panel d: Held-Out Edit Sparsity (% of features modified)
+    d_p_cf = float(dream7.get("p_cf_fold_stats", {}).get("mean", dream7.get("p_descriptors", 206)))
     sp_rows = [
         ("Beer (k=40)", pick(b_cf, "Dense Gaussian Copula", "mean_L0_edited") / 225 * 100, pick(b_cf, "Proposed SMCE Alg. 1 (k=40)", "mean_L0_edited") / 225 * 100),
-        ("DREAM (k=40)", pick(d_cf, "Dense Gaussian Copula", "mean_L0_edited") / 206 * 100, pick(d_cf, "Proposed SMCE Alg. 1 (k=40)", "mean_L0_edited") / 206 * 100),
+        ("DREAM (k=40)", pick(d_cf, "Dense Gaussian Copula", "mean_L0_edited") / d_p_cf * 100, pick(d_cf, "Proposed SMCE Alg. 1 (k=40)", "mean_L0_edited") / d_p_cf * 100),
         ("Wine (k=5)", pick(w_cf, "Dense Gaussian Copula", "mean_L0_edited") / 11 * 100, pick(w_cf, "Proposed SMCE (k=5)", "mean_L0_edited") / 11 * 100),
     ]
     ys = np.arange(len(sp_rows))
@@ -147,7 +148,54 @@ def main():
     shutil.copy2(p_pdf, os.path.join(MAN_FIG_DIR, "fig5_cross_dataset_validation.pdf"))
     if os.path.isdir(APIN_FLAT):
         shutil.copy2(p_pdf, os.path.join(APIN_FLAT, "Fig2.pdf"))
-    print("Generated crisp minimalist Fig. 2:", p_pdf)
+
+    # Also regenerate live cross_dataset_master_table.csv from the exact same zero-leakage JSONs!
+    master_rows = [
+        {
+            "benchmark": "Belgian Beer",
+            "n": 250, "p": "225", "q": 50,
+            "et_spearman": round(pick(b_cv, "ExtraTrees", "macro_spearman"), 4),
+            "stack_spearman": round(pick(b_cv, "Nested Adaptive Stacking", "macro_spearman"), 4),
+            "tail_recall_before": round(float(b_ord_s.loc["naive_direct", "recall_g5_or_6"]), 4),
+            "tail_recall_after": round(float(b_ord_s.loc["quantile_calibrated", "recall_g5_or_6"]), 4),
+            "oracle_fdr3_ridge": round(pick(b_or, "Plain Ridge", "module_FDR@3"), 4),
+            "oracle_fdr3_proposed": round(pick(b_or, "Proposed", "module_FDR@3"), 4),
+            "copula_edits_pct": round(sp_rows[0][1], 2),
+            "smce_edits_pct": round(sp_rows[0][2], 2),
+            "smce_delivered_joint_primary": round(pick(b_cf, "Proposed SMCE Alg. 1 (k=40)", "deliv_joint_indep_top1_safe"), 4),
+            "smce_delivered_joint_secondary": round(pick(b_cf, "Proposed SMCE Alg. 1 (k=40)", "deliv_joint_indep_top3_safe"), 4),
+        },
+        {
+            "benchmark": "DREAM Olfaction",
+            "n": 338, "p": f"~{d_p_cf:.0f} (fold-local)", "q": 21,
+            "et_spearman": round(pick(d_cv, "ExtraTrees", "macro_spearman"), 4),
+            "stack_spearman": round(pick(d_cv, "Nested Adaptive Stacking", "macro_spearman"), 4),
+            "tail_recall_before": round(float(d_ord_s.loc["naive_direct", "recall_g5_or_6"]), 4),
+            "tail_recall_after": round(float(d_ord_s.loc["quantile_calibrated", "recall_g5_or_6"]), 4),
+            "oracle_fdr3_ridge": round(pick(d_or, "Plain Ridge", "module_FDR@3"), 4),
+            "oracle_fdr3_proposed": round(pick(d_or, "Proposed", "module_FDR@3"), 4),
+            "copula_edits_pct": round(sp_rows[1][1], 2),
+            "smce_edits_pct": round(sp_rows[1][2], 2),
+            "smce_delivered_joint_primary": round(pick(d_cf, "Proposed SMCE Alg. 1 (k=40)", "deliv_joint_p05_safe"), 4),
+            "smce_delivered_joint_secondary": round(pick(d_cf, "Proposed SMCE Alg. 1 (k=40)", "deliv_joint_v55_safe"), 4),
+        },
+        {
+            "benchmark": "UCI Wine Quality",
+            "n": 6497, "p": "11", "q": 1,
+            "et_spearman": round(pick(w_cv, "ExtraTrees", "spearman"), 4),
+            "stack_spearman": round(pick(w_cv, "Nested Adaptive Stacking", "spearman"), 4),
+            "tail_recall_before": round(float(w_ord_rf.loc["naive_round", "recall_low_3_4"]), 4),
+            "tail_recall_after": round(float(w_ord_rf.loc["quantile_calibrated", "recall_low_3_4"]), 4),
+            "oracle_fdr3_ridge": round(pick(w_or, "Plain Ridge", "FDR@3"), 4),
+            "oracle_fdr3_proposed": round(pick(w_or, "Proposed", "FDR@3"), 4),
+            "copula_edits_pct": round(sp_rows[2][1], 2),
+            "smce_edits_pct": round(sp_rows[2][2], 2),
+            "smce_delivered_joint_primary": round(pick(w_cf, "Proposed SMCE (k=5)", "deliv_joint_indep_success"), 4),
+            "smce_delivered_joint_secondary": round(pick(w_cf, "Proposed SMCE (k=7)", "deliv_joint_indep_success"), 4),
+        },
+    ]
+    pd.DataFrame(master_rows).to_csv(os.path.join(RES_DIR, "cross_dataset_master_table.csv"), index=False)
+    print("Generated crisp minimalist Fig. 2 and live cross_dataset_master_table.csv:", p_pdf)
 
 
 if __name__ == "__main__":

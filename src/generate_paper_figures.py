@@ -303,7 +303,7 @@ def make_fig4_counterfactual_pareto():
     ax1.set_xticklabels(["5", "10", "15", "25", "40", "100", "225"])
     ax1.set_ylim(-2, 106)
     ax1.set_xlabel("Mean number of modified chemical features ‖Δx‖₀ (held-out LOSO sources)")
-    ax1.set_ylabel("Independent joint Top-1 + safe rate (% ↑)")
+    ax1.set_ylabel("Delivered indep. joint Top-1 + safe (% ↑)")
     ax1.set_title("a   Held-out LOSO Beer Pareto frontier under independent frozen tree-ensemble evaluator", loc="left", fontweight="bold")
     ax1.legend(frameon=False, loc="upper left", fontsize=8.2, ncol=1)
     ax1.grid(True, ls=":", alpha=0.45)
@@ -329,7 +329,7 @@ def make_fig4_counterfactual_pareto():
         # Panel c: Independent Joint Top-1 + Safe AND Optimizer Post-Reset Accept
         v_j1 = r["joint_indep_top1_safe"] * 100
         v_opt = r["opt_joint_accept_rate"] * 100
-        ax3.scatter(v_j1, i - 0.12, color=col, marker="D", s=54, zorder=4, label="Indep. joint Top-1 + safe" if i == 0 else None)
+        ax3.scatter(v_j1, i - 0.12, color=col, marker="D", s=54, zorder=4, label="Delivered joint Top-1 + safe" if i == 0 else None)
         ax3.scatter(v_opt, i + 0.14, facecolor="white", edgecolor=col, marker="o", s=48, lw=1.5, zorder=3, label="Optimizer post-reset accept" if i == 0 else None)
 
     ax2.set_yticks(y_c); ax2.set_yticklabels([l for _, l, _ in comp_rows]); ax2.invert_yaxis()

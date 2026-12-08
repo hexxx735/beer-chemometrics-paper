@@ -1,4 +1,4 @@
-Benchmark,n_samples,p_features,q_targets,Spearman_Ridge,Spearman_RF,Spearman_Proposed,Conformal90_Cov%,TailRecall_Naive%,TailRecall_Cal%,Oracle_FDR_Ridge%,Oracle_FDR_Proposed%,CF_Copula_Edited%,CF_SMCSCE_Edited%,CF_SMCSCE_Success%,CF_SMCSCE_Safety%
-Belgian Beer (Nat. Commun. 2024),250,225,50,0.3879,0.4021,0.4317,90.16,2.0,32.0,36.7,4.4,93.3,17.3,100.0,100.0
-DREAM Olfaction (Science 2017),338,206,21,0.3262,0.3968,0.401,90.17,0.3,21.6,45.6,1.1,99.2,18.0,100.0,100.0
-UCI Wine Quality (DSS 2009),6497,11,1,0.5576,0.7252,0.7406,90.02,4.9,31.2,33.3,8.9,97.1,44.5,90.0,100.0
+benchmark,n,p,q,et_spearman,stack_spearman,tail_recall_before,tail_recall_after,oracle_fdr3_ridge,oracle_fdr3_proposed,copula_edits_pct,smce_edits_pct,smce_delivered_joint_primary,smce_delivered_joint_secondary
+Belgian Beer,250,225,50,0.4208,0.429,0.0235,0.3466,0.3667,0.0444,92.59,17.14,0.8636,0.9091
+DREAM Olfaction,338,~204 (fold-local),21,0.413,0.4128,0.012,0.2242,0.4556,0.0111,99.07,18.23,0.125,0.025
+UCI Wine Quality,6497,11,1,0.7472,0.7472,0.0136,0.3103,0.3,0.0556,94.82,44.45,0.86,0.94

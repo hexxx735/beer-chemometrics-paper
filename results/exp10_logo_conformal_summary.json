@@ -104,101 +104,101 @@
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "90%",
       "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
-      "sample_cov": 0.8785573400958017,
-      "joint_cov": 0.7958579881656804,
-      "macro_group_cov": 0.8710050295388533,
+      "sample_cov": 0.8794026486334179,
+      "joint_cov": 0.7988165680473372,
+      "macro_group_cov": 0.8717363024422718,
       "worst25pct_group_cov": 0.7857142857142857,
-      "mean_width": 2.6771472221947215
+      "mean_width": 2.6993915403695437
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "90%",
       "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
-      "sample_cov": 0.9351930121160892,
-      "joint_cov": 0.8816568047337278,
-      "macro_group_cov": 0.9378514802836561,
-      "worst25pct_group_cov": 0.9202380952380952,
-      "mean_width": 3.881683704365812
+      "sample_cov": 0.9364609749225133,
+      "joint_cov": 0.8757396449704142,
+      "macro_group_cov": 0.9389121961165969,
+      "worst25pct_group_cov": 0.919047619047619,
+      "mean_width": 3.8287614412601734
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "90%",
       "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
-      "sample_cov": 0.9530853761622993,
-      "joint_cov": 0.893491124260355,
-      "macro_group_cov": 0.9538443007585151,
-      "worst25pct_group_cov": 0.9130952380952381,
-      "mean_width": 5.589933869364187
+      "sample_cov": 0.9512538743307974,
+      "joint_cov": 0.8875739644970414,
+      "macro_group_cov": 0.9511961358947926,
+      "worst25pct_group_cov": 0.9011904761904762,
+      "mean_width": 5.516025098168297
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "90%",
       "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
-      "sample_cov": 0.9001127078050155,
-      "joint_cov": 0.8402366863905325,
-      "macro_group_cov": 0.8920382444264559,
-      "worst25pct_group_cov": 0.8107142857142857,
-      "mean_width": 2.9505494161450896
+      "sample_cov": 0.9015215553677093,
+      "joint_cov": 0.8431952662721893,
+      "macro_group_cov": 0.8932894402329273,
+      "worst25pct_group_cov": 0.8178571428571428,
+      "mean_width": 2.9558853818421067
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "90%",
       "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
-      "sample_cov": 0.9491406029867568,
-      "joint_cov": 0.9142011834319527,
-      "macro_group_cov": 0.9518761704621328,
-      "worst25pct_group_cov": 0.9273809523809524,
-      "mean_width": 4.282838615281663
+      "sample_cov": 0.9498450267681037,
+      "joint_cov": 0.9171597633136095,
+      "macro_group_cov": 0.9527222781922985,
+      "worst25pct_group_cov": 0.925,
+      "mean_width": 4.231265291705795
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "80%",
       "scheme": "1. Standard Unweighted Conformal (i.i.d. cal.)",
-      "sample_cov": 0.7635953789799943,
+      "sample_cov": 0.7657086503240349,
       "joint_cov": 0.6686390532544378,
-      "macro_group_cov": 0.7542325568996874,
-      "worst25pct_group_cov": 0.6702380952380952,
-      "mean_width": 1.929353337581836
+      "macro_group_cov": 0.7575144426069002,
+      "worst25pct_group_cov": 0.675,
+      "mean_width": 1.9403406012479
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "80%",
       "scheme": "2. Mahalanobis-Studentized Conformal (local shift)",
-      "sample_cov": 0.8691180614257538,
+      "sample_cov": 0.8663003663003662,
       "joint_cov": 0.7928994082840237,
-      "macro_group_cov": 0.8728565649849672,
-      "worst25pct_group_cov": 0.8482142857142857,
-      "mean_width": 2.813206600605277
+      "macro_group_cov": 0.8709775402295948,
+      "worst25pct_group_cov": 0.8459821428571429,
+      "mean_width": 2.7730597786373856
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "80%",
       "scheme": "3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",
-      "sample_cov": 0.8440405748098055,
-      "joint_cov": 0.7396449704142012,
-      "macro_group_cov": 0.8368475487869489,
-      "worst25pct_group_cov": 0.7511904761904762,
-      "mean_width": 2.4294112005891964
+      "sample_cov": 0.8419273034657649,
+      "joint_cov": 0.7307692307692307,
+      "macro_group_cov": 0.8341001204562755,
+      "worst25pct_group_cov": 0.7547619047619047,
+      "mean_width": 2.4283958689163967
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "80%",
       "scheme": "4. Group-Exchangeable Conformal (GroupKFold shift cal.)",
-      "sample_cov": 0.805860805860806,
-      "joint_cov": 0.7455621301775148,
-      "macro_group_cov": 0.799720563788587,
-      "worst25pct_group_cov": 0.7035714285714286,
-      "mean_width": 2.143301481764796
+      "sample_cov": 0.8089602704987321,
+      "joint_cov": 0.742603550295858,
+      "macro_group_cov": 0.8027426886205385,
+      "worst25pct_group_cov": 0.7130952380952381,
+      "mean_width": 2.1564331315263954
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "nominal": "80%",
       "scheme": "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
-      "sample_cov": 0.8974358974358974,
+      "sample_cov": 0.8971541279233587,
       "joint_cov": 0.8431952662721893,
-      "macro_group_cov": 0.9014154608606049,
-      "worst25pct_group_cov": 0.8714285714285714,
-      "mean_width": 3.1424859852978
+      "macro_group_cov": 0.900540810995035,
+      "worst25pct_group_cov": 0.875,
+      "mean_width": 3.1054131004703587
     }
   ],
   "per_group_90": [
@@ -448,67 +448,67 @@
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Aliphatic_O",
       "n_group": 92,
-      "mean_mahal_ratio": 1.6018266856048133,
-      "std_iid_cov90": 0.8980331262939959,
-      "mahal_scaled_cov90": 0.9342650103519669,
-      "wcp_cov90": 0.9265010351966874,
-      "group_exch_cov90": 0.9166666666666666,
-      "combined_cov90": 0.9503105590062112
+      "mean_mahal_ratio": 1.552367306059032,
+      "std_iid_cov90": 0.9006211180124224,
+      "mahal_scaled_cov90": 0.9373706004140787,
+      "wcp_cov90": 0.9290890269151139,
+      "group_exch_cov90": 0.9192546583850931,
+      "combined_cov90": 0.9523809523809523
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Aromatic_O",
       "n_group": 64,
-      "mean_mahal_ratio": 1.298790300387288,
+      "mean_mahal_ratio": 1.3080047790467388,
       "std_iid_cov90": 0.9129464285714286,
-      "mahal_scaled_cov90": 0.9300595238095238,
-      "wcp_cov90": 0.9441964285714286,
-      "group_exch_cov90": 0.9375,
+      "mahal_scaled_cov90": 0.9315476190476191,
+      "wcp_cov90": 0.9404761904761905,
+      "group_exch_cov90": 0.9360119047619048,
       "combined_cov90": 0.9486607142857143
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Ester",
       "n_group": 90,
-      "mean_mahal_ratio": 1.8015483682222124,
-      "std_iid_cov90": 0.8783068783068783,
-      "mahal_scaled_cov90": 0.9407407407407408,
-      "wcp_cov90": 0.9931216931216931,
-      "group_exch_cov90": 0.8989417989417989,
-      "combined_cov90": 0.9492063492063492
+      "mean_mahal_ratio": 1.8113744608748743,
+      "std_iid_cov90": 0.8804232804232804,
+      "mahal_scaled_cov90": 0.9428571428571428,
+      "wcp_cov90": 0.9925925925925926,
+      "group_exch_cov90": 0.9005291005291005,
+      "combined_cov90": 0.9502645502645503
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Hydrocarbon_Other",
       "n_group": 11,
-      "mean_mahal_ratio": 4.512908606086133,
-      "std_iid_cov90": 0.8787878787878788,
-      "mahal_scaled_cov90": 0.961038961038961,
+      "mean_mahal_ratio": 3.8754134758976932,
+      "std_iid_cov90": 0.8831168831168831,
+      "mahal_scaled_cov90": 0.9653679653679653,
       "wcp_cov90": 0.974025974025974,
       "group_exch_cov90": 0.8917748917748918,
-      "combined_cov90": 0.974025974025974
+      "combined_cov90": 0.9783549783549783
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Nitrogen",
       "n_group": 41,
-      "mean_mahal_ratio": 1.844219620244419,
-      "std_iid_cov90": 0.8722415795586528,
-      "mahal_scaled_cov90": 0.9407665505226481,
-      "wcp_cov90": 0.9721254355400697,
-      "group_exch_cov90": 0.8966318234610917,
+      "mean_mahal_ratio": 1.8483991773854909,
+      "std_iid_cov90": 0.867595818815331,
+      "mahal_scaled_cov90": 0.9372822299651568,
+      "wcp_cov90": 0.9698025551684089,
+      "group_exch_cov90": 0.8943089430894309,
       "combined_cov90": 0.9616724738675958
     },
     {
       "dataset": "DREAM Olfaction LOCO (6 unseen classes)",
       "group": "Sulfur",
       "n_group": 40,
-      "mean_mahal_ratio": 2.5930328167037513,
+      "mean_mahal_ratio": 2.501224606014516,
       "std_iid_cov90": 0.7857142857142857,
-      "mahal_scaled_cov90": 0.9202380952380952,
-      "wcp_cov90": 0.9130952380952381,
-      "group_exch_cov90": 0.8107142857142857,
-      "combined_cov90": 0.9273809523809524
+      "mahal_scaled_cov90": 0.919047619047619,
+      "wcp_cov90": 0.9011904761904762,
+      "group_exch_cov90": 0.8178571428571428,
+      "combined_cov90": 0.925
     }
   ]
 }

@@ -390,8 +390,14 @@ def run_benchmark():
 
             # Algorithm 1 post-reset acceptance (joint optimizer gate + guard proxy + 0 bounds + non-trivial edit)
             opt_joint = int(l0 > 0 and opt_top1 == 1 and g_safe == 1 and viol == 0)
-            ind_joint_top3 = int(ind_top3 == 1 and i_safe == 1 and viol == 0)
-            ind_joint_top1 = int(ind_top1 == 1 and i_safe == 1 and viol == 0)
+            cand_ind_joint_top3 = int(ind_top3 == 1 and i_safe == 1 and viol == 0)
+            cand_ind_joint_top1 = int(ind_top1 == 1 and i_safe == 1 and viol == 0)
+            # Delivered system output: abstaining methods (SMCE Uniform / Alg. 1) count abstention as failed (0);
+            # non-abstaining baselines always emit their candidate.
+            has_abstain = ("Uniform Guard" in mk) or ("Alg. 1" in mk)
+            emitted = opt_joint if has_abstain else 1
+            deliv_ind_joint_top3 = int(emitted == 1 and cand_ind_joint_top3 == 1)
+            deliv_ind_joint_top1 = int(emitted == 1 and cand_ind_joint_top1 == 1)
 
             records[mk].append({
                 "source_idx": int(s_i), "beer": str(beers[s_i]), "target": ts,
@@ -400,7 +406,9 @@ def run_benchmark():
                 "opt_top1": opt_top1, "ind_top1": ind_top1, "ind_top3": ind_top3,
                 "guard_noninc": g_safe, "indep_noninc": i_safe,
                 "guard_delta": st_g - st_guard_0, "indep_delta": st_i - st_indep_0,
-                "opt_joint_accept": opt_joint, "indep_joint_top3": ind_joint_top3, "indep_joint_top1": ind_joint_top1,
+                "opt_joint_accept": opt_joint,
+                "cand_indep_joint_top3": cand_ind_joint_top3, "cand_indep_joint_top1": cand_ind_joint_top1,
+                "deliv_indep_joint_top3": deliv_ind_joint_top3, "deliv_indep_joint_top1": deliv_ind_joint_top1,
                 "sens_dist": d_sens_1, "sens_dist_red": d_sens_0 - d_sens_1,
             })
 
@@ -498,9 +506,14 @@ def run_benchmark():
             "indep_stale_noninc": float(df_m["indep_noninc"].mean()),
             "indep_stale_src_sd": float(by_src["indep_noninc"].std(ddof=1)),
             "hard_bound_violations": int(df_m["viol"].sum()),
-            "joint_indep_top3_safe": float(df_m["indep_joint_top3"].mean()),
-            "joint_indep_top3_src_sd": float(by_src["indep_joint_top3"].std(ddof=1)),
-            "joint_indep_top1_safe": float(df_m["indep_joint_top1"].mean()),
+            "cand_joint_indep_top1_safe": float(df_m["cand_indep_joint_top1"].mean()),
+            "cand_joint_indep_top3_safe": float(df_m["cand_indep_joint_top3"].mean()),
+            "deliv_joint_indep_top1_safe": float(df_m["deliv_indep_joint_top1"].mean()),
+            "deliv_joint_indep_top3_safe": float(df_m["deliv_indep_joint_top3"].mean()),
+            "deliv_joint_indep_top1_src_sd": float(by_src["deliv_indep_joint_top1"].std(ddof=1)),
+            "deliv_joint_indep_top3_src_sd": float(by_src["deliv_indep_joint_top3"].std(ddof=1)),
+            "joint_indep_top1_safe": float(df_m["deliv_indep_joint_top1"].mean()),
+            "joint_indep_top3_safe": float(df_m["deliv_indep_joint_top3"].mean()),
             "mean_indep_p_tgt": float(df_m["ind_p_tgt"].mean()),
             "mean_sens_dist": float(df_m["sens_dist"].mean()),
             "mean_sens_dist_red": float(df_m["sens_dist_red"].mean()),
@@ -512,14 +525,16 @@ def run_benchmark():
             source_ci_k15_k40[mk] = {
                 "indep_top3_ci95": list(bootstrap_ci_over_sources(by_src["ind_top3"].values)),
                 "indep_stale_noninc_ci95": list(bootstrap_ci_over_sources(by_src["indep_noninc"].values)),
-                "joint_indep_top3_ci95": list(bootstrap_ci_over_sources(by_src["indep_joint_top3"].values)),
+                "deliv_joint_top1_ci95": list(bootstrap_ci_over_sources(by_src["deliv_indep_joint_top1"].values)),
+                "deliv_joint_top3_ci95": list(bootstrap_ci_over_sources(by_src["deliv_indep_joint_top3"].values)),
+                "cand_joint_top3_ci95": list(bootstrap_ci_over_sources(by_src["cand_indep_joint_top3"].values)),
                 "opt_joint_accept_ci95": list(bootstrap_ci_over_sources(by_src["opt_joint_accept"].values)),
             }
 
     df_sum = pd.DataFrame(summary_rows)
     print("\n=== Experiment 5: Beer LOSO Counterfactual Recourse (11 Held-Out Sources x 4 Targets, Independent Evaluator) ===")
     cols_show = ["method", "mean_L0_edited", "opt_joint_accept_rate", "indep_top1_rate", "indep_top3_rate",
-                 "guard_stale_noninc", "indep_stale_noninc", "hard_bound_violations", "joint_indep_top3_safe", "mean_sens_dist"]
+                 "guard_stale_noninc", "indep_stale_noninc", "cand_joint_indep_top1_safe", "deliv_joint_indep_top1_safe", "deliv_joint_indep_top3_safe"]
     print(df_sum[cols_show].to_string(index=False))
 
     df_sum.to_csv(os.path.join(RES_DIR, "exp5_counterfactual_pareto.csv"), index=False)

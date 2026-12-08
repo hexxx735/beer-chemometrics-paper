@@ -9,7 +9,7 @@ Reproducible code, strictly leak-free experimental benchmarks, semi-synthetic or
 ## Benchmarks Covered
 
 1. **Belgian Commercial Beer** ($n=250, p=225, q=50$, 22 fine styles) — Schreurs et al. (*Nature Communications*, 2024)
-2. **DREAM Olfaction** ($n=338, p=206, q=21$, 6 chemical classes) — Keller et al. (*Science*, 2017) / Pyrfume
+2. **DREAM Olfaction** ($n=338$, fold-local $p \approx 202$, $q=21$, 6 chemical classes) — Keller et al. (*Science*, 2017) / Pyrfume
 3. **UCI Wine Quality** ($n=6{,}497, p=11, q=1$, Red & White, 7 ordinal grades) — Cortez et al. (*Decision Support Systems*, 2009)
 
 ## Zero-Leakage Validation Highlights
@@ -44,7 +44,7 @@ beer-chemometrics-paper/
 ├── results/                                    # Reproducible CSV & JSON experimental logs
 ├── figures/                                    # Generated vector PDF & PNG figures
 ├── manuscript/
-│   ├── main.tex / main.pdf                     # Springer Nature sn-jnl manuscript (31 pp., 3 Propositions, 11 Tables, 6 Figures)
+│   ├── main.tex / main.pdf                     # Springer Nature sn-jnl manuscript (32 pp., 3 Propositions, 11 Tables, 6 Figures)
 │   ├── supplementary.tex / supplementary.pdf   # Online Resource 1 / Supplementary Information (6 pp., Tables S1–S4, Fig. S1)
 │   ├── references.bib                          # 40 verified pure-ASCII BibTeX references
 │   ├── sn-jnl.cls / sn-mathphys-num.bst        # Springer Nature LaTeX document class and bibliography style

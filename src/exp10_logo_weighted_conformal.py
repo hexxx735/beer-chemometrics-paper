@@ -46,6 +46,7 @@ from sklearn.ensemble import ExtraTreesRegressor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leakfree_protocol import conformal_quantile
+from exp7_ext_dream_olfaction import load_dream_raw, select_descriptors_infold
 
 warnings.filterwarnings("ignore")
 
@@ -88,35 +89,78 @@ def predict_hybrid(X_tr, Y_tr, X_te):
     return 0.40 * p_lin + 0.60 * p_et
 
 
-def run_group_shift_conformal(ds_name, X, Y, groups):
-    logo = LeaveOneGroupOut()
-    n, q = Y.shape
-    uniq_g = np.unique(groups)
-
-    # First compute outer LOGO predictions for every sample (for exact group-shift evaluation)
-    Y_hat_logo = np.zeros_like(Y)
-    # Also compute i.i.d. 5-fold OOF predictions on full dataset as reference
-    kf5 = KFold(n_splits=5, shuffle=True, random_state=42)
-    Y_hat_iid = np.zeros_like(Y)
-    for tr, te in kf5.split(X):
-        Y_hat_iid[te] = predict_hybrid(X[tr], Y[tr], X[te])
-
-    for tr, te in logo.split(X, Y, groups=groups):
-        Y_hat_logo[te] = predict_hybrid(X[tr], Y[tr], X[te])
-
-    print(f"\n[{ds_name}] i.i.d. 5-fold MAE={np.mean(np.abs(Y - Y_hat_iid)):.4f} vs Group-Shift LOGO/LOCO MAE={np.mean(np.abs(Y - Y_hat_logo)):.4f}")
-
-    # Evaluate 4 conformal schemes under exact Group-Shift (leaving each group g out at test time!)
-    # For calibration on training set `tr` (which has G-1 groups):
-    # - i.i.d. calibration residuals come from 5-fold CV strictly inside `tr`
-    # - Group-exchangeable calibration residuals come from Leave-One-Group-Out strictly among `tr` groups
-    #   (approximated cleanly by precomputed outer LOGO residuals of `tr`, which reflect exact unseen-group error!)
-    # To keep zero leakage, inside each outer LOGO fold `g`, we compute inner 4-fold i.i.d. OOF residuals
-    # on `tr`, AND inner leave-one-group-out residuals across the other training groups!
-    # Wait: precomputing exact inner LOGO inside 22 outer folds = 22x21 fits (~462 ExtraTrees fits, too slow).
-    # Instead, we compute exact inner 5-fold GROUP-K-FOLD (GroupKFold(n_splits=5)) strictly inside `tr`!
-    # That is 100% leak-free, takes only 5 fits per outer group, and directly calibrates unseen-group shift!
+def run_group_shift_conformal(ds_name, X, Y, groups, dream_raw_bundle=None):
+    """
+    If dream_raw_bundle is provided as (X_all_num, core_idx, Y_raw), descriptor screening
+    AND target standardization are performed strictly inside each outer LOCO fold `tr`.
+    """
     from sklearn.model_selection import GroupKFold
+
+    uniq_g = np.unique(groups)
+    q = dream_raw_bundle[2].shape[1] if dream_raw_bundle is not None else Y.shape[1]
+
+    # Precompute outer-fold predictions & inner residuals ONCE per unseen group g_name
+    fold_cache = {}
+    tot_abs_logo = 0.0; tot_cnt_logo = 0
+    for g_name in uniq_g:
+        te = np.where(groups == g_name)[0]
+        tr = np.where(groups != g_name)[0]
+        gtr = groups[tr]
+
+        if dream_raw_bundle is not None:
+            X_all_num, core_idx, Y_raw = dream_raw_bundle
+            cols_tr = select_descriptors_infold(X_all_num, core_idx, tr, target_p=250)
+            Xtr = X_all_num[np.ix_(tr, cols_tr)]
+            Xte = X_all_num[np.ix_(te, cols_tr)]
+            mu_y = Y_raw[tr].mean(axis=0, keepdims=True)
+            sd_y = np.maximum(Y_raw[tr].std(axis=0, keepdims=True), 1e-8)
+            Ytr = (Y_raw[tr] - mu_y) / sd_y
+            Yte = (Y_raw[te] - mu_y) / sd_y
+        else:
+            Xtr, Ytr = X[tr], Y[tr]
+            Xte, Yte = X[te], Y[te]
+
+        P_te = predict_hybrid(Xtr, Ytr, Xte)
+        abs_err_te = np.abs(Yte - P_te)
+        tot_abs_logo += float(np.sum(abs_err_te))
+        tot_cnt_logo += abs_err_te.size
+
+        ikf = KFold(n_splits=4, shuffle=True, random_state=42)
+        P_tr_iid = np.zeros_like(Ytr)
+        for itr, ite in ikf.split(Xtr):
+            P_tr_iid[ite] = predict_hybrid(Xtr[itr], Ytr[itr], Xtr[ite])
+        res_iid = np.abs(Ytr - P_tr_iid)
+
+        n_g_splits = min(5, len(np.unique(gtr)))
+        gkf = GroupKFold(n_splits=n_g_splits)
+        P_tr_grp = np.zeros_like(Ytr)
+        for itr, ite in gkf.split(Xtr, Ytr, groups=gtr):
+            P_tr_grp[ite] = predict_hybrid(Xtr[itr], Ytr[itr], Xtr[ite])
+        res_grp = np.abs(Ytr - P_tr_grp)
+
+        prep = make_prep()
+        Ztr = prep.fit_transform(Xtr)
+        Zte = prep.transform(Xte)
+        lw = LedoitWolf().fit(Ztr)
+        mu_z = Ztr.mean(axis=0)
+        d_tr = np.sqrt(np.maximum(0.0, np.sum(((Ztr - mu_z) @ lw.precision_) * (Ztr - mu_z), axis=1)))
+        d_te = np.sqrt(np.maximum(0.0, np.sum(((Zte - mu_z) @ lw.precision_) * (Zte - mu_z), axis=1)))
+        med_d = max(float(np.median(d_tr)), 1e-6)
+        s_tr = 1.0 + 0.65 * np.maximum(0.0, d_tr / med_d - 1.0)
+        s_te = 1.0 + 0.65 * np.maximum(0.0, d_te / med_d - 1.0)
+
+        Z_dom = np.vstack([Ztr, Zte])
+        y_dom = np.concatenate([np.zeros(len(Ztr)), np.ones(len(Zte))])
+        dom_clf = LogisticRegression(C=0.05, class_weight="balanced", max_iter=500).fit(Z_dom, y_dom)
+        p_tr_dom = np.clip(dom_clf.predict_proba(Ztr)[:, 1], 0.02, 0.98)
+        p_te_dom = np.clip(dom_clf.predict_proba(Zte)[:, 1], 0.02, 0.98)
+        w_tr = np.power(p_tr_dom / (1.0 - p_tr_dom), 0.5)
+        w_te = np.power(p_te_dom / (1.0 - p_te_dom), 0.5)
+        y_sd_tr = np.maximum(Ytr.std(axis=0), 1e-8)
+
+        fold_cache[g_name] = (len(te), abs_err_te, res_iid, res_grp, d_te, med_d, s_tr, s_te, w_tr, w_te, y_sd_tr)
+
+    print(f"\n[{ds_name}] Fold-local Group-Shift LOGO/LOCO MAE={tot_abs_logo / tot_cnt_logo:.4f}")
 
     results_by_alpha = {}
     per_group_diag = []
@@ -136,55 +180,7 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
         grp_cov_map = {s: {} for s in schemes}
 
         for g_name in uniq_g:
-            te = np.where(groups == g_name)[0]
-            tr = np.where(groups != g_name)[0]
-            Xtr, Ytr, gtr = X[tr], Y[tr], groups[tr]
-            Xte, Yte = X[te], Y[te]
-            P_te = Y_hat_logo[te]
-            abs_err_te = np.abs(Yte - P_te)  # (n_te, q)
-
-            # (a) Inner i.i.d. 4-fold OOF residuals strictly inside `tr`
-            ikf = KFold(n_splits=4, shuffle=True, random_state=42)
-            P_tr_iid = np.zeros_like(Ytr)
-            for itr, ite in ikf.split(Xtr):
-                P_tr_iid[ite] = predict_hybrid(Xtr[itr], Ytr[itr], Xtr[ite])
-            res_iid = np.abs(Ytr - P_tr_iid)  # (n_tr, q)
-
-            # (b) Inner GroupKFold OOF residuals strictly inside `tr` (100% leak-free group-shift calibration!)
-            n_g_splits = min(5, len(np.unique(gtr)))
-            gkf = GroupKFold(n_splits=n_g_splits)
-            P_tr_grp = np.zeros_like(Ytr)
-            for itr, ite in gkf.split(Xtr, Ytr, groups=gtr):
-                P_tr_grp[ite] = predict_hybrid(Xtr[itr], Ytr[itr], Xtr[ite])
-            res_grp = np.abs(Ytr - P_tr_grp)  # (n_tr, q)
-
-            # (c) Unsupervised chemical space representations (strictly fitted on Xtr)
-            prep = make_prep()
-            Ztr = prep.fit_transform(Xtr)
-            Zte = prep.transform(Xte)
-            lw = LedoitWolf().fit(Ztr)
-            mu_z = Ztr.mean(axis=0)
-            # Mahalanobis distances
-            d_tr = np.sqrt(np.maximum(0.0, np.sum(((Ztr - mu_z) @ lw.precision_) * (Ztr - mu_z), axis=1)))
-            d_te = np.sqrt(np.maximum(0.0, np.sum(((Zte - mu_z) @ lw.precision_) * (Zte - mu_z), axis=1)))
-            med_d = max(float(np.median(d_tr)), 1e-6)
-            # Local uncertainty scale factor s(x) = 1 + 0.5 * max(0, d(x)/med_d - 1)
-            s_tr = 1.0 + 0.65 * np.maximum(0.0, d_tr / med_d - 1.0)
-            s_te = 1.0 + 0.65 * np.maximum(0.0, d_te / med_d - 1.0)
-
-            # (d) Density ratio w(x) = P(test|x)/P(train|x) via regularized logistic domain classifier on (Ztr vs Zte)
-            Z_dom = np.vstack([Ztr, Zte])
-            y_dom = np.concatenate([np.zeros(len(Ztr)), np.ones(len(Zte))])
-            dom_clf = LogisticRegression(C=0.05, class_weight="balanced", max_iter=500).fit(Z_dom, y_dom)
-            p_tr_dom = np.clip(dom_clf.predict_proba(Ztr)[:, 1], 0.02, 0.98)
-            p_te_dom = np.clip(dom_clf.predict_proba(Zte)[:, 1], 0.02, 0.98)
-            w_tr_raw = p_tr_dom / (1.0 - p_tr_dom)
-            w_te_raw = p_te_dom / (1.0 - p_te_dom)
-            # Mild power stabilization (w^0.5) to prevent single-sample weight collapse in small n_te
-            w_tr = np.power(w_tr_raw, 0.5)
-            w_te = np.power(w_te_raw, 0.5)
-
-            y_sd_tr = np.maximum(Ytr.std(axis=0), 1e-8)
+            n_te, abs_err_te, res_iid, res_grp, d_te, med_d, s_tr, s_te, w_tr, w_te, y_sd_tr = fold_cache[g_name]
 
             # --- Scheme 1: Standard Unweighted i.i.d. Conformal (inner-OOF calibration) ---
             qh1 = conformal_quantile(res_iid, alpha, axis=0)
@@ -203,11 +199,11 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
             jc2 = float(np.all(abs_err_te <= (s_te[:, None] * qj2 * y_sd_tr[None, :]), axis=1).mean())
 
             # --- Scheme 3: Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019) ---
-            rad3 = np.zeros((len(te), q))
+            rad3 = np.zeros((n_te, q))
             sum_w_tr = np.sum(w_tr)
             s_max_iid = (res_iid / y_sd_tr[None, :]).max(axis=1)
             jcov3_hits = []
-            for i_te in range(len(te)):
+            for i_te in range(n_te):
                 denom = sum_w_tr + w_te[i_te]
                 probs = w_tr / denom
                 for j in range(q):
@@ -235,16 +231,16 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
             jc5 = float(np.all(abs_err_te <= (s_te[:, None] * qj5 * y_sd_tr[None, :]), axis=1).mean())
 
             for sname, cval, jcval, wval in zip(schemes, [c1, c2, c3, c4, c5], [jc1, jc2, jc3, jc4, jc5], [w1, w2, w3, w4, w5]):
-                cov_all[sname].append((cval, len(te)))
-                jcov_all[sname].append((jcval, len(te)))
-                wid_all[sname].append((wval, len(te)))
+                cov_all[sname].append((cval, n_te))
+                jcov_all[sname].append((jcval, n_te))
+                wid_all[sname].append((wval, n_te))
                 grp_cov_map[sname][str(g_name)] = float(cval)
 
             if alpha == 0.10:
                 per_group_diag.append({
                     "dataset": ds_name,
                     "group": str(g_name),
-                    "n_group": int(len(te)),
+                    "n_group": int(n_te),
                     "mean_mahal_ratio": float(np.mean(d_te) / med_d),
                     "std_iid_cov90": float(c1),
                     "mahal_scaled_cov90": float(c2),
@@ -289,48 +285,19 @@ def load_beer_and_dream():
     Y_b = df4[sens_b].values.astype(float)
     g_b = df1["tasting_category_fine"].values
 
-    # DREAM
-    dream_dir = os.path.join(PROJECT_DIR, "data", "external", "dream_olfaction")
-    desc = pd.read_csv(os.path.join(dream_dir, "molecular_descriptors_data.txt"), sep="\t")
-    tr = pd.read_csv(os.path.join(dream_dir, "TrainSet.txt"), sep="\t")
-    sens_d = list(tr.columns[6:])
-    tr_hi = tr[tr["Intensity"].astype(str).str.strip().str.lower() == "high"]
-    mol_s = tr_hi.groupby("Compound Identifier")[sens_d].mean()
-    cids = sorted(set(mol_s.index) & set(desc["CID"]))
-    desc_sub = desc.set_index("CID").loc[cids]
-    Y_raw = mol_s.loc[cids, sens_d].values.astype(float)
-    Y_d = (Y_raw - Y_raw.mean(axis=0)) / np.maximum(Y_raw.std(axis=0), 1e-8)
-
-    def assign_cls(row):
-        if row.get("nS", 0) > 0: return "Sulfur"
-        if row.get("nN", 0) > 0: return "Nitrogen"
-        if row.get("nRCOOR", 0) > 0: return "Ester"
-        if row.get("nO", 0) > 0 and row.get("nBM", 0) >= 6: return "Aromatic_O"
-        if row.get("nO", 0) > 0: return "Aliphatic_O"
-        return "Hydrocarbon_Other"
-    g_d = np.array([assign_cls(desc_sub.iloc[i]) for i in range(len(desc_sub))])
-
-    core_cols = [c for c in ["MW", "ALOGP", "nS", "nN", "nO", "nC", "nBM", "nRCOOR", "complexity from pubmed", "AMW", "Sv", "Se", "Sp", "Si"] if c in desc_sub.columns]
-    cands = [c for c in desc_sub.columns if c not in core_cols and pd.to_numeric(desc_sub[c], errors="coerce").isna().mean() < 0.05 and pd.to_numeric(desc_sub[c], errors="coerce").nunique(dropna=True) > 10]
-    uniq_counts = [desc_sub[c].nunique() for c in cands]
-    pool_names = core_cols + [cands[i] for i in np.argsort(uniq_counts)[::-1][:650]]
-    imp = SimpleImputer(strategy="median")
-    M_pool = StandardScaler().fit_transform(np.arcsinh(imp.fit_transform(desc_sub[pool_names].apply(pd.to_numeric, errors="coerce").values)))
-    R_pool = np.abs(np.corrcoef(M_pool, rowvar=False))
-    sel = list(range(len(core_cols)))
-    for i in range(len(core_cols), len(pool_names)):
-        if len(sel) >= 250: break
-        if np.max(R_pool[i, sel]) < 0.92: sel.append(i)
-    feat_d = [pool_names[i] for i in sel]
-    X_d = desc_sub[feat_d].apply(pd.to_numeric, errors="coerce").values.astype(float)
-    return (X_b, Y_b, g_b), (X_d, Y_d, g_d)
+    # DREAM (raw unscreened & unstandardized; fold-local screening & scaling occur inside each outer LOCO fold!)
+    X_all_num, _, core_idx, Y_raw, g_d, _ = load_dream_raw()
+    return (X_b, Y_b, g_b), (X_all_num, core_idx, Y_raw, g_d)
 
 
 def main():
-    (X_b, Y_b, g_b), (X_d, Y_d, g_d) = load_beer_and_dream()
+    (X_b, Y_b, g_b), (X_all_d, core_d, Y_raw_d, g_d) = load_beer_and_dream()
 
     res_b, grp_b = run_group_shift_conformal("Belgian Beer LOGO (22 unseen styles)", X_b, Y_b, g_b)
-    res_d, grp_d = run_group_shift_conformal("DREAM Olfaction LOCO (6 unseen classes)", X_d, Y_d, g_d)
+    res_d, grp_d = run_group_shift_conformal(
+        "DREAM Olfaction LOCO (6 unseen classes)", None, None, g_d,
+        dream_raw_bundle=(X_all_d, core_d, Y_raw_d),
+    )
 
     all_sum = res_b["90"] + res_b["80"] + res_d["90"] + res_d["80"]
     df_sum = pd.DataFrame(all_sum)

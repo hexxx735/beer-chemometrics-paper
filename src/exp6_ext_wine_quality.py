@@ -421,11 +421,15 @@ def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
                 opt_pass = int(float(q_opt[0]) >= 6.5)
                 ind_pass = int(float(q_ind[0]) >= 6.5)
                 col_ok = int(int(col_ind[0]) == c)
-                joint_ok = int(ind_pass == 1 and col_ok == 1 and viol == 0)
+                cand_joint_ok = int(ind_pass == 1 and col_ok == 1 and viol == 0)
+                has_abstain = ("Proposed SMCE" in mk)
+                emitted = int(l0 > 0 and opt_pass == 1 and viol == 0) if has_abstain else 1
+                deliv_joint_ok = int(emitted == 1 and cand_joint_ok == 1)
                 records[mk].append({
                     "l0": l0, "q_ind": float(q_ind[0]), "dq_ind": float(q_ind[0]) - q0_ind,
                     "opt_pass": opt_pass, "ind_pass": ind_pass, "col_ok": col_ok,
-                    "viol": viol, "joint_ok": joint_ok, "mahal": mahal, "l2": l2,
+                    "viol": viol, "cand_joint_ok": cand_joint_ok, "deliv_joint_ok": deliv_joint_ok,
+                    "mahal": mahal, "l2": l2,
                 })
 
             score_one("0. Unedited Low-Quality Source (q<=5)", x0.copy())
@@ -507,7 +511,9 @@ def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
             "indep_ge6.5_rate": float(dfm["ind_pass"].mean()),
             "indep_color_pres_rate": float(dfm["col_ok"].mean()),
             "hard_bound_violations": int(dfm["viol"].sum()),
-            "joint_indep_success": float(dfm["joint_ok"].mean()),
+            "cand_joint_indep_success": float(dfm["cand_joint_ok"].mean()),
+            "deliv_joint_indep_success": float(dfm["deliv_joint_ok"].mean()),
+            "joint_indep_success": float(dfm["deliv_joint_ok"].mean()),
             "mean_norm_mahal": float(dfm["mahal"].mean()),
             "mean_edit_L2_yj": float(dfm["l2"].mean()),
         })
