@@ -1,21 +1,21 @@
-dataset,nominal,scheme,sample_cov,macro_group_cov,worst25pct_group_cov,mean_width
-Belgian Beer LOGO (22 unseen styles),90%,1. Standard Unweighted Conformal (i.i.d. cal.),0.8947200000000003,0.8858484780892922,0.8272333333333334,1.411312447961096
-Belgian Beer LOGO (22 unseen styles),90%,2. Mahalanobis-Studentized Conformal (local shift),0.9323199999999999,0.9301145987347902,0.8953071895424836,1.818946978319076
-Belgian Beer LOGO (22 unseen styles),90%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.96264,0.9717332236936773,0.9323937833197796,2.7090626910204167
-Belgian Beer LOGO (22 unseen styles),90%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.90192,0.8935291374573331,0.837,1.4564834607646882
-Belgian Beer LOGO (22 unseen styles),90%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.93736,0.9347382317335741,0.8995320261437909,1.8716460436600428
-Belgian Beer LOGO (22 unseen styles),80%,1. Standard Unweighted Conformal (i.i.d. cal.),0.7859200000000001,0.7739695102111006,0.6801999999999999,1.0056729624417726
-Belgian Beer LOGO (22 unseen styles),80%,2. Mahalanobis-Studentized Conformal (local shift),0.8564000000000002,0.8560687724624675,0.7950888888888888,1.3053194006298765
-Belgian Beer LOGO (22 unseen styles),80%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.8606399999999998,0.8693915613740525,0.8000840336134452,1.2541927955341348
-Belgian Beer LOGO (22 unseen styles),80%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.8039200000000001,0.7907239022501659,0.7023104575163398,1.0498464787093116
-Belgian Beer LOGO (22 unseen styles),80%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.8684000000000001,0.8674705115337772,0.8074862745098039,1.3606112686645295
-DREAM Olfaction LOCO (6 unseen classes),90%,1. Standard Unweighted Conformal (i.i.d. cal.),0.879120879120879,0.8715782217787122,0.7880952380952381,2.6819567612952815
-DREAM Olfaction LOCO (6 unseen classes),90%,2. Mahalanobis-Studentized Conformal (local shift),0.9353338968723585,0.9379377466742702,0.9202380952380952,3.888152595563574
-DREAM Olfaction LOCO (6 unseen classes),90%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.9530853761622993,0.9538443007585151,0.9130952380952381,5.589933869364187
-DREAM Olfaction LOCO (6 unseen classes),90%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.9002535925612849,0.8922366571248684,0.8119047619047619,2.9551841119258055
-DREAM Olfaction LOCO (6 unseen classes),90%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.9492814877430261,0.9519643538836496,0.9273809523809524,4.290346490689709
-DREAM Olfaction LOCO (6 unseen classes),80%,1. Standard Unweighted Conformal (i.i.d. cal.),0.7641589180050719,0.7552147738239334,0.6702380952380952,1.9324077408150555
-DREAM Olfaction LOCO (6 unseen classes),80%,2. Mahalanobis-Studentized Conformal (local shift),0.8696816004508312,0.8733167722160079,0.8504464285714286,2.817708097603824
-DREAM Olfaction LOCO (6 unseen classes),80%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.8440405748098058,0.8368475487869489,0.7511904761904762,2.4294112005891964
-DREAM Olfaction LOCO (6 unseen classes),80%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.8067061143984221,0.800389967016867,0.7047619047619048,2.1474288399326786
-DREAM Olfaction LOCO (6 unseen classes),80%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.8977176669484362,0.9016276522186294,0.8714285714285714,3.1483044121529584
+dataset,nominal,scheme,sample_cov,joint_cov,macro_group_cov,worst25pct_group_cov,mean_width
+Belgian Beer LOGO (22 unseen styles),90%,1. Standard Unweighted Conformal (i.i.d. cal.),0.89432,0.852,0.885399960656904,0.8272333333333334,1.4084312048840668
+Belgian Beer LOGO (22 unseen styles),90%,2. Mahalanobis-Studentized Conformal (local shift),0.93208,0.928,0.9299438590801795,0.8950849673202613,1.8154262646891657
+Belgian Beer LOGO (22 unseen styles),90%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.9626399999999999,0.96,0.9717332236936773,0.9323937833197796,2.7090626910204167
+Belgian Beer LOGO (22 unseen styles),90%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.9016000000000001,0.872,0.8932596275554704,0.837,1.4534618115395794
+Belgian Beer LOGO (22 unseen styles),90%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.93712,0.936,0.9343897468850895,0.8987320261437908,1.8678753753436264
+Belgian Beer LOGO (22 unseen styles),80%,1. Standard Unweighted Conformal (i.i.d. cal.),0.78528,0.76,0.7733950287249407,0.6797555555555557,1.0033850823876826
+Belgian Beer LOGO (22 unseen styles),80%,2. Mahalanobis-Studentized Conformal (local shift),0.8554400000000001,0.86,0.8551580195531376,0.7946183006535948,1.3026619525673986
+Belgian Beer LOGO (22 unseen styles),80%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.86064,0.828,0.8693915613740525,0.8000840336134452,1.2541927955341348
+Belgian Beer LOGO (22 unseen styles),80%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.8032,0.776,0.7898491355212937,0.7012222222222222,1.04791664654006
+Belgian Beer LOGO (22 unseen styles),80%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.8678400000000001,0.864,0.8669758407597808,0.8074862745098039,1.3580859457309404
+DREAM Olfaction LOCO (6 unseen classes),90%,1. Standard Unweighted Conformal (i.i.d. cal.),0.8785573400958017,0.7958579881656804,0.8710050295388533,0.7857142857142857,2.6771472221947215
+DREAM Olfaction LOCO (6 unseen classes),90%,2. Mahalanobis-Studentized Conformal (local shift),0.9351930121160892,0.8816568047337278,0.9378514802836561,0.9202380952380952,3.881683704365812
+DREAM Olfaction LOCO (6 unseen classes),90%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.9530853761622993,0.893491124260355,0.9538443007585151,0.9130952380952381,5.589933869364187
+DREAM Olfaction LOCO (6 unseen classes),90%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.9001127078050155,0.8402366863905325,0.8920382444264559,0.8107142857142857,2.9505494161450896
+DREAM Olfaction LOCO (6 unseen classes),90%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.9491406029867568,0.9142011834319527,0.9518761704621328,0.9273809523809524,4.282838615281663
+DREAM Olfaction LOCO (6 unseen classes),80%,1. Standard Unweighted Conformal (i.i.d. cal.),0.7635953789799943,0.6686390532544378,0.7542325568996874,0.6702380952380952,1.929353337581836
+DREAM Olfaction LOCO (6 unseen classes),80%,2. Mahalanobis-Studentized Conformal (local shift),0.8691180614257538,0.7928994082840237,0.8728565649849672,0.8482142857142857,2.813206600605277
+DREAM Olfaction LOCO (6 unseen classes),80%,"3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)",0.8440405748098055,0.7396449704142012,0.8368475487869489,0.7511904761904762,2.4294112005891964
+DREAM Olfaction LOCO (6 unseen classes),80%,4. Group-Exchangeable Conformal (GroupKFold shift cal.),0.805860805860806,0.7455621301775148,0.799720563788587,0.7035714285714286,2.143301481764796
+DREAM Olfaction LOCO (6 unseen classes),80%,5. Combined: Group-Exchangeable + Mahalanobis-Scaled,0.8974358974358974,0.8431952662721893,0.9014154608606049,0.8714285714285714,3.1424859852978

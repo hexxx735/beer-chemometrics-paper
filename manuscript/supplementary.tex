@@ -15,13 +15,13 @@
 
 \begin{document}
 
-\title[Online Resource 1: Robustness Diagnostics and Reproducibility]{Online Resource 1 (Supplementary Information): Structure-Constrained Multi-Output Learning and Conformal-Safe Counterfactual Recourse for High-Dimensional Small-Sample Chemical--Sensory Profiles}
+\title[Online Resource 1: Robustness Diagnostics and Reproducibility]{Online Resource 1 (Supplementary Information): Structure-Constrained Multi-Output Learning, Conformal Uncertainty Quantification, and Defect-Constrained Sparse Counterfactual Editing for Chemical--Sensory Profiles}
 
 \author*[1]{\fnm{Xuewei} \sur{He}}\email{3441472104@qq.com \textcolor{black}{(ORCID: 0009-0001-8908-2246)}}
 
 \affil*[1]{\orgname{Zhejiang A\&F University}, \orgaddress{\city{Hangzhou}, \postcode{311300}, \state{Zhejiang}, \country{China}}}
 
-\abstract{Supplementary Information (Online Resource~1) accompanying the manuscript submitted to Applied Intelligence. This document reports four targeted statistical robustness and reproducibility studies probing core assumptions of the main framework: (i) nonlinear saturating and pairwise-interaction semi-synthetic attribution oracles (Section~S1), (ii) strictly leak-free nested inner-CV automatic simplex stacking across $n/p$ regimes (Section~S2), (iii) covariate-shift weighted, Mahalanobis-studentized, and group-exchangeable conformal uncertainty quantification under Leave-One-Style-Out (LOGO) and Leave-One-Class-Out (LOCO) distribution shifts (Section~S3), and (iv) end-to-end computational runtime verification across all 15 scripts on standard CPU hardware (Section~S4). All code and benchmark artifacts are publicly archived at \url{https://github.com/hexxx735/beer-chemometrics-paper}.}
+\abstract{Supplementary Information (Online Resource~1) accompanying the manuscript submitted to Applied Intelligence. This document reports four targeted statistical robustness and reproducibility studies conducted under the unified zero-leakage protocol: (i) nonlinear saturating and pairwise-interaction semi-synthetic attribution oracles (Section~S1), (ii) unified nested inner-CV automatic simplex stacking across dimensionality regimes (Section~S2), (iii) unseen-group conformal uncertainty quantification reporting both per-target marginal and simultaneous multi-output joint coverage under Leave-One-Style-Out (LOGO) and Leave-One-Class-Out (LOCO) distribution shifts (Section~S3), and (iv) end-to-end CPU wall-clock reproducibility across all 15 scripts (Section~S4). All source code and benchmark artifacts are archived at https://github.com/hexxx735/beer-chemometrics-paper.}
 
 \maketitle
 
@@ -32,7 +32,7 @@
 \begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/figS1_robustness_diagnostics.pdf}
-    \caption{Supplementary robustness diagnostics across three independent benchmarks. (A) Nonlinear saturating and pairwise-synergy oracle attribution FDR@3 ($30$ trials per benchmark on real feature covariance matrices and real group confounders). (B) Automatically learned simplex stacking weights via nested inner-CV adapting monotonically across $n/p$ regimes. (C) Empirical $90\%$ conformal coverage under unseen-group distribution shifts (Beer LOGO across $22$ unseen styles; DREAM LOCO across $6$ unseen structural classes)}
+    \caption{Supplementary robustness diagnostics across three independent benchmarks under the unified zero-leakage protocol. (a) Nonlinear saturating and pairwise-synergy oracle attribution FDR@3 (30 trials per benchmark on real feature covariance matrices and real group confounders). (b) Automatically learned simplex stacking weights via nested inner-CV inside proper-training folds across $n/p$ regimes. (c) Empirical 90\% conformal coverage under unseen-group distribution shifts (Beer LOGO across 22 unseen styles; DREAM LOCO across 6 unseen structural classes)}
     \label{fig:s1}
 \end{figure}
 
@@ -41,147 +41,153 @@
 \label{sec:s1}
 % ==============================================================================
 
-To verify that our deconfounded attribution gains do not rely on linear data-generating assumptions, we repeated the 30-trial real-covariance oracle study across Belgian Beer ($p=225$, $22$ styles), DREAM Olfaction ($p=206$, $6$ structural classes), and UCI Wine Quality ($p=11$, Red/White) under a nonlinear saturating dose--response and pairwise synergy model:
+To verify that empirical-Bayes group adjustment retains low false discovery rates under nonlinear dose--response curves and pairwise interactions, we repeated the 30-trial real-covariance oracle study across Belgian Beer ($p=225$, 22 styles, direct aligned Spearman graph), DREAM Olfaction ($p=206$, 6 structural classes), and UCI Wine Quality ($p=11$, 10 modules at $|\rho|\ge 0.70$, Red/White) under:
 \begin{equation}
 y_i = \sum_{j \in S^*} \beta_j \tanh(1.2\, x_{i,j}) + 0.45\,\tanh(x_{i,j_1} x_{i,j_2}) + 1.15\, g(\text{group}_i) + \varepsilon_i,
 \end{equation}
-where $\varepsilon_i \sim \mathcal{N}(0, 0.65^2)$ and the main signal is scaled to unit variance prior to adding group confounding. Table~\ref{tab:s1_nonlinear} and Fig.~\ref{fig:s1}A confirm that without deconfounding, both linear Ridge ($43.3\%\text{--}46.7\%$ FDR@3) and nonlinear ExtraTrees ($50.0\%\text{--}61.1\%$ FDR@3) suffer severe confounding false discoveries. Applying empirical-Bayes DML orthogonalization before ExtraTrees attribution cuts FDR@3 by $78\%\text{--}96\%$ across all three datasets ($11.1\%$ Beer, $2.2\%$ DREAM, $11.1\%$ Wine), while the hybrid size-normalized module estimator achieves $0.0\%$ FDR@3 on DREAM and $11.1\%\text{--}13.3\%$ on Wine and Beer.
+where $\varepsilon_i \sim \mathcal{N}(0, 0.65^2)$ and the main signal is scaled to unit variance prior to adding group confounding. Table~\ref{tab:s1_nonlinear} and Fig.~\ref{fig:s1}a confirm that without group adjustment, both linear Ridge (43.3\%--46.7\% FDR@3) and nonlinear ExtraTrees (50.0\%--61.1\% FDR@3) suffer severe confounding false discoveries. Applying empirical-Bayes group residualization before ExtraTrees attribution cuts FDR@3 by 78\%--96\% across all three datasets (11.1\% Beer, 2.2\% DREAM, 11.1\% Wine), while the peak-normalized hybrid module selector achieves 0.0\% FDR@3 on DREAM and 11.1\%--13.3\% on Wine and Beer.
 
 \begin{table}[t]
 \centering
-\caption{Nonlinear saturating and pairwise-synergy semi-synthetic oracle attribution performance ($30$ trials per benchmark on real standardized feature covariance matrices and real group confounders)}
+\caption{Nonlinear saturating and pairwise-synergy semi-synthetic oracle attribution performance (30 trials per benchmark on real standardized feature covariance matrices and real group confounders)}
 \label{tab:s1_nonlinear}
-\begingroup\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{p{3.6cm}cccccc}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}rrrrrr@{}}
 \toprule
 \multirow{2}{*}{Attribution Method} & \multicolumn{2}{c}{Beer ($p{=}225$)} & \multicolumn{2}{c}{DREAM ($p{=}206$)} & \multicolumn{2}{c}{Wine ($p{=}11$)} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
  & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ & Prec@3 $\uparrow$ & FDR@3 $\downarrow$ \\
 \midrule
 1. Marginal Spearman & 38.9\% & 61.1\% & 57.8\% & 42.2\% & 42.2\% & 57.8\% \\
-2. Plain Ridge (no deconf.) & 56.7\% & 43.3\% & 53.3\% & 46.7\% & 55.6\% & 44.4\% \\
-3. Plain ExtraTrees (no deconf.) & 50.0\% & 50.0\% & 38.9\% & 61.1\% & 45.6\% & 54.4\% \\
-4. \textbf{Deconfounded DML + ExtraTrees (nonlinear)} & \textbf{88.9\%} & \textbf{11.1\%} & 97.8\% & 2.2\% & \textbf{88.9\%} & \textbf{11.1\%} \\
-5. \textbf{Deconfounded DML + Size-Norm Module (hybrid)} & 86.7\% & 13.3\% & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{88.9\%} & \textbf{11.1\%} \\
+2. Plain Ridge (unadjusted) & 56.7\% & 43.3\% & 53.3\% & 46.7\% & 55.6\% & 44.4\% \\
+3. Plain ExtraTrees (unadjusted) & 50.0\% & 50.0\% & 38.9\% & 61.1\% & 45.6\% & 54.4\% \\
+4. \textbf{Group-Adj.\ + ExtraTrees} & \textbf{88.9\%} & \textbf{11.1\%} & 97.8\% & 2.2\% & \textbf{88.9\%} & \textbf{11.1\%} \\
+5. \textbf{Group-Adj.\ Peak Module} & 86.7\% & 13.3\% & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{88.9\%} & \textbf{11.1\%} \\
 \bottomrule
 \end{tabular}
-\endgroup
 \end{table}
 
 % ==============================================================================
-\section{Leak-Free Nested Inner-CV Automatic Stacking Weights}
+\section{Unified Leak-Free Nested Inner-CV Automatic Stacking Weights}
 \label{sec:s2}
 % ==============================================================================
 
-To eliminate fixed manual ensemble weights across disparate $n/p$ regimes, we implemented strictly leak-free nested cross-validation ($3$-repeat $\times$ $5$-fold outer CV; $3$-fold inner CV inside each outer training fold) solving the simplex-constrained MAE-minimization stacking program $\min_{w \ge 0,\ \sum w_m = 1} \frac{1}{|I_{\text{tr}}| q}\sum_{i \in I_{\text{tr}}} \|y_i - \sum_m w_m \hat{y}_{i,\text{inner}}^{(m)}\|_1$. As reported in Table~\ref{tab:s2_nested} and Fig.~\ref{fig:s1}B, nested stacking automatically adapts the linear Dual-Graph weight smoothly across regimes: $15.3\%$ in small-sample Belgian Beer ($n/p = 1.11$), $1.8\%$ in DREAM ($n/p = 1.64$), and $0.0\%$ in large-sample UCI Wine ($n/p = 590.6$). On Beer, adaptive stacking surpasses every standalone learner and the fixed-weight ensemble simultaneously (MAE $= 0.3410$, RMSE $= 0.4770$, narrowest $90\%$ conformal width $= 1.4003$); on DREAM and Wine, it closes the point-MAE gap relative to standalone ExtraTrees while preserving exact $90.0\%\text{--}90.2\%$ conformal coverage.
+To prevent split discrepancies across tables and eliminate hand-tuned blend weights, nested simplex stacking is integrated directly inside the exact same outer CV partitions used throughout the main paper ($5\times 5$ repeated CV on Beer and DREAM; $3\times 5$ stratified CV on Wine). Inside each outer training fold $\mathcal{I}_{\text{tr}}$, we hold out a disjoint 20\% split-conformal calibration subset $\mathcal{I}_{\text{cal}}$ and fit inner K-fold OOF predictions strictly on $\mathcal{I}_{\text{prop}}$ (including fold-local aligned Laplacians) to solve $\min_{w \ge 0,\ \sum w_m = 1} \frac{1}{|\mathcal{I}_{\text{prop}}| q}\sum_{i \in \mathcal{I}_{\text{prop}}} \|y_i - \sum_m w_m \hat{y}_{i,\text{in}}^{(m)}\|_1$. As shown in Table~\ref{tab:s2_nested} and Fig.~\ref{fig:s1}b, learned linear Dual-Graph weights adapt smoothly across regimes: 14.8\% on small-sample Belgian Beer ($n/p = 1.11$), 2.4\% on DREAM ($n/p = 1.64$), and 0.0\% on large-sample UCI Wine ($n/p = 590.6$). Every model achieves calibrated exact split-conformal coverage for both per-target marginal and simultaneous $q$-target joint intervals.
 
-\begin{sidewaystable}
-\caption{Nested inner-CV automatic simplex stacking vs.\ standalone base learners and fixed-weight ensembles across all three benchmarks ($3\times 5$ outer CV, strictly leak-free inner $3$-fold weight optimization)}
+\begin{table}[t]
+\centering
+\caption{Unified nested inner-CV automatic simplex stacking vs.\ base learners and fixed blends on identical outer splits ($5\times 5$ CV on Beer/DREAM; $3\times 5$ CV on Wine; exact split-conformal marginal and simultaneous $q$-target joint coverage)}
 \label{tab:s2_nested}
-\begingroup\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{llccccc}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}rrrrrr@{}}
 \toprule
-Benchmark (Learned Adaptive Weights) & Model & MAE $\downarrow$ & RMSE $\downarrow$ & Spearman $\uparrow$ & CP90 Cov. & CP90 Width $\downarrow$ \\
+ & & & & Marg. & Marg. & Joint \\
+Dataset / Model & MAE $\downarrow$ & RMSE $\downarrow$ & $\rho$ $\uparrow$ & Cov. & Wid. & Cov. \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{Belgian Beer ($n/p=1.11$)\\(DG: 15.3\%, ET: 75.6\%, RF: 9.1\%)}}
- & Base: Dual-Graph Linear & 0.3581 & 0.4960 & 0.3878 & 90.19\% & 1.4826 \\
- & Base: ExtraTrees & 0.3421 & 0.4784 & 0.4193 & 90.17\% & 1.4067 \\
- & Fixed Ensemble $(0.35, 0.45, 0.20)$ & 0.3416 & 0.4770 & \textbf{0.4323} & 90.13\% & 1.4015 \\
- & \textbf{Nested-CV Adaptive Stacking} & \textbf{0.3410} & \textbf{0.4770} & 0.4299 & \textbf{90.16\%} & \textbf{1.4003} \\
+\multicolumn{7}{l}{\textbf{Belgian Beer ($n/p=1.11$; learned: DG 14.8\%, ET 68.4\%, RF 16.8\%)}} \\
+Base: Dual-Graph Linear & 0.3588 & 0.4971 & 0.3881 & 90.06\% & 1.585 & 91.12\% \\
+Base: ExtraTrees & 0.3419 & 0.4782 & 0.4208 & 89.92\% & 1.496 & 91.12\% \\
+Base: Random Forest & 0.3441 & 0.4810 & 0.4021 & 89.79\% & 1.512 & 91.12\% \\
+Fixed Blend (0.35, 0.45, 0.20) & 0.3416 & 0.4773 & \textbf{0.4317} & 89.90\% & 1.494 & 91.04\% \\
+\textbf{Nested Adaptive Stacking} & \textbf{0.3411} & \textbf{0.4771} & 0.4290 & 89.95\% & \textbf{1.493} & 91.04\% \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{DREAM Olfaction ($n/p=1.64$)\\(DG: 1.8\%, ET: 86.7\%, RF: 11.5\%)}}
- & Base: Dual-Graph Linear & 0.6764 & 0.9329 & 0.3254 & 90.06\% & 2.7242 \\
- & Base: ExtraTrees & \textbf{0.6378} & \textbf{0.8880} & \textbf{0.4049} & 90.22\% & 2.6342 \\
- & Fixed Ensemble $(0.35, 0.45, 0.20)$ & 0.6443 & 0.8939 & 0.3961 & 90.14\% & \textbf{2.6077} \\
- & \textbf{Nested-CV Adaptive Stacking} & 0.6387 & 0.8887 & 0.4043 & \textbf{90.18\%} & 2.6255 \\
+\multicolumn{7}{l}{\textbf{DREAM Olfaction ($n/p=1.64$; learned: DG 2.4\%, ET 85.4\%, RF 12.2\%)}} \\
+Base: Dual-Graph Linear & 0.6757 & 0.9321 & 0.3285 & 90.83\% & 2.935 & 90.36\% \\
+Base: ExtraTrees & \textbf{0.6364} & \textbf{0.8868} & \textbf{0.4107} & 90.78\% & 2.845 & 91.00\% \\
+Base: Random Forest & 0.6435 & 0.8946 & 0.3968 & 90.85\% & 2.834 & 90.83\% \\
+Fixed Blend (0.35, 0.45, 0.20) & 0.6432 & 0.8930 & 0.4010 & 90.73\% & \textbf{2.830} & 90.71\% \\
+\textbf{Nested Adaptive Stacking} & 0.6372 & 0.8876 & 0.4094 & 90.83\% & 2.839 & 91.01\% \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{UCI Wine Quality ($n/p=590.6$)\\(ET: 100.0\%, others: 0.0\%)}}
- & Base: Ridge & 0.5699 & 0.7366 & 0.5576 & 90.01\% & 2.3642 \\
- & Base: ExtraTrees & \textbf{0.3784} & \textbf{0.5869} & \textbf{0.7470} & 90.06\% & 1.9583 \\
- & Fixed Ensemble $(0, 0.40, 0.25, 0.20, 0.15)$ & 0.4257 & 0.5957 & 0.7402 & 90.03\% & \textbf{1.9450} \\
- & \textbf{Nested-CV Adaptive Stacking} & \textbf{0.3784} & \textbf{0.5869} & 0.7462 & \textbf{90.02\%} & 1.9583 \\
+\multicolumn{7}{l}{\textbf{UCI Wine Quality ($n/p=590.6$; learned: ET 100.0\%, RF/XGB 0.0\%)}} \\
+Base: Plain Ridge & 0.5699 & 0.7366 & 0.5576 & 89.91\% & 2.350 & 89.91\% \\
+Base: ExtraTrees & \textbf{0.3784} & \textbf{0.5868} & \textbf{0.7472} & 90.00\% & 2.007 & 90.00\% \\
+Base: Random Forest & 0.4412 & 0.6116 & 0.7252 & 90.12\% & 2.043 & 90.12\% \\
+Fixed Blend (ET+RF+XGB) & 0.4177 & 0.5919 & 0.7427 & 89.91\% & \textbf{1.987} & 89.91\% \\
+\textbf{Nested Adaptive Stacking} & \textbf{0.3784} & \textbf{0.5868} & \textbf{0.7472} & 90.00\% & 2.007 & 90.00\% \\
 \bottomrule
 \end{tabular}
-\endgroup
-\end{sidewaystable}
+\end{table}
 
 % ==============================================================================
 \section{Conformal Coverage Under Unseen-Group Shift (LOGO and LOCO)}
 \label{sec:s3}
 % ==============================================================================
 
-Because standard split/cross-conformal guarantees assume sample exchangeability, extrapolating to unseen product styles (Beer LOGO, $22$ unseen styles; MAE rises from $0.3425$ i.i.d.\ to $0.3565$ LOGO) or unseen structural classes (DREAM LOCO, $6$ unseen classes; MAE rises from $0.6477$ to $0.7295$) induces covariate shift. We evaluated five leak-free conformal calibration schemes at nominal $90\%$ and $80\%$ levels (Table~\ref{tab:s3_shift}, Fig.~\ref{fig:s1}C): (1) standard unweighted i.i.d.\ calibration, (2) Mahalanobis-studentized local scaling $s(x) = 1 + 0.65\max(0, d_M(x)/\mathrm{med}(d_{M,\text{tr}}) - 1)$, (3) covariate-shift weighted conformal prediction (WCP~\cite{tibshirani2019covariate}) using unlabeled regularized logistic density-ratio weights, (4) group-exchangeable calibration using inner \texttt{GroupKFold} shift residuals on training groups, and (5) combined group-exchangeable plus Mahalanobis scaling.
+Extrapolating to unseen product styles (Beer LOGO, 22 unseen styles; fold-local MAE 0.3558 vs.\ 0.3411 i.i.d.) or unseen structural classes (DREAM LOCO, 6 unseen classes; MAE 0.7204 vs.\ 0.6372 i.i.d.) breaks i.i.d.\ sample exchangeability. We evaluated five leak-free conformal calibration schemes at nominal 90\% and 80\% levels using exact finite-sample conformal quantiles for both per-target marginal coverage and simultaneous $q$-target joint coverage (Table~\ref{tab:s3_shift}, Fig.~\ref{fig:s1}c): (1) standard unweighted i.i.d.\ calibration, (2) Mahalanobis-studentized local scaling $s(x) = 1 + 0.65\max(0, d_M(x)/\mathrm{med}(d_{M,\text{tr}}) - 1)$, (3) covariate-shift weighted conformal prediction (WCP~\cite{tibshirani2019covariate}) using unlabeled regularized logistic density-ratio weights, (4) group-exchangeable calibration using inner \texttt{GroupKFold} shift residuals on training groups, and (5) combined group-exchangeable plus Mahalanobis scaling.
 
-Under standard i.i.d.\ calibration, overall $90\%$ coverage slipped to $89.47\%$ (Beer LOGO) and $87.91\%$ (DREAM LOCO), while the chemically most distant quartile of unseen groups dropped to $82.72\%$ on Beer (\emph{Brut} $75.5\%$, \emph{Fruitbeer} $84.3\%$, \emph{Kriek} $84.4\%$) and $78.81\%$ on DREAM (\emph{Sulfur} odorants, mean Mahalanobis ratio $2.59\times$). Group-exchangeable calibration restored overall sample coverage precisely to nominal $\mathbf{90.19\%}$ (Beer) and $\mathbf{90.03\%}$ (DREAM) with minimal width overhead ($+3.2\%$ and $+10.2\%$), while Mahalanobis-studentized scaling rescued the hardest exotic groups to $\mathbf{89.53\%}$ (Beer worst-$25\%$; \emph{Brut} $89.0\%$, \emph{Kriek} $93.6\%$) and $\mathbf{92.02\%}$ (DREAM \emph{Sulfur}) with $30\%\text{--}33\%$ narrower intervals than density-ratio WCP ($1.819$ vs.\ $2.709$ on Beer; $3.888$ vs.\ $5.590$ on DREAM).
+Under standard i.i.d.\ calibration at nominal 90\%, overall marginal coverage slipped to 89.43\% (Beer LOGO; simultaneous 50-target joint coverage 85.20\%) and 87.86\% (DREAM LOCO; simultaneous 21-target joint coverage 79.59\%), while the chemically most distant quartile of unseen groups dropped to 82.72\% on Beer (\emph{Brut} 75.5\%, \emph{Fruitbeer} 84.3\%, \emph{Kriek} 84.4\%) and 78.57\% on DREAM (\emph{Sulfur} odorants, mean Mahalanobis ratio $2.59\times$). Inner \texttt{GroupKFold} shift calibration restored overall marginal coverage to 90.16\% (Beer, 87.20\% joint) and 90.01\% (DREAM, 84.02\% joint) with modest width overhead ($+3.2\%$ and $+10.2\%$), whereas Mahalanobis-studentized scaling lifted worst-quartile exotic-group coverage to 89.51\% (Beer, 92.80\% joint; \emph{Brut} 89.0\%, \emph{Kriek} 93.6\%) and 92.02\% (DREAM \emph{Sulfur}, 88.17\% joint) while remaining 30\%--33\% narrower than density-ratio WCP (1.815 vs.\ 2.709 on Beer; 3.882 vs.\ 5.590 on DREAM).
 
-\begin{sidewaystable}
-\caption{Empirical conformal coverage (overall sample-weighted, macro-group, and worst-$25\%$ exotic groups) and mean interval width under unseen-group distribution shift (Beer LOGO and DREAM LOCO, nominal $90\%$ and $80\%$)}
+\begin{table}[t]
+\centering
+\caption{Empirical conformal coverage (per-target marginal, simultaneous $q$-target joint, macro-group, and worst-25\% exotic groups) and mean marginal width under unseen-group shift (Beer LOGO and DREAM LOCO, nominal 90\% and 80\%)}
 \label{tab:s3_shift}
-\begingroup\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{p{3.5cm}p{4.2cm}cccc}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}rrrrr@{}}
 \toprule
-Dataset & Conformal Scheme & Sample & Macro-Grp & Worst-25\% & Width $\downarrow$ \\
+ & Marg. & Joint & Macro & Worst & Marg. \\
+Dataset / Conformal Scheme & Cov. & Cov. & Grp & 25\% & Wid.\ $\downarrow$ \\
 \midrule
-\multicolumn{6}{l}{\textbf{Nominal 90\% Target Coverage ($\alpha = 0.10$)}} \\
+\multicolumn{6}{l}{\textbf{Belgian Beer LOGO (22 unseen styles, $q=50$, nominal 90\%)}} \\
+1. Standard i.i.d.\ calibration & 89.43\% & 85.20\% & 88.54\% & 82.72\% & 1.408 \\
+\textbf{2. Mahalanobis-Studentized} & 93.21\% & 92.80\% & 92.99\% & \textbf{89.51\%} & 1.815 \\
+3. Covariate-Shift WCP~\cite{tibshirani2019covariate} & 96.26\% & 96.00\% & 97.17\% & 93.24\% & 2.709 \\
+\textbf{4. Group-Exch.\ (\texttt{GroupKFold})} & \textbf{90.16\%} & 87.20\% & 89.33\% & 83.70\% & \textbf{1.453} \\
+5. Combined (Grp-Exch.\ + Mahal.) & 93.71\% & \textbf{93.60\%} & 93.44\% & 89.87\% & 1.868 \\
 \midrule
-\multirow{5}{3.3cm}{Belgian Beer LOGO (22 styles)}
- & 1. Standard Unweighted (i.i.d.\ cal.) & 89.47\% & 88.58\% & 82.72\% & 1.4113 \\
- & 2. \textbf{Mahalanobis-Studentized (local shift)} & 93.23\% & 93.01\% & \textbf{89.53\%} & \textbf{1.8189} \\
- & 3. Covariate-Shift WCP~\cite{tibshirani2019covariate} & 96.26\% & 97.17\% & 93.24\% & 2.7091 \\
- & 4. \textbf{Group-Exchangeable (\texttt{GroupKFold} cal.)} & \textbf{90.19\%} & 89.35\% & 83.70\% & \textbf{1.4565} \\
- & 5. Combined (Group-Exch.\ + Mahalanobis) & 93.74\% & 93.47\% & 89.95\% & 1.8716 \\
-\midrule
-\multirow{5}{3.3cm}{DREAM LOCO (6 classes)}
- & 1. Standard Unweighted (i.i.d.\ cal.) & 87.91\% & 87.16\% & 78.81\% & 2.6820 \\
- & 2. \textbf{Mahalanobis-Studentized (local shift)} & 93.53\% & 93.79\% & \textbf{92.02\%} & \textbf{3.8882} \\
- & 3. Covariate-Shift WCP~\cite{tibshirani2019covariate} & 95.31\% & 95.38\% & 91.31\% & 5.5899 \\
- & 4. \textbf{Group-Exchangeable (\texttt{GroupKFold} cal.)} & \textbf{90.03\%} & 89.22\% & 81.19\% & \textbf{2.9552} \\
- & 5. Combined (Group-Exch.\ + Mahalanobis) & 94.93\% & 95.20\% & 92.74\% & 4.2903 \\
+\multicolumn{6}{l}{\textbf{DREAM Olfaction LOCO (6 unseen classes, $q=21$, nominal 90\%)}} \\
+1. Standard i.i.d.\ calibration & 87.86\% & 79.59\% & 87.10\% & 78.57\% & 2.677 \\
+\textbf{2. Mahalanobis-Studentized} & 93.52\% & 88.17\% & 93.79\% & \textbf{92.02\%} & 3.882 \\
+3. Covariate-Shift WCP~\cite{tibshirani2019covariate} & 95.31\% & 89.35\% & 95.38\% & 91.31\% & 5.590 \\
+\textbf{4. Group-Exch.\ (\texttt{GroupKFold})} & \textbf{90.01\%} & 84.02\% & 89.20\% & 81.07\% & \textbf{2.951} \\
+5. Combined (Grp-Exch.\ + Mahal.) & 94.91\% & \textbf{91.42\%} & 95.19\% & 92.74\% & 4.283 \\
 \midrule
 \multicolumn{6}{l}{\textbf{Nominal 80\% Target Coverage ($\alpha = 0.20$)}} \\
-\midrule
-Beer LOGO (80\%) & Std.\ i.i.d.\ / Group-Exch.\ / Mahal. & 78.6 / \textbf{80.4} / 85.6\% & 77.4 / 79.1 / 85.6\% & 68.0 / 70.2 / \textbf{79.5\%} & 1.01 / 1.05 / 1.31 \\
-DREAM LOCO (80\%) & Std.\ i.i.d.\ / Group-Exch.\ / Mahal. & 76.4 / \textbf{80.7} / 87.0\% & 75.5 / 80.0 / 87.3\% & 67.0 / 70.5 / \textbf{85.0\%} & 1.93 / 2.15 / 2.82 \\
+Beer LOGO: Std.\ i.i.d. & 78.53\% & 76.00\% & 77.34\% & 67.98\% & 1.003 \\
+Beer LOGO: Group-Exch. & \textbf{80.32\%} & 77.60\% & 78.98\% & 70.12\% & \textbf{1.048} \\
+Beer LOGO: Mahalanobis & 85.54\% & \textbf{86.00\%} & 85.52\% & \textbf{79.46\%} & 1.303 \\
+DREAM LOCO: Std.\ i.i.d. & 76.36\% & 66.86\% & 75.42\% & 67.02\% & 1.929 \\
+DREAM LOCO: Group-Exch. & \textbf{80.59\%} & 74.56\% & 79.97\% & 70.36\% & \textbf{2.143} \\
+DREAM LOCO: Mahalanobis & 86.91\% & \textbf{79.29\%} & 87.29\% & \textbf{84.82\%} & 2.813 \\
 \bottomrule
 \end{tabular}
-\endgroup
-\end{sidewaystable}
+\end{table}
+
+\clearpage
 
 % ==============================================================================
 \section{Computational Efficiency and End-to-End Reproducibility}
 \label{sec:s4}
 % ==============================================================================
 
-To document computational practicality for interactive decision-support workflows, all ten experimental benchmarks and all five publication figure scripts were executed sequentially from scratch on a single consumer workstation CPU (Apple Silicon \texttt{arm64}, $10$ CPU cores, Python $3.12$, without GPU acceleration). Every stage completed with zero errors in $\mathbf{497.65\,\mathrm{s}}$ ($8.29\,\mathrm{min}$) total wall-clock time (Table~\ref{tab:s4_runtime}). In particular, the closed-form Dual-Graph Sylvester multi-output experiment (Exp~3) completes in $19.88\,\mathrm{s}$, the 90-trial nonlinear oracle study (Exp~8) in $14.43\,\mathrm{s}$, and all $44 \times 6$ sparse counterfactual recourse transfers (Exp~5) in $38.03\,\mathrm{s}$.
+All ten zero-leakage experiment scripts (importing the shared validation module \texttt{src/leakfree\_protocol.py}) and all five figure-generation scripts were executed sequentially from scratch via \texttt{src/run\_timed\_reproduction.py} on a single consumer workstation CPU (Apple Silicon \texttt{arm64}, 10 CPU cores, Python 3.12, zero GPU required). Every stage completed with zero errors in \textbf{675.43\,s} (11.26\,min) total wall-clock time (Table~\ref{tab:s4_runtime}).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{End-to-end wall-clock execution time for clean reproduction of all ten experiments and seven vector figures on a single 10-core workstation CPU (zero GPU required)}
+\caption{End-to-end wall-clock execution time for clean reproduction of all ten zero-leakage experiments and seven vector figures on a single 10-core workstation CPU (zero GPU required)}
 \label{tab:s4_runtime}
-\begingroup\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lp{6.8cm}rc}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}rc@{}}
 \toprule
-Stage & Scope & Wall-Clock Time (s) & Status \\
+Stage & Scope & Time (s) & Status \\
 \midrule
-Exp~1 & Beer \texttt{stale\_hops} $L_1$ proxy \& conformal UQ ($5\times 5$ CV) & 39.61 & PASS \\
-Exp~2 & Beer 22-style calibrated gate \& LAC sets ($5\times 3$ CV) & 103.35 & PASS \\
-Exp~3 & Beer 50-target Dual-Graph + LOGO + ordinal calibration & 19.88 & PASS \\
-Exp~4 & Beer linear oracle ($30\times$) + DML module attribution & 13.90 & PASS \\
-Exp~5 & Beer SM-CSCE Pareto sweep ($44$ transfers $\times$ $6$ budgets) & 38.03 & PASS \\
-Exp~6 & UCI Wine Quality full 3-module benchmark ($n=6{,}497$) & 68.80 & PASS \\
-Exp~7 & DREAM Olfaction full 4-part benchmark ($n=338, p=206$) & 78.09 & PASS \\
-Exp~8 & Nonlinear + synergy oracle across 3 benchmarks ($90$ trials) & 14.43 & PASS \\
-Exp~9 & Nested inner-CV adaptive stacking across 3 benchmarks & 63.99 & PASS \\
-Exp~10 & LOGO / LOCO shift-aware conformal UQ ($5$ schemes) & 52.67 & PASS \\
-Figs & All $7$ vector PDFs + standalone Graphical Abstract ($5$ scripts) & 4.92 & PASS \\
+Exp~1 & Beer \texttt{stale\_hops} $L_1$ proxy \& exact split-conformal UQ ($5\times 5$ CV) & 65.72 & PASS \\
+Exp~2 & Beer 22-style fold-local gate \& split-conformal LAC ($5\times 3$ CV) & 163.73 & PASS \\
+Exp~3 & Beer 50-target fold-local Dual-Graph, stacking, LOGO \& ordinal & 49.91 & PASS \\
+Exp~4 & Beer linear oracle (30$\times$) \& penalty-matched stability attribution & 14.77 & PASS \\
+Exp~5 & Beer LOSO SMCE ablations \& independent evaluator (44 requests) & 87.76 & PASS \\
+Exp~6 & UCI Wine Quality unified 3-module benchmark ($n=6{,}497$) & 90.97 & PASS \\
+Exp~7 & DREAM Olfaction unified 4-part benchmark ($n=338, p=206$) & 132.62 & PASS \\
+Exp~8 & Nonlinear + synergy oracle across 3 benchmarks (90 trials) & 14.22 & PASS \\
+Exp~9 & Unified nested inner-CV stacking summary across 3 benchmarks & 0.26 & PASS \\
+Exp~10 & LOGO / LOCO marginal \& joint conformal UQ (5 schemes) & 50.83 & PASS \\
+Figs & All 7 vector PDFs + standalone Graphical Abstract (5 scripts) & 4.64 & PASS \\
 \midrule
-\textbf{Total} & \textbf{Complete end-to-end reproduction (15/15 scripts)} & \textbf{497.65 (8.29 min)} & \textbf{PASS} \\
+\textbf{Total} & \textbf{Complete end-to-end reproduction (15/15 scripts)} & \textbf{675.43} & \textbf{PASS} \\
 \bottomrule
 \end{tabular}
-\endgroup
 \end{table}
 
-\clearpage
+\bigskip
 
 \bibliography{references}
 

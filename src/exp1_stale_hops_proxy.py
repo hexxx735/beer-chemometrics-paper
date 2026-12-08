@@ -20,6 +20,7 @@ Key scientific & methodological upgrades tested here (strictly leak-free, 5-seed
 """
 
 import os
+import sys
 import json
 import warnings
 import numpy as np
@@ -33,6 +34,9 @@ from sklearn.linear_model import Ridge, HuberRegressor, QuantileRegressor, Elast
 from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from xgboost import XGBRegressor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from leakfree_protocol import outer_fold_bank, upper_conformal_metrics
 
 warnings.filterwarnings("ignore")
 
@@ -92,44 +96,29 @@ def evaluate_models(X, y, subsets):
     splits = list(rkf.split(X))
 
     def eval_fn(name, predict_fold_fn):
-        oof_preds_all = []
-        oof_trues_all = []
         fold_maes = []
-        fold_rs = []
-        # Also track per-repeat full OOF for paired comparisons & conformal residuals
         repeat_oof = np.zeros((5, len(y)))
+        cov_90, width_90 = [], []
+        cov_80, width_80 = [], []
         for idx, (tr, te) in enumerate(splits):
             rep = idx // 5
-            yhat = predict_fold_fn(tr, te)
+            bank = outer_fold_bank(predict_fold_fn, tr, te, cal_frac=0.20, seed=idx, need_inner=False)
+            yhat = np.ravel(bank["P_te"])
             repeat_oof[rep, te] = yhat
             fold_maes.append(mean_absolute_error(y[te], yhat))
-            r, _ = spearmanr(y[te], yhat)
-            fold_rs.append(0.0 if np.isnan(r) else r)
-            oof_preds_all.append(yhat)
-            oof_trues_all.append(y[te])
+            # Exact leak-free one-sided split-conformal upper bound:
+            # U(x) = mu_prop(x) + q_{1-alpha}, cal disjoint from prop and te.
+            c90 = upper_conformal_metrics(y, te, bank, alpha=0.10)
+            c80 = upper_conformal_metrics(y, te, bank, alpha=0.20)
+            cov_90.append(c90["cov_upper"])
+            width_90.append(c90["margin_upper"])
+            cov_80.append(c80["cov_upper"])
+            width_80.append(c80["margin_upper"])
 
         rep_maes = [mean_absolute_error(y, repeat_oof[r]) for r in range(5)]
         rep_rmses = [np.sqrt(mean_squared_error(y, repeat_oof[r])) for r in range(5)]
         rep_sp = [spearmanr(y, repeat_oof[r])[0] for r in range(5)]
         rep_sp = [0.0 if np.isnan(v) else v for v in rep_sp]
-
-        # One-sided split/cross-conformal upper bound check (residual = y - yhat)
-        # Evaluate coverage via nested leave-one-fold-out calibration within each repeat
-        cov_90, width_90 = [], []
-        cov_80, width_80 = [], []
-        for rep in range(5):
-            # In repeat `rep`, folds are splits[rep*5 : (rep+1)*5]
-            oof_r = repeat_oof[rep]
-            for f in range(5):
-                tr, te = splits[rep * 5 + f]
-                cal_res = y[tr] - oof_r[tr]  # OOF calibration residuals on non-test beers
-                n_cal = len(cal_res)
-                q90 = np.quantile(cal_res, min(1.0, np.ceil((n_cal + 1) * 0.90) / n_cal))
-                q80 = np.quantile(cal_res, min(1.0, np.ceil((n_cal + 1) * 0.80) / n_cal))
-                cov_90.append(np.mean(y[te] <= oof_r[te] + q90))
-                width_90.append(q90)
-                cov_80.append(np.mean(y[te] <= oof_r[te] + q80))
-                width_80.append(q80)
 
         return {
             "model": name,
@@ -167,7 +156,7 @@ def evaluate_models(X, y, subsets):
         return m.predict(Xte)
 
     results.append(eval_fn(
-        "Paper Baseline: Ridge(a=1000) [full_225]",
+        "L2 Ridge (alpha=1000) [full_225]",
         lambda tr, te: ridge_full(tr, te, subsets["full_225"], 1000.0)
     ))
 
@@ -291,7 +280,7 @@ def main():
 
     # Statistical significance vs Training Median and vs Paper Ridge Baseline
     med_rec = next(r for r in results if r["model"] == "Baseline: Training Median")
-    paper_rec = next(r for r in results if "Paper Baseline" in r["model"])
+    paper_rec = next(r for r in results if r["model"] == "L2 Ridge (alpha=1000) [full_225]")
     best_name = res_df.iloc[0]["model"]
     best_rec = next(r for r in results if r["model"] == best_name)
 

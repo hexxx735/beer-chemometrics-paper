@@ -31,6 +31,7 @@ Schemes compared at nominal 90% (alpha=0.10) and 80% (alpha=0.20) coverage:
 """
 
 import os
+import sys
 import json
 import warnings
 import numpy as np
@@ -42,6 +43,9 @@ from sklearn.preprocessing import StandardScaler, FunctionTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import Ridge, LogisticRegression
 from sklearn.ensemble import ExtraTreesRegressor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from leakfree_protocol import conformal_quantile
 
 warnings.filterwarnings("ignore")
 
@@ -127,6 +131,7 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
             "5. Combined: Group-Exchangeable + Mahalanobis-Scaled",
         ]
         cov_all = {s: [] for s in schemes}
+        jcov_all = {s: [] for s in schemes}
         wid_all = {s: [] for s in schemes}
         grp_cov_map = {s: {} for s in schemes}
 
@@ -179,47 +184,59 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
             w_tr = np.power(w_tr_raw, 0.5)
             w_te = np.power(w_te_raw, 0.5)
 
-            n_cal = len(tr)
-            q_lvl = min(1.0, np.ceil((n_cal + 1) * target_cov) / n_cal)
+            y_sd_tr = np.maximum(Ytr.std(axis=0), 1e-8)
 
-            # --- Scheme 1: Standard Unweighted i.i.d. Conformal ---
-            qh1 = np.quantile(res_iid, q_lvl, axis=0)  # (q,)
-            c1 = (abs_err_te <= qh1[None, :]).mean()
+            # --- Scheme 1: Standard Unweighted i.i.d. Conformal (inner-OOF calibration) ---
+            qh1 = conformal_quantile(res_iid, alpha, axis=0)
+            c1 = float((abs_err_te <= qh1[None, :]).mean())
             w1 = float(np.mean(2.0 * qh1))
+            qj1 = conformal_quantile((res_iid / y_sd_tr[None, :]).max(axis=1), alpha) * y_sd_tr
+            jc1 = float(np.all(abs_err_te <= qj1[None, :], axis=1).mean())
 
             # --- Scheme 2: Mahalanobis-Studentized (Locally Scaled) Conformal ---
             norm_res_iid = res_iid / s_tr[:, None]
-            qh2 = np.quantile(norm_res_iid, q_lvl, axis=0)  # (q,)
+            qh2 = conformal_quantile(norm_res_iid, alpha, axis=0)
             rad2 = s_te[:, None] * qh2[None, :]
-            c2 = (abs_err_te <= rad2).mean()
+            c2 = float((abs_err_te <= rad2).mean())
             w2 = float(np.mean(2.0 * rad2))
+            qj2 = conformal_quantile((norm_res_iid / y_sd_tr[None, :]).max(axis=1), alpha)
+            jc2 = float(np.all(abs_err_te <= (s_te[:, None] * qj2 * y_sd_tr[None, :]), axis=1).mean())
 
             # --- Scheme 3: Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019) ---
-            # For each test point i and target j, compute weighted quantile using calibration weights w_tr + test weight w_te[i]
             rad3 = np.zeros((len(te), q))
             sum_w_tr = np.sum(w_tr)
+            s_max_iid = (res_iid / y_sd_tr[None, :]).max(axis=1)
+            jcov3_hits = []
             for i_te in range(len(te)):
                 denom = sum_w_tr + w_te[i_te]
                 probs = w_tr / denom
                 for j in range(q):
                     rad3[i_te, j] = weighted_quantile(res_iid[:, j], probs, target_cov)
-            c3 = (abs_err_te <= rad3).mean()
+                qj3_i = weighted_quantile(s_max_iid, probs, target_cov) * y_sd_tr
+                jcov3_hits.append(bool(np.all(abs_err_te[i_te] <= qj3_i)))
+            c3 = float((abs_err_te <= rad3).mean())
             w3 = float(np.mean(2.0 * rad3))
+            jc3 = float(np.mean(jcov3_hits))
 
             # --- Scheme 4: Group-Exchangeable Conformal (GroupKFold shift calibration) ---
-            qh4 = np.quantile(res_grp, q_lvl, axis=0)
-            c4 = (abs_err_te <= qh4[None, :]).mean()
+            qh4 = conformal_quantile(res_grp, alpha, axis=0)
+            c4 = float((abs_err_te <= qh4[None, :]).mean())
             w4 = float(np.mean(2.0 * qh4))
+            qj4 = conformal_quantile((res_grp / y_sd_tr[None, :]).max(axis=1), alpha) * y_sd_tr
+            jc4 = float(np.all(abs_err_te <= qj4[None, :], axis=1).mean())
 
             # --- Scheme 5: Combined Group-Exchangeable + Mahalanobis-Scaled ---
             norm_res_grp = res_grp / s_tr[:, None]
-            qh5 = np.quantile(norm_res_grp, q_lvl, axis=0)
+            qh5 = conformal_quantile(norm_res_grp, alpha, axis=0)
             rad5 = s_te[:, None] * qh5[None, :]
-            c5 = (abs_err_te <= rad5).mean()
+            c5 = float((abs_err_te <= rad5).mean())
             w5 = float(np.mean(2.0 * rad5))
+            qj5 = conformal_quantile((norm_res_grp / y_sd_tr[None, :]).max(axis=1), alpha)
+            jc5 = float(np.all(abs_err_te <= (s_te[:, None] * qj5 * y_sd_tr[None, :]), axis=1).mean())
 
-            for sname, cval, wval in zip(schemes, [c1, c2, c3, c4, c5], [w1, w2, w3, w4, w5]):
+            for sname, cval, jcval, wval in zip(schemes, [c1, c2, c3, c4, c5], [jc1, jc2, jc3, jc4, jc5], [w1, w2, w3, w4, w5]):
                 cov_all[sname].append((cval, len(te)))
+                jcov_all[sname].append((jcval, len(te)))
                 wid_all[sname].append((wval, len(te)))
                 grp_cov_map[sname][str(g_name)] = float(cval)
 
@@ -241,6 +258,7 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
             # Sample-weighted overall coverage AND macro-group coverage AND worst-25% group coverage!
             tot_n = sum(cnt for _, cnt in cov_all[sname])
             sample_cov = sum(c * cnt for c, cnt in cov_all[sname]) / tot_n
+            sample_jcov = sum(c * cnt for c, cnt in jcov_all[sname]) / tot_n
             sample_wid = sum(w * cnt for w, cnt in wid_all[sname]) / tot_n
             g_vals = list(grp_cov_map[sname].values())
             worst_q = float(np.mean(np.sort(g_vals)[: max(1, len(g_vals) // 4)]))
@@ -249,6 +267,7 @@ def run_group_shift_conformal(ds_name, X, Y, groups):
                 "nominal": f"{int(target_cov*100)}%",
                 "scheme": sname,
                 "sample_cov": float(sample_cov),
+                "joint_cov": float(sample_jcov),
                 "macro_group_cov": float(np.mean(g_vals)),
                 "worst25pct_group_cov": worst_q,
                 "mean_width": float(sample_wid),

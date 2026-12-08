@@ -8,7 +8,7 @@
       "module_FDR@3": 0.8000000000000002
     },
     {
-      "method": "2. Plain Ridge (Paper Baseline)",
+      "method": "2. Plain Ridge (Baseline)",
       "node_TPR@5": 0.52,
       "node_Prec@3": 0.5888888888888889,
       "module_Prec@3": 0.6333333333333333,
@@ -39,6 +39,7 @@
   "real_beer": {
     "n_nodes": 225,
     "n_modules": 171,
+    "protocol_note": "Raw vs group-adjusted stability both use identical penalties (lam0=250, lamX=40) on the same 40 complementary half-sample pairs.",
     "plain_node_stability": {
       "mean_top3_pi": 0.5221666666666666,
       "slots_ge_0.6": 45,
@@ -53,15 +54,22 @@
       "slots_ge_0.8": 30,
       "targets_with_ge1_stable0.6": 29
     },
+    "raw_matched_module_stability": {
+      "mean_top3_pi": 0.4787500000000001,
+      "slots_ge_0.6": 42,
+      "slots_ge_0.7": 31,
+      "slots_ge_0.8": 23,
+      "targets_with_ge1_stable0.6": 26
+    },
     "deconf_graph_node_stability": {
-      "mean_top3_pi": 0.3521666666666666,
+      "mean_top3_pi": 0.35208333333333336,
       "slots_ge_0.6": 12,
       "slots_ge_0.7": 9,
       "slots_ge_0.8": 6,
       "targets_with_ge1_stable0.6": 11
     },
     "deconf_graph_module_stability": {
-      "mean_top3_pi": 0.3671666666666667,
+      "mean_top3_pi": 0.36675,
       "slots_ge_0.6": 14,
       "slots_ge_0.7": 9,
       "slots_ge_0.8": 7,
@@ -74,9 +82,8 @@
       "deconfGraph_vs_ET_module": 0.34
     },
     "driver_taxonomy_counts": {
-      "Style-Confounded Marker": 41,
-      "Style-Invariant Direct Driver": 13,
-      "Within-Style Masked Driver": 1
+      "Raw-Only Group-Attenuated Marker": 28,
+      "Group-Adjusted Stable Association": 14
     }
   }
 }

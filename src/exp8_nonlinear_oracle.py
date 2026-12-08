@@ -21,12 +21,16 @@ DREAM Olfaction (206-dim, 6 chemical classes), and UCI Wine Quality (11-dim, Red
 """
 
 import os
+import sys
 import json
 import warnings
 import numpy as np
 import pandas as pd
 import networkx as nx
 from scipy.stats import spearmanr
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from leakfree_protocol import spearman_matrix
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, PowerTransformer, FunctionTransformer
 from sklearn.pipeline import Pipeline
@@ -82,18 +86,17 @@ def load_three_benchmarks():
     # 1. Belgian Beer
     raw_dir = os.path.join(PROJECT_DIR, "data", "raw")
     df1 = pd.read_csv(os.path.join(raw_dir, "1.csv"))
-    df2 = pd.read_csv(os.path.join(raw_dir, "2.csv"), index_col=0)
     meta = {"beer", "beer_id", "tasting_category_fine"}
     all_num = [c for c in df1.columns if c not in meta]
     feat_beer = [c for c in all_num if c not in DROP_BEER]
+    X_beer_raw = df1[feat_beer].values.astype(float)
     X_beer = Pipeline([
         ("imp", SimpleImputer(strategy="median")),
         ("asinh", FunctionTransformer(np.arcsinh, validate=False)),
         ("sc", StandardScaler()),
-    ]).fit_transform(df1[feat_beer].values.astype(float))
+    ]).fit_transform(X_beer_raw)
     g_beer = df1["tasting_category_fine"].values
-    idx_map = [all_num.index(c) for c in feat_beer]
-    L_beer, comps_beer, n2m_beer = build_modules_and_laplacian(df2.values[np.ix_(idx_map, idx_map)])
+    L_beer, comps_beer, n2m_beer = build_modules_and_laplacian(spearman_matrix(X_beer_raw))
 
     # 2. DREAM Olfaction
     dream_dir = os.path.join(PROJECT_DIR, "data", "external", "dream_olfaction")

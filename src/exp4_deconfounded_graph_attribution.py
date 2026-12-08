@@ -16,7 +16,7 @@ Includes TWO parts:
 - Part A (Semi-Synthetic Oracle Simulation on REAL beer covariance & REAL 22 styles, 30 trials):
   Evaluates exact Ground-Truth Recall@5, Precision@5, Module-Recall@3, and FDR under controlled
   collinearity + style confounding across:
-  (1) Marginal Spearman, (2) Plain Ridge (Paper Baseline), (3) RF Importance,
+  (1) Marginal Spearman, (2) Plain Ridge (Baseline), (3) ET Importance,
   (4) Style-Deconfounded Ridge, (5) Proposed Deconfounded Graph-Grouped Stability Attribution.
 - Part B (Real 250-Beer Chemical-Sensory Analysis across all 50 sensory targets):
   Quantifies module-level vs node-level complementary half-sample stability, disentangles
@@ -25,12 +25,16 @@ Includes TWO parts:
 """
 
 import os
+import sys
 import json
 import warnings
 import numpy as np
 import pandas as pd
 import networkx as nx
 from scipy.stats import spearmanr
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from leakfree_protocol import spearman_matrix
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, FunctionTransformer
 from sklearn.pipeline import Pipeline
@@ -51,7 +55,6 @@ DROP_COLS = [
 
 def load_data():
     df1 = pd.read_csv(os.path.join(DATA_DIR, "1.csv"))
-    df2 = pd.read_csv(os.path.join(DATA_DIR, "2.csv"), index_col=0)
     df4 = pd.read_csv(os.path.join(DATA_DIR, "4.csv"))
     st = pd.read_excel(os.path.join(DATA_DIR, "8.xlsx"), sheet_name="Sensory thresholds")
 
@@ -60,14 +63,12 @@ def load_data():
     feat_225 = [c for c in all_num if c not in DROP_COLS]
     sens_50 = [c for c in df4.columns if c not in meta]
 
-    # Preprocess once for clean matrix structure (inside CV/resampling we fit per split!)
     X_raw = df1[feat_225].values.astype(float)
     Y = df4[sens_50].values.astype(float)
     styles = df1["tasting_category_fine"].values
 
-    # Build co-expression graph G_X and modules from 2.csv
-    idx_map = [all_num.index(c) for c in feat_225]
-    R_x = df2.values[np.ix_(idx_map, idx_map)].copy()
+    # Compute unsupervised feature-only Spearman graph directly from aligned X_raw columns (no 2.csv)
+    R_x = spearman_matrix(X_raw)
     np.fill_diagonal(R_x, 0.0)
 
     # Normalized Laplacian at |rho| >= 0.5 for Graph-Laplacian regression
@@ -150,7 +151,7 @@ def run_part_a_semisynthetic(X_scaled, styles, L_x, comps, node_to_mod, n_trials
 
     methods = [
         "1. Marginal Spearman",
-        "2. Plain Ridge (Paper Baseline)",
+        "2. Plain Ridge (Baseline)",
         "3. ExtraTrees Importance",
         "4. Deconfounded Ridge (DML only)",
         "5. Proposed: Deconfounded Graph-Grouped Stability",
@@ -206,7 +207,7 @@ def run_part_a_semisynthetic(X_scaled, styles, L_x, comps, node_to_mod, n_trials
         for k, v in zip(["node_tpr5", "mod_tpr3", "mod_fdr3", "node_top3_hit"], score_ranking(sp_scores)):
             records[methods[0]][k].append(v)
 
-        # 2. Plain Ridge (Paper Baseline, alpha=1000)
+        # 2. Plain Ridge (Baseline, alpha=1000)
         w_r = np.abs(Ridge(alpha=1000.0).fit(X_scaled, y_sim).coef_)
         for k, v in zip(["node_tpr5", "mod_tpr3", "mod_fdr3", "node_top3_hit"], score_ranking(w_r)):
             records[methods[1]][k].append(v)
@@ -280,10 +281,11 @@ def run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, nod
         halves.append(perm[: n // 2])
         halves.append(perm[n // 2 :])
 
-    # 1. Plain Ridge (Paper baseline) half-sample stability (node-level vs module-level)
+    # 1. Plain Ridge (lam0=1000) & Penalty-Matched Raw Graph Ridge (lam0=250, lamX=40)
     plain_node_cnt = np.zeros((q, p))
     plain_mod_cnt = np.zeros((q, n_mods))
-    # 2. Deconfounded Graph-Laplacian half-sample stability (node-level vs module-level)
+    raw_matched_mod_cnt = np.zeros((q, n_mods))
+    # 2. Group-Adjusted Graph-Laplacian half-sample stability (lam0=250, lamX=40)
     prop_node_cnt = np.zeros((q, p))
     prop_mod_cnt = np.zeros((q, n_mods))
 
@@ -291,28 +293,34 @@ def run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, nod
         Xh = X_scaled[idx_h]
         Yh = Y[idx_h]
         sh = styles[idx_h]
-        # Plain Ridge for all 50 targets in one linear solve!
+        Yc_h = Yh - Yh.mean(axis=0)
+        # Plain Ridge (lam0=1000)
         A_plain = Xh.T @ Xh + 1000.0 * np.eye(p)
-        W_plain = np.abs(np.linalg.solve(A_plain, Xh.T @ (Yh - Yh.mean(axis=0))))  # (p, q)
+        W_plain = np.abs(np.linalg.solve(A_plain, Xh.T @ Yc_h))  # (p, q)
 
-        # Deconfounded + mild Graph-Laplacian for all 50 targets in one linear solve!
+        # Penalty-matched Raw Graph Ridge (lam0=250, lamX=40, NO group adjustment -> isolates pure group adjustment!)
+        A_raw_m = Xh.T @ Xh + 250.0 * np.eye(p) + 40.0 * L_x
+        W_raw_m = np.abs(np.linalg.solve(A_raw_m, Xh.T @ Yc_h))
+
+        # Group-Adjusted + mild Graph-Laplacian (identical penalty: lam0=250, lamX=40!)
         Xho, Yho = style_orthogonalize(Xh, Yh, sh)
         A_prop = Xho.T @ Xho + 250.0 * np.eye(p) + 40.0 * L_x
         W_prop = np.abs(np.linalg.solve(A_prop, Xho.T @ Yho))  # (p, q)
 
         for j in range(q):
-            # Node-level Top-3
             plain_node_cnt[j, np.argsort(W_plain[:, j])[::-1][:3]] += 1
             prop_node_cnt[j, np.argsort(W_prop[:, j])[::-1][:3]] += 1
-            # Size-normalized Module-level Top-3 (max absolute weight per cluster avoids cluster-size bias!)
             mp = np.array([np.max(W_plain[comp, j]) for comp in comps])
+            mrm = np.array([np.max(W_raw_m[comp, j]) for comp in comps])
             mg = np.array([np.max(W_prop[comp, j]) for comp in comps])
             plain_mod_cnt[j, np.argsort(mp)[::-1][:3]] += 1
+            raw_matched_mod_cnt[j, np.argsort(mrm)[::-1][:3]] += 1
             prop_mod_cnt[j, np.argsort(mg)[::-1][:3]] += 1
 
     n_runs = len(halves)
     plain_node_pi = plain_node_cnt / n_runs
     plain_mod_pi = plain_mod_cnt / n_runs
+    raw_matched_mod_pi = raw_matched_mod_cnt / n_runs
     prop_node_pi = prop_node_cnt / n_runs
     prop_mod_pi = prop_mod_cnt / n_runs
 
@@ -359,25 +367,23 @@ def run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, nod
         for j in range(q)
     ])
 
-    # Identify top Style-Invariant Direct Drivers (high stability BOTH overall & deconfounded)
-    # vs Style-Confounded Markers (high overall stability, collapses after style deconfounding!)
+    # Compare penalty-matched raw graph Ridge (lam0=250, lamX=40) vs group-adjusted graph Ridge (lam0=250, lamX=40)
+    # Holding regularization strictly identical isolates the pure effect of empirical-Bayes group adjustment!
     driver_rows = []
     for j, sname in enumerate(sens_50):
-        # Top-3 modules overall vs deconfounded
-        top_m_plain = np.argsort(plain_mod_pi[j])[::-1][:3]
+        top_m_raw = np.argsort(raw_matched_mod_pi[j])[::-1][:3]
         top_m_prop = np.argsort(prop_mod_pi[j])[::-1][:3]
-        for mid in set(top_m_plain.tolist()) | set(top_m_prop.tolist()):
-            p_raw = float(plain_mod_pi[j, mid])
+        for mid in set(top_m_raw.tolist()) | set(top_m_prop.tolist()):
+            p_raw = float(raw_matched_mod_pi[j, mid])
+            p_plain = float(plain_mod_pi[j, mid])
             p_dec = float(prop_mod_pi[j, mid])
             if p_raw >= 0.60 or p_dec >= 0.60:
-                rep_nodes = [feat_225[idx] for idx in comps[mid]]
-                # Pick highest full-weight member as module representative
                 best_idx = comps[mid][int(np.argmax(W_prop_full[comps[mid], j]))]
                 rep_name = feat_225[best_idx]
                 cat = (
-                    "Style-Invariant Direct Driver" if (p_raw >= 0.60 and p_dec >= 0.60)
-                    else ("Within-Style Masked Driver" if p_dec >= 0.60 and p_raw < 0.60
-                          else "Style-Confounded Marker")
+                    "Group-Adjusted Stable Association" if (p_raw >= 0.60 and p_dec >= 0.60)
+                    else ("Adjusted-Only Stable Association" if p_dec >= 0.60 and p_raw < 0.60
+                          else "Raw-Only Group-Attenuated Marker")
                 )
                 driver_rows.append({
                     "sensory": sname,
@@ -386,6 +392,7 @@ def run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, nod
                     "rep_compound": rep_name,
                     "short_name": str(short_map.get(rep_name, rep_name)),
                     "origin": str(origin_map.get(rep_name, "Unknown")),
+                    "pi_plain_ridge_mod": p_plain,
                     "pi_raw_mod": p_raw,
                     "pi_deconf_mod": p_dec,
                     "pi_shift": p_dec - p_raw,
@@ -396,8 +403,10 @@ def run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, nod
     summary = {
         "n_nodes": p,
         "n_modules": n_mods,
+        "protocol_note": "Raw vs group-adjusted stability both use identical penalties (lam0=250, lamX=40) on the same 40 complementary half-sample pairs.",
         "plain_node_stability": top3_pi_stats(plain_node_pi),
         "plain_module_stability": top3_pi_stats(plain_mod_pi),
+        "raw_matched_module_stability": top3_pi_stats(raw_matched_mod_pi),
         "deconf_graph_node_stability": top3_pi_stats(prop_node_pi),
         "deconf_graph_module_stability": top3_pi_stats(prop_mod_pi),
         "cross_method_jaccard": {
@@ -419,14 +428,14 @@ def main():
     sim_df = run_part_a_semisynthetic(X_scaled, styles, L_x, comps, node_to_mod, n_trials=30)
     print(sim_df.to_string(index=False))
 
-    print("\n=== Experiment 4B: Real 250-Beer Deconfounded Graph-Grouped Attribution (50 targets) ===")
+    print("\n=== Experiment 4B: Real 250-Beer Group-Adjusted Graph-Grouped Attribution (50 targets, Penalty-Matched) ===")
     real_sum, drv_df = run_part_b_real_beer(X_scaled, Y, styles, feat_225, sens_50, L_x, comps, node_to_mod, origin_map, short_map)
     print(json.dumps(real_sum, indent=2))
-    print("\nTop 15 Style-Invariant Direct Drivers (survive style deconfounding at pi >= 0.60):")
-    inv_df = drv_df[drv_df["category"] == "Style-Invariant Direct Driver"].head(15)
+    print("\nTop 15 Group-Adjusted Stable Associations (pi >= 0.60 in both penalty-matched raw and adjusted fits):")
+    inv_df = drv_df[drv_df["category"] == "Group-Adjusted Stable Association"].head(15)
     print(inv_df[["sensory", "rep_compound", "origin", "module_size", "pi_raw_mod", "pi_deconf_mod"]].to_string(index=False))
-    print("\nTop 10 Style-Confounded Markers (high raw pi >= 0.60, collapse after style deconfounding):")
-    conf_df = drv_df[drv_df["category"] == "Style-Confounded Marker"].sort_values("pi_shift").head(10)
+    print("\nTop 10 Raw-Only Group-Attenuated Markers (high raw pi >= 0.60, collapse after group adjustment):")
+    conf_df = drv_df[drv_df["category"] == "Raw-Only Group-Attenuated Marker"].sort_values("pi_shift").head(10)
     print(conf_df[["sensory", "rep_compound", "origin", "module_size", "pi_raw_mod", "pi_deconf_mod", "pi_shift"]].to_string(index=False))
 
     sim_df.to_csv(os.path.join(RES_DIR, "exp4_semisynthetic_oracle.csv"), index=False)
