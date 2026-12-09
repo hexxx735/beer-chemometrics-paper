@@ -47,13 +47,22 @@ def main():
         ("4. Deconfounded DML + ExtraTrees (nonlinear)", "Group-adj. ET", "#0f766e"),
         ("5. Deconfounded DML + Size-Norm Module (hybrid)", "Group-adj. Mod.", "#1d4ed8"),
     ]
-    x1 = np.arange(3); w1 = 0.19
+    x1 = np.arange(3); w1 = 0.195
     for idx_m, (mfull, mshort, col) in enumerate(m_order):
         vals = [df8.loc[(df8["dataset"] == ds) & (df8["method"] == mfull), "module_FDR@3"].values[0] * 100 for ds in ds_order]
-        ax1.bar(x1 + (idx_m - 1.5) * w1, vals, width=w1, color=col, edgecolor="none", label=mshort)
+        ax1.bar(x1 + (idx_m - 1.5) * w1, vals, width=w1 * 0.92, color=col, edgecolor="none", label=mshort)
         for i, v in enumerate(vals):
-            ax1.text(i + (idx_m - 1.5) * w1, v + (1.4 if idx_m != 3 else 3.4), f"{v:.1f}%", ha="center", fontsize=7.0, fontweight="bold" if idx_m >= 2 else "normal")
+            y_off = 1.4
+            x_nudge = 0.0
+            if idx_m == 2:
+                y_off = 1.4
+                x_nudge = -0.02
+            elif idx_m == 3:
+                y_off = 4.6 if v < 15.0 else 1.6
+                x_nudge = 0.03
+            ax1.text(i + (idx_m - 1.5) * w1 + x_nudge, v + y_off, f"{v:.1f}%", ha="center", fontsize=6.6, fontweight="bold" if idx_m >= 2 else "normal")
     ax1.set_xticks(x1); ax1.set_xticklabels(ds_short, fontsize=8.8)
+    ax1.set_xlim(-0.55, 2.55)
     ax1.set_ylim(0, 75); ax1.set_ylabel("Nonlinear Oracle FDR@3 (% ↓)")
     ax1.set_title("a   Nonlinear + synergy oracle (30 trials)", loc="left", fontweight="bold")
     ax1.legend(frameon=False, fontsize=7.8, loc="upper right")
@@ -96,6 +105,7 @@ def main():
             ax3.text(i + (idx_s - 2) * w3, v + 0.7, f"{v:.1f}", ha="center", fontsize=7.0, fontweight="bold" if idx_s >= 3 else "normal")
     ax3.axhline(90.0, color="#0f172a", ls="--", lw=1.2, label="Nominal 90%")
     ax3.set_xticks(x3); ax3.set_xticklabels(["Beer LOGO\n(22 unseen styles)", "DREAM LOCO\n(6 unseen classes)"], fontsize=8.8)
+    ax3.set_xlim(-0.56, 1.56)
     ax3.set_ylim(75, 104); ax3.set_ylabel("Empirical per-target marginal coverage (%)")
     ax3.set_title("c   Unseen-group shift coverage (90% nominal)", loc="left", fontweight="bold")
     ax3.legend(frameon=False, fontsize=7.2, loc="upper center", ncol=3)

@@ -25,7 +25,7 @@ SCRIPTS = [
     ("Exp 4", "src/exp4_deconfounded_graph_attribution.py", "Beer linear oracle (30x) & penalty-matched stability attribution"),
     ("Exp 5", "src/exp5_sparse_conformal_counterfactual.py", "Beer LOSO SMCE ablations & independent evaluator (44 requests)"),
     ("Exp 6", "src/exp6_ext_wine_quality.py", "UCI Wine Quality unified 3-module benchmark (n=6,497)"),
-    ("Exp 7", "src/exp7_ext_dream_olfaction.py", "DREAM Olfaction unified 4-part benchmark (n=338, p=206)"),
+    ("Exp 7", "src/exp7_ext_dream_olfaction.py", "DREAM Olfaction fold-local 4-part benchmark (n=338, p_tr~202)"),
     ("Exp 8", "src/exp8_nonlinear_oracle.py", "Nonlinear + synergy oracle across 3 benchmarks (90 trials)"),
     ("Exp 9", "src/exp9_nested_cv_stacking.py", "Unified nested inner-CV stacking summary across 3 benchmarks"),
     ("Exp 10", "src/exp10_logo_weighted_conformal.py", "LOGO / LOCO marginal & joint conformal UQ (5 schemes)"),

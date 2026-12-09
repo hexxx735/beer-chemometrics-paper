@@ -8,8 +8,8 @@ Directly addresses Reviewer #1's critique:
 
 True Nonlinear Data-Generating Process (30 Monte Carlo trials per benchmark on REAL
 standardized chemical covariance matrices & REAL group confounders):
-  y_i = sum_{j in S*} beta_j * tanh(1.2 * x_{i,j}) + gamma_int * (x_{i,j1} * x_{i,j2})
-        + alpha_conf * g(group_i) + eps_i
+  y_i = sum_{j in S*} beta_j * tanh(1.2 * x_{i,j}) + 0.45 * tanh(x_{i,j1} * x_{i,j2})
+        + 1.15 * g(group_i) + eps_i
 
 Evaluates 5 attribution methods across Belgian Beer (225-dim, 22 styles),
 DREAM Olfaction (206-dim, 6 chemical classes), and UCI Wine Quality (11-dim, Red/White):

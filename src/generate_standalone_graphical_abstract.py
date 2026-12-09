@@ -42,8 +42,8 @@ def main():
 
     bg.text(0.50, 0.945, "Structure-Constrained Multi-Output Learning, Group-Adjusted Attribution & Defect-Constrained Sparse Editing",
             ha="center", va="center", fontsize=11.6, fontweight="bold", color="#0f172a")
-    bg.text(0.50, 0.892, "Leak-Free Evaluation on Belgian Beer (n=250, p=225)  •  DREAM Olfaction (n=338, p=206)  •  UCI Wine Quality (n=6,497, p=11)",
-            ha="center", va="center", fontsize=9.1, color="#475569")
+    bg.text(0.50, 0.892, "Leak-Free Evaluation on Belgian Beer (n=250, p=225)  •  DREAM Olfaction (n=338, fold-local p≈202)  •  UCI Wine Quality (n=6,497, p=11)",
+            ha="center", va="center", fontsize=9.0, color="#475569")
 
     cards = [
         (0.025, 0.06, 0.295, 0.78, "#eff6ff", "#1d4ed8", "1. Ordinal & Split-Conformal UQ", "Inner-OOF tail recall | ~90% marg. & joint cov."),
@@ -66,7 +66,7 @@ def main():
     v1 = [b_ord.loc["quantile_calibrated", "recall_g5_or_6"] * 100, d_ord.loc["quantile_calibrated", "recall_g5_or_6"] * 100, w_ord.loc["quantile_calibrated", "recall_low_3_4"] * 100]
     ax1.bar(x1 - 0.18, v0, width=0.34, color="#94a3b8", label="Naive")
     ax1.bar(x1 + 0.18, v1, width=0.34, color="#1d4ed8", label="Inner-OOF Cal.")
-    for i, v in enumerate(v1): ax1.text(i + 0.18, v + 1.5, f"{v:.0f}%", ha="center", fontsize=8.4, fontweight="bold", color="#1d4ed8")
+    for i, v in enumerate(v1): ax1.text(i + 0.18, v + 1.5, f"{v:.1f}%", ha="center", fontsize=8.0, fontweight="bold", color="#1d4ed8")
     ax1.set_xticks(x1); ax1.set_xticklabels(["Beer\nG5–6", "DREAM\nG5–6", "Wine\nG3–4"], fontsize=8.4)
     ax1.set_ylim(0, 44); ax1.set_ylabel("Rare Recall (%)", fontsize=8.4)
     ax1.spines["top"].set_visible(False); ax1.spines["right"].set_visible(False); ax1.legend(frameon=False, fontsize=7.8, loc="upper right")
@@ -87,15 +87,15 @@ def main():
     ax3 = fig.add_axes([0.722, 0.21, 0.235, 0.49]); ax3.set_facecolor("none")
     x3 = np.arange(4)
     j_vals = [
-        get(b_cf, "method", "Sparse Prototype (k=40)", "joint_indep_top1_safe"),
-        get(b_cf, "method", "SMCE No Guard (k=40)", "joint_indep_top1_safe"),
-        get(b_cf, "method", "SMCE Uniform Guard (k=40)", "joint_indep_top1_safe"),
-        get(b_cf, "method", "Proposed SMCE Alg. 1 (k=40)", "joint_indep_top1_safe"),
+        get(b_cf, "method", "Sparse Prototype (k=40)", "deliv_joint_indep_top1_safe"),
+        get(b_cf, "method", "SMCE No Guard (k=40)", "deliv_joint_indep_top1_safe"),
+        get(b_cf, "method", "SMCE Uniform Guard (k=40)", "deliv_joint_indep_top1_safe"),
+        get(b_cf, "method", "Proposed SMCE Alg. 1 (k=40)", "deliv_joint_indep_top1_safe"),
     ]
-    ax3.bar(x3, j_vals, width=0.58, color=["#94a3b8", "#f59e0b", "#0f766e", "#b91c1c"])
-    for i, v in enumerate(j_vals): ax3.text(i, v + 2.5, f"{v:.0f}%", ha="center", fontsize=8.3, fontweight="bold" if i == 3 else "normal", color="#b91c1c" if i == 3 else "#334155")
+    ax3.bar(x3, j_vals, width=0.56, color=["#94a3b8", "#f59e0b", "#0f766e", "#b91c1c"])
+    for i, v in enumerate(j_vals): ax3.text(i, v + 2.5, f"{v:.1f}%", ha="center", fontsize=7.9, fontweight="bold" if i == 3 else "normal", color="#b91c1c" if i == 3 else "#334155")
     ax3.set_xticks(x3); ax3.set_xticklabels(["Proto", "No\nGuard", "Unif.", "SMCE\nAlg. 1"], fontsize=8.1)
-    ax3.set_ylim(0, 108); ax3.set_ylabel("Indep. Joint Top-1 (%)", fontsize=8.2)
+    ax3.set_ylim(0, 108); ax3.set_ylabel("Deliv. Joint Top-1 (%)", fontsize=8.2)
     ax3.spines["top"].set_visible(False); ax3.spines["right"].set_visible(False)
 
     fig.savefig(OUT_PNG, dpi=300); fig.savefig(OUT_PDF); plt.close(fig)
