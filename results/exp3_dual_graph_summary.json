@@ -35,6 +35,39 @@
       "split_conf90_width_joint": 5.401004014625904
     },
     {
+      "model": "Matched Ridge (lam0=250)",
+      "macro_mae": 0.36244035738055486,
+      "macro_mae_std": 0.00223816278656675,
+      "macro_rmse": 0.5020610691423285,
+      "macro_spearman": 0.38301844674149865,
+      "split_conf90_cov_marginal": 0.8993759999999998,
+      "split_conf90_width_marginal": 1.6102054862830482,
+      "split_conf90_cov_joint": 0.9144,
+      "split_conf90_width_joint": 5.372507274207532
+    },
+    {
+      "model": "Matched Feature Graph (lam0=250)",
+      "macro_mae": 0.35977891944545615,
+      "macro_mae_std": 0.0010637969787071983,
+      "macro_rmse": 0.4982499106802901,
+      "macro_spearman": 0.38521536442604315,
+      "split_conf90_cov_marginal": 0.900864,
+      "split_conf90_width_marginal": 1.5915942259872111,
+      "split_conf90_cov_joint": 0.9128000000000001,
+      "split_conf90_width_joint": 5.3735652576632535
+    },
+    {
+      "model": "Matched Target Graph (lam0=250)",
+      "macro_mae": 0.36017322210223524,
+      "macro_mae_std": 0.002043383475781533,
+      "macro_rmse": 0.4994056621219742,
+      "macro_spearman": 0.387672937451765,
+      "split_conf90_cov_marginal": 0.8995679999999999,
+      "split_conf90_width_marginal": 1.6008025557073833,
+      "split_conf90_cov_joint": 0.9112,
+      "split_conf90_width_joint": 5.356662647937794
+    },
+    {
       "model": "Ablation: Feature Graph G_X only",
       "macro_mae": 0.3589838618043248,
       "macro_mae_std": 0.0010111143714258426,
@@ -48,24 +81,24 @@
     {
       "model": "Ablation: Target Graph G_Y only",
       "macro_mae": 0.35715065994045925,
-      "macro_mae_std": 0.001200884129852455,
+      "macro_mae_std": 0.001200884129852497,
       "macro_rmse": 0.4963953355940385,
       "macro_spearman": 0.3916600421916997,
       "split_conf90_cov_marginal": 0.8994239999999999,
-      "split_conf90_width_marginal": 1.5749147287710203,
+      "split_conf90_width_marginal": 1.57491472877102,
       "split_conf90_cov_joint": 0.9063999999999999,
-      "split_conf90_width_joint": 5.400199488510023
+      "split_conf90_width_joint": 5.4001994885100215
     },
     {
       "model": "Dual-Graph Linear (G_X + G_Y)",
-      "macro_mae": 0.35880326182585753,
-      "macro_mae_std": 0.0009837768375078834,
+      "macro_mae": 0.3588032618258575,
+      "macro_mae_std": 0.0009837768375078578,
       "macro_rmse": 0.49713600625078014,
       "macro_spearman": 0.38811168164428655,
       "split_conf90_cov_marginal": 0.900608,
-      "split_conf90_width_marginal": 1.585032920618528,
+      "split_conf90_width_marginal": 1.5850329206185294,
       "split_conf90_cov_joint": 0.9112,
-      "split_conf90_width_joint": 5.362699681592475
+      "split_conf90_width_joint": 5.362699681592473
     },
     {
       "model": "PLS-R (12 comps)",
@@ -81,11 +114,11 @@
     {
       "model": "Random Forest (150)",
       "macro_mae": 0.3440826495866868,
-      "macro_mae_std": 0.0008089074034812546,
+      "macro_mae_std": 0.0008089074034812616,
       "macro_rmse": 0.4810069487681489,
       "macro_spearman": 0.40214199565165193,
       "split_conf90_cov_marginal": 0.897904,
-      "split_conf90_width_marginal": 1.5124955067636063,
+      "split_conf90_width_marginal": 1.5124955067636066,
       "split_conf90_cov_joint": 0.9112,
       "split_conf90_width_joint": 5.2411060473281195
     },
@@ -103,18 +136,18 @@
     {
       "model": "Fixed Hybrid: 0.4 DG + 0.6 ET",
       "macro_mae": 0.34242621345982904,
-      "macro_mae_std": 0.0004699930912146294,
-      "macro_rmse": 0.47844218586753817,
+      "macro_mae_std": 0.00046999309121468173,
+      "macro_rmse": 0.4784421858675382,
       "macro_spearman": 0.4298665125554312,
       "split_conf90_cov_marginal": 0.898624,
       "split_conf90_width_marginal": 1.4982140395962023,
       "split_conf90_cov_joint": 0.9079999999999999,
-      "split_conf90_width_joint": 5.29782164943191
+      "split_conf90_width_joint": 5.297821649431909
     },
     {
       "model": "Fixed Blend: 0.35 DG + 0.45 ET + 0.20 RF",
-      "macro_mae": 0.34155859708114883,
-      "macro_mae_std": 0.00044991970583170814,
+      "macro_mae": 0.3415585970811487,
+      "macro_mae_std": 0.00044991970583172793,
       "macro_rmse": 0.47730946878796204,
       "macro_spearman": 0.4317389248128257,
       "split_conf90_cov_marginal": 0.899008,
@@ -125,13 +158,24 @@
     {
       "model": "Nested Adaptive Stacking (DG, ET, RF)",
       "macro_mae": 0.3410569773714375,
-      "macro_mae_std": 0.0005566957409005376,
-      "macro_rmse": 0.47707966428709947,
+      "macro_mae_std": 0.00055669574090053,
+      "macro_rmse": 0.4770796642870995,
       "macro_spearman": 0.4290012929049663,
       "split_conf90_cov_marginal": 0.899456,
       "split_conf90_width_marginal": 1.4925333380071928,
       "split_conf90_cov_joint": 0.9104000000000001,
       "split_conf90_width_joint": 5.272237851256011
+    },
+    {
+      "model": "Nested Tree-Only Stacking (ET, RF)",
+      "macro_mae": 0.341694263746697,
+      "macro_mae_std": 0.000528528467898682,
+      "macro_rmse": 0.47779599950539337,
+      "macro_spearman": 0.42128264937939514,
+      "split_conf90_cov_marginal": 0.8995839999999999,
+      "split_conf90_width_marginal": 1.4959512580739596,
+      "split_conf90_cov_joint": 0.912,
+      "split_conf90_width_joint": 5.255744434071897
     }
   ],
   "stacking_weights_mean": {
@@ -139,22 +183,34 @@
     "ET": 0.684,
     "RF": 0.16799999999999998
   },
+  "tree_only_stacking_weights_mean": {
+    "ET": 0.8079999999999999,
+    "RF": 0.192
+  },
   "nb_tests": {
     "dg_vs_ridge1000": {
-      "t": -1.0868100294160983,
-      "p": 0.2879159682113086
+      "t": -1.0868100294161513,
+      "p": 0.28791596821128573
     },
     "dg_vs_ridge500": {
-      "t": 1.1202010802590459,
-      "p": 0.27371328335001843
+      "t": 1.1202010802590399,
+      "p": 0.2737132833500211
+    },
+    "dg_vs_matched_ridge250": {
+      "t": -1.7012010813839595,
+      "p": 0.10182786185366988
     },
     "stack_vs_rf": {
-      "t": -1.5733220631679055,
-      "p": 0.12873586888124233
+      "t": -1.573322063167912,
+      "p": 0.12873586888124078
     },
     "stack_vs_et": {
-      "t": -1.1995117404221831,
-      "p": 0.2420375060604607
+      "t": -1.1995117404222229,
+      "p": 0.2420375060604456
+    },
+    "stack_vs_tree_stack": {
+      "t": -1.617081680737686,
+      "p": 0.11893043303039663
     }
   },
   "logo": [
@@ -170,7 +226,7 @@
     },
     {
       "model": "LOGO Dual-Graph Linear",
-      "equal_beer_mae": 0.3704454301897073,
+      "equal_beer_mae": 0.3704454301897074,
       "styles_beating_median": "18/22"
     },
     {

@@ -1,126 +1,169 @@
-"""
-Generate Clean Supplementary Figure S1 (3-Panel Robustness Diagnostics)
-=======================================================================
-Reads 100% live from exp8_nonlinear_oracle.csv, unified exp9_nested_stacking.json,
-and exp10_logo_weighted_conformal.csv.
-"""
+"""Draw Supplementary Fig. S1 from the saved Exp8, Exp9 and Exp10 results."""
 
-import os
 import json
 import shutil
+from pathlib import Path
+
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES_DIR = os.path.join(PROJECT_DIR, "results")
-FIG_DIR = os.path.join(PROJECT_DIR, "figures")
-MAN_FIG_DIR = os.path.join(PROJECT_DIR, "manuscript", "figures")
-ESM_DIR = os.path.join(PROJECT_DIR, "manuscript", "apin_submission", "esm1")
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+RES_DIR = PROJECT_DIR / "results"
+FIG_DIR = PROJECT_DIR / "figures"
+MAN_FIG_DIR = PROJECT_DIR / "manuscript" / "figures"
+ESM_DIR = PROJECT_DIR / "manuscript" / "apin_submission" / "esm1"
+
+INK = "#24324a"
+GRID = "#d9dfe8"
+BLUE = "#256da3"
+TEAL = "#277c70"
+GOLD = "#bd6725"
+GRAY = "#516071"
 
 plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.size": 9.6,
-    "axes.titlesize": 10.4,
-    "axes.labelsize": 9.4,
+    "font.family": "DejaVu Sans",
+    "font.size": 8.4,
+    "axes.labelsize": 8.4,
+    "axes.edgecolor": "#8893a2",
+    "axes.linewidth": 0.65,
     "axes.spines.top": False,
     "axes.spines.right": False,
+    "axes.labelcolor": INK,
+    "xtick.color": INK,
+    "ytick.color": INK,
+    "text.color": INK,
+    "xtick.major.width": 0.65,
+    "ytick.major.width": 0.65,
+    "legend.fontsize": 8.1,
+    "pdf.fonttype": 42,
 })
 
 
+def plot_oracle(ax, results):
+    datasets = [
+        "Belgian Beer (n=250, p=225)",
+        "DREAM Olfaction (n=338, p=206)",
+        "UCI Wine Quality (n=800 sub, p=11)",
+    ]
+    methods = [
+        ("2. Plain Ridge (no deconf.)", "Ridge", GRAY),
+        ("3. Plain ExtraTrees (no deconf.)", "ET", GOLD),
+        ("4. Deconfounded DML + ExtraTrees (nonlinear)", "Adjusted ET", TEAL),
+        ("5. Deconfounded DML + Size-Norm Module (hybrid)", "Adjusted peak", BLUE),
+    ]
+    n = len(methods)
+    width = 0.212
+    values = results.set_index(["dataset", "method"])["module_FDR@3"]
+    x = np.arange(len(datasets))
+    for i, (method, name, color) in enumerate(methods):
+        centers = x + (i - (n - 1) / 2) * width
+        heights = [100 * values.loc[(ds, method)] for ds in datasets]
+        ax.bar(centers, heights, width=0.79 * width, color=color, label=name)
+        for pos, height in zip(centers, heights):
+            ax.annotate(f"{height:.1f}", (pos, height), xytext=((-1.5 if i % 2 == 0 else 1.5), 3),
+                        textcoords="offset points", ha="center", va="bottom", fontsize=8.0)
+    ax.set(xlim=(-0.53, 2.53), ylim=(0, 83), yticks=[0, 30, 60], ylabel="FDR@3 (%)")
+    ax.set_xticks(x, ["Beer", "DREAM", "Wine"])
+    ax.legend(loc="upper center", ncol=4, frameon=False, columnspacing=0.85,
+              handlelength=0.9, handletextpad=0.4, borderaxespad=0.2)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color=GRID, linewidth=0.55)
+
+
+def plot_weights(ax, results):
+    order = ["beer", "dream", "wine"]
+    names = ["Beer", "DREAM", "Wine"]
+    models = [("DG", "Dual graph", GRAY), ("ET", "ExtraTrees", TEAL),
+              ("RF", "Random forest", BLUE), ("XGB", "XGBoost", GOLD)]
+    y = np.arange(len(order))
+    left = np.zeros_like(y, dtype=float)
+    for key, label, color in models:
+        widths = np.array([100 * results[dataset].get(key, 0) for dataset in order])
+        ax.barh(y, widths, left=left, height=0.6, color=color, label=label)
+        for pos, origin, width in zip(y, left, widths):
+            if width >= 6:
+                ax.text(origin + width / 2, pos, f"{width:.1f}", color="white",
+                        ha="center", va="center", fontsize=8.0, fontweight="bold")
+        left += widths
+    np.testing.assert_allclose(left, 100.0)
+    ax.set_yticks(y, names)
+    ax.set(xlim=(0, 100), xticks=np.arange(0, 101, 25), ylim=(2.5, -0.58),
+           xlabel="Mean learned weight (%)")
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color=GRID, linewidth=0.55)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.50, 1.0), ncol=4, frameon=False,
+              columnspacing=0.75, handletextpad=0.4, handlelength=0.9, borderaxespad=0.15)
+
+
+def plot_joint_coverage(ax, results):
+    methods = [
+        ("row_oof", "Row OOF"),
+        ("mahal_row_oof", "Mahalanobis row OOF"),
+        ("weighted_row_oof", "Weighted row OOF"),
+        ("group_oof", "Group OOF"),
+        ("mahal_group_oof", "Mahalanobis group OOF"),
+    ]
+    datasets = [
+        ("Belgian Beer LOGO (22 unseen styles)", "Beer LOGO", "o", BLUE, -0.15),
+        ("DREAM Olfaction LOCO (6 unseen classes)", "DREAM LOCO", "s", GOLD, 0.15),
+    ]
+    y = np.arange(len(methods))
+    values = results.loc[results["nominal"] == "90%"].set_index(["dataset", "scheme_id"])
+    ax.axvline(90, color=GRAY, linestyle="--", lw=0.85, zorder=2)
+    weighted = []
+    for dataset, label, marker, color, offset in datasets:
+        rates = [100 * values.loc[(dataset, key), "joint_cov"] for key, _ in methods]
+        ax.scatter(rates, y + offset, marker=marker, color=color, label=label, s=21, zorder=3)
+        weighted.append(100 * values.loc[(dataset, "weighted_row_oof"), "joint_unbounded_frac"])
+    ax.set_yticks(y, [label for _, label in methods])
+    ax.set(xlim=(77.5, 100), xticks=[80, 85, 90, 95, 100], ylim=(4.5, -0.6),
+           xlabel="Empirical joint coverage (%)")
+    ax.tick_params(axis="y", length=0, pad=4)
+    ax.spines["left"].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color=GRID, linewidth=0.55)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.01), ncol=2,
+              frameon=False, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.0)
+    return weighted
+
+
 def main():
-    df8 = pd.read_csv(os.path.join(RES_DIR, "exp8_nonlinear_oracle.csv"))
-    with open(os.path.join(RES_DIR, "exp9_nested_stacking.json")) as f:
-        d9 = json.load(f)
-    df10 = pd.read_csv(os.path.join(RES_DIR, "exp10_logo_weighted_conformal.csv"))
+    df8 = pd.read_csv(RES_DIR / "exp8_nonlinear_oracle.csv")
+    with (RES_DIR / "exp9_nested_stacking.json").open(encoding="utf-8") as stream:
+        weights = json.load(stream)["weights"]
+    df10 = pd.read_csv(RES_DIR / "exp10_logo_weighted_conformal.csv")
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.4, 4.7))
+    fig = plt.figure(figsize=(119 / 25.4, 155 / 25.4), facecolor="white")
+    ax_a = fig.add_axes([0.145, 0.728, 0.815, 0.213])
+    ax_b = fig.add_axes([0.155, 0.450, 0.790, 0.161])
+    ax_c = fig.add_axes([0.390, 0.146, 0.555, 0.163])
+    plot_oracle(ax_a, df8)
+    plot_weights(ax_b, weights)
+    beer_unbounded, dream_unbounded = plot_joint_coverage(ax_c, df10)
 
-    # Panel A: Nonlinear + Synergy Oracle FDR@3
-    ds_order = ["Belgian Beer (n=250, p=225)", "DREAM Olfaction (n=338, p=206)", "UCI Wine Quality (n=800 sub, p=11)"]
-    ds_short = ["Belgian Beer\n(p=225)", "DREAM\n(p=206)", "UCI Wine\n(p=11)"]
-    m_order = [
-        ("2. Plain Ridge (no deconf.)", "Plain Ridge", "#94a3b8"),
-        ("3. Plain ExtraTrees (no deconf.)", "Plain ExtraTrees", "#f59e0b"),
-        ("4. Deconfounded DML + ExtraTrees (nonlinear)", "Group-adj. ET", "#0f766e"),
-        ("5. Deconfounded DML + Size-Norm Module (hybrid)", "Group-adj. Mod.", "#1d4ed8"),
-    ]
-    x1 = np.arange(3); w1 = 0.195
-    for idx_m, (mfull, mshort, col) in enumerate(m_order):
-        vals = [df8.loc[(df8["dataset"] == ds) & (df8["method"] == mfull), "module_FDR@3"].values[0] * 100 for ds in ds_order]
-        ax1.bar(x1 + (idx_m - 1.5) * w1, vals, width=w1 * 0.92, color=col, edgecolor="none", label=mshort)
-        for i, v in enumerate(vals):
-            y_off = 1.4
-            x_nudge = 0.0
-            if idx_m == 2:
-                y_off = 1.4
-                x_nudge = -0.02
-            elif idx_m == 3:
-                y_off = 4.6 if v < 15.0 else 1.6
-                x_nudge = 0.03
-            ax1.text(i + (idx_m - 1.5) * w1 + x_nudge, v + y_off, f"{v:.1f}%", ha="center", fontsize=6.6, fontweight="bold" if idx_m >= 2 else "normal")
-    ax1.set_xticks(x1); ax1.set_xticklabels(ds_short, fontsize=8.8)
-    ax1.set_xlim(-0.55, 2.55)
-    ax1.set_ylim(0, 75); ax1.set_ylabel("Nonlinear Oracle FDR@3 (% ↓)")
-    ax1.set_title("a   Nonlinear + synergy oracle (30 trials)", loc="left", fontweight="bold")
-    ax1.legend(frameon=False, fontsize=7.8, loc="upper right")
-    ax1.grid(True, axis="y", ls=":", alpha=0.4)
+    fig.text(0.035, 0.964, "(a) Nonlinear attribution oracle", fontsize=10.0, weight="bold")
+    fig.text(0.035, 0.663, "(b) Nested stacking weights", fontsize=10.0, weight="bold")
+    fig.text(0.035, 0.362, "(c) Held-out-group coverage at nominal 90%", fontsize=10.0, weight="bold")
+    fig.text(0.035, 0.024, f"Weighted joint intervals were unbounded for {beer_unbounded:.1f}% of Beer\n"
+                         f"and {dream_unbounded:.1f}% of DREAM test rows.", fontsize=8.2,
+             color=GRAY, linespacing=1.25)
 
-    # Panel B: Unified Nested-CV Adaptive Stacking Weights
-    wb, wd, ww = d9["weights"]["beer"], d9["weights"]["dream"], d9["weights"]["wine"]
-    w_lin = [wb["DG"] * 100, wd["DG"] * 100, 0.0]
-    w_et = [wb["ET"] * 100, wd["ET"] * 100, ww["ET"] * 100]
-    w_oth = [wb["RF"] * 100, wd["RF"] * 100, (ww["RF"] + ww["XGB"]) * 100]
-    x2 = np.arange(3)
-    ax2.bar(x2, w_lin, width=0.50, color="#1d4ed8", label="Dual-Graph")
-    ax2.bar(x2, w_et, width=0.50, bottom=w_lin, color="#0f766e", label="ExtraTrees")
-    ax2.bar(x2, w_oth, width=0.50, bottom=np.array(w_lin) + np.array(w_et), color="#94a3b8", label="RF / XGB")
-    for i in range(3):
-        if w_lin[i] >= 6: ax2.text(i, w_lin[i] / 2, f"{w_lin[i]:.0f}%", ha="center", va="center", color="white", fontsize=8.6, fontweight="bold")
-        if w_et[i] >= 6: ax2.text(i, w_lin[i] + w_et[i] / 2, f"{w_et[i]:.0f}%", ha="center", va="center", color="white", fontsize=8.6, fontweight="bold")
-        if w_oth[i] >= 6: ax2.text(i, w_lin[i] + w_et[i] + w_oth[i] / 2, f"{w_oth[i]:.0f}%", ha="center", va="center", color="white", fontsize=8.6, fontweight="bold")
-    ax2.set_xticks(x2); ax2.set_xticklabels(["Beer\n(n=250, p≈n)", "DREAM\n(n=338, p≈n)", "UCI Wine\n(n=6497, n≫p)"], fontsize=8.8)
-    ax2.set_ylim(0, 118); ax2.set_ylabel("Learned Nested-CV Weight (%)")
-    ax2.set_title("b   Adaptive stacking weights across regimes", loc="left", fontweight="bold")
-    ax2.legend(frameon=False, fontsize=8.0, loc="upper center", ncol=3)
-    ax2.grid(True, axis="y", ls=":", alpha=0.4)
-
-    # Panel C: Unseen-Group Shift 90% Coverage (Marginal vs Simultaneous Joint for Group-Exch / Combined)
-    sub90 = df10[df10["nominal"] == "90%"]
-    sch_map = [
-        ("1. Standard Unweighted Conformal (i.i.d. cal.)", "Std i.i.d.", "#94a3b8"),
-        ("2. Mahalanobis-Studentized Conformal (local shift)", "Mahal.-Scaled", "#f59e0b"),
-        ("3. Covariate-Shift Weighted Conformal (WCP, Tibshirani 2019)", "WCP", "#7c3aed"),
-        ("4. Group-Exchangeable Conformal (GroupKFold shift cal.)", "Group-Exch.", "#0f766e"),
-        ("5. Combined: Group-Exchangeable + Mahalanobis-Scaled", "Group+Mahal.", "#1d4ed8"),
-    ]
-    x3 = np.arange(2); w3 = 0.155
-    ds10 = ["Belgian Beer LOGO (22 unseen styles)", "DREAM Olfaction LOCO (6 unseen classes)"]
-    for idx_s, (sfull, sshort, col) in enumerate(sch_map):
-        vals = [sub90.loc[(sub90["dataset"] == d) & (sub90["scheme"] == sfull), "sample_cov"].values[0] * 100 for d in ds10]
-        ax3.bar(x3 + (idx_s - 2) * w3, vals, width=w3, color=col, label=sshort)
-        for i, v in enumerate(vals):
-            ax3.text(i + (idx_s - 2) * w3, v + 0.7, f"{v:.1f}", ha="center", fontsize=7.0, fontweight="bold" if idx_s >= 3 else "normal")
-    ax3.axhline(90.0, color="#0f172a", ls="--", lw=1.2, label="Nominal 90%")
-    ax3.set_xticks(x3); ax3.set_xticklabels(["Beer LOGO\n(22 unseen styles)", "DREAM LOCO\n(6 unseen classes)"], fontsize=8.8)
-    ax3.set_xlim(-0.56, 1.56)
-    ax3.set_ylim(75, 104); ax3.set_ylabel("Empirical per-target marginal coverage (%)")
-    ax3.set_title("c   Unseen-group shift coverage (90% nominal)", loc="left", fontweight="bold")
-    ax3.legend(frameon=False, fontsize=7.2, loc="upper center", ncol=3)
-    ax3.grid(True, axis="y", ls=":", alpha=0.4)
-
-    plt.tight_layout()
-    p_png = os.path.join(FIG_DIR, "figS1_robustness_diagnostics.png")
-    p_pdf = os.path.join(FIG_DIR, "figS1_robustness_diagnostics.pdf")
-    fig.savefig(p_png, dpi=300, bbox_inches="tight")
-    fig.savefig(p_pdf, bbox_inches="tight")
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    MAN_FIG_DIR.mkdir(parents=True, exist_ok=True)
+    figure_name = "figS1_robustness_diagnostics"
+    pdf = FIG_DIR / f"{figure_name}.pdf"
+    fig.savefig(pdf, metadata={"Title": "Supplementary diagnostics"})
+    fig.savefig(FIG_DIR / f"{figure_name}.png", dpi=300)
     plt.close(fig)
-    shutil.copy2(p_pdf, os.path.join(MAN_FIG_DIR, "figS1_robustness_diagnostics.pdf"))
-    if os.path.isdir(ESM_DIR):
-        shutil.copy2(p_pdf, os.path.join(ESM_DIR, "FigS1.pdf"))
-    print("Generated Fig S1:", p_pdf)
+    shutil.copy2(pdf, MAN_FIG_DIR / pdf.name)
+    if ESM_DIR.is_dir():
+        shutil.copy2(pdf, ESM_DIR / "FigS1.pdf")
+    print(f"Generated Fig. S1 at {pdf}")
 
 
 if __name__ == "__main__":

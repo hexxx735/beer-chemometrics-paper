@@ -1,0 +1,13 @@
+# Local revision environment: Python 3.12.15, macOS arm64
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+scikit-learn==1.9.1
+xgboost==3.4.1
+networkx==3.7
+openpyxl==3.1.5
+matplotlib==3.11.2
+seaborn==0.13.2
+statsmodels==0.15.0
+joblib==1.6.0
+threadpoolctl==3.7.0

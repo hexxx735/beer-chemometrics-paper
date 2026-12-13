@@ -1,5 +1,5 @@
 {
-  "protocol": "Aggregated directly from unified outer CV runs in Exp 3 (5x5), Exp 7 (5x5), and Exp 6 (3x5).",
+  "protocol": "Aggregated directly from Exp 3 (5x5), Exp 7 (5x5), and Exp 6 (3x5 profile-group CV).",
   "weights": {
     "beer": {
       "DG": 0.14800000000000002,
@@ -12,24 +12,25 @@
       "RF": 0.10599999999999996
     },
     "wine": {
-      "ET": 1.0,
-      "RF": 0.0,
-      "XGB": 0.0
+      "ET": 0.5733333333333335,
+      "RF": 0.06666666666666668,
+      "XGB": 0.35999999999999993
     }
+  },
+  "beer_tree_only_weights": {
+    "ET": 0.8079999999999999,
+    "RF": 0.192
   },
   "rows": [
     {
       "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
       "model": "Base: Dual-Graph Linear",
-      "mae": 0.35880326182585753,
+      "mae": 0.3588032618258575,
       "rmse": 0.49713600625078014,
       "spearman": 0.38811168164428655,
       "split_cov90_marginal": 0.900608,
-      "split_width90_marginal": 1.585032920618528,
-      "split_cov90_joint": 0.9112,
-      "learned_w_linear": 0.14800000000000002,
-      "learned_w_et": 0.684,
-      "learned_w_other": 0.16799999999999998
+      "split_width90_marginal": 1.5850329206185294,
+      "split_cov90_joint": 0.9112
     },
     {
       "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
@@ -39,10 +40,7 @@
       "spearman": 0.4207607851943833,
       "split_cov90_marginal": 0.8991840000000001,
       "split_width90_marginal": 1.4955919003383096,
-      "split_cov90_joint": 0.9111999999999999,
-      "learned_w_linear": 0.14800000000000002,
-      "learned_w_et": 0.684,
-      "learned_w_other": 0.16799999999999998
+      "split_cov90_joint": 0.9111999999999999
     },
     {
       "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
@@ -51,37 +49,38 @@
       "rmse": 0.4810069487681489,
       "spearman": 0.40214199565165193,
       "split_cov90_marginal": 0.897904,
-      "split_width90_marginal": 1.5124955067636063,
-      "split_cov90_joint": 0.9112,
-      "learned_w_linear": 0.14800000000000002,
-      "learned_w_et": 0.684,
-      "learned_w_other": 0.16799999999999998
+      "split_width90_marginal": 1.5124955067636066,
+      "split_cov90_joint": 0.9112
     },
     {
       "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
       "model": "Fixed Blend (0.35, 0.45, 0.20)",
-      "mae": 0.34155859708114883,
+      "mae": 0.3415585970811487,
       "rmse": 0.47730946878796204,
       "spearman": 0.4317389248128257,
       "split_cov90_marginal": 0.899008,
       "split_width90_marginal": 1.4943894238900435,
-      "split_cov90_joint": 0.9103999999999999,
-      "learned_w_linear": 0.14800000000000002,
-      "learned_w_et": 0.684,
-      "learned_w_other": 0.16799999999999998
+      "split_cov90_joint": 0.9103999999999999
+    },
+    {
+      "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
+      "model": "Nested Tree-Only Stacking",
+      "mae": 0.341694263746697,
+      "rmse": 0.47779599950539337,
+      "spearman": 0.42128264937939514,
+      "split_cov90_marginal": 0.8995839999999999,
+      "split_width90_marginal": 1.4959512580739596,
+      "split_cov90_joint": 0.912
     },
     {
       "dataset": "Belgian Beer (n=250, p=225, 5x5 CV)",
       "model": "Nested Adaptive Stacking",
       "mae": 0.3410569773714375,
-      "rmse": 0.47707966428709947,
+      "rmse": 0.4770796642870995,
       "spearman": 0.4290012929049663,
       "split_cov90_marginal": 0.899456,
       "split_width90_marginal": 1.4925333380071928,
-      "split_cov90_joint": 0.9104000000000001,
-      "learned_w_linear": 0.14800000000000002,
-      "learned_w_et": 0.684,
-      "learned_w_other": 0.16799999999999998
+      "split_cov90_joint": 0.9104000000000001
     },
     {
       "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
@@ -91,10 +90,7 @@
       "spearman": 0.33028634529106193,
       "split_cov90_marginal": 0.9093206237718969,
       "split_width90_marginal": 2.9791114653515143,
-      "split_cov90_joint": 0.9218876207199297,
-      "learned_w_linear": 0.012000000000000002,
-      "learned_w_et": 0.8820000000000001,
-      "learned_w_other": 0.10599999999999996
+      "split_cov90_joint": 0.9218876207199297
     },
     {
       "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
@@ -104,10 +100,7 @@
       "spearman": 0.41296932102456124,
       "split_cov90_marginal": 0.9082716668757055,
       "split_width90_marginal": 2.858666114725523,
-      "split_cov90_joint": 0.9236435469710272,
-      "learned_w_linear": 0.012000000000000002,
-      "learned_w_et": 0.8820000000000001,
-      "learned_w_other": 0.10599999999999996
+      "split_cov90_joint": 0.9236435469710272
     },
     {
       "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
@@ -117,10 +110,7 @@
       "spearman": 0.39896735403960754,
       "split_cov90_marginal": 0.9067899995819224,
       "split_width90_marginal": 2.854624358658679,
-      "split_cov90_joint": 0.9201053555750659,
-      "learned_w_linear": 0.012000000000000002,
-      "learned_w_et": 0.8820000000000001,
-      "learned_w_other": 0.10599999999999996
+      "split_cov90_joint": 0.9201053555750659
     },
     {
       "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
@@ -130,10 +120,7 @@
       "spearman": 0.4034797689954915,
       "split_cov90_marginal": 0.9083410677703917,
       "split_width90_marginal": 2.859696956988646,
-      "split_cov90_joint": 0.9218788410886742,
-      "learned_w_linear": 0.012000000000000002,
-      "learned_w_et": 0.8820000000000001,
-      "learned_w_other": 0.10599999999999996
+      "split_cov90_joint": 0.9218788410886742
     },
     {
       "dataset": "DREAM Olfaction (n=338, fold-local p, 5x5 CV)",
@@ -143,75 +130,73 @@
       "spearman": 0.41276445389126826,
       "split_cov90_marginal": 0.9084104686650779,
       "split_width90_marginal": 2.857156634896027,
-      "split_cov90_joint": 0.9236435469710272,
-      "learned_w_linear": 0.012000000000000002,
-      "learned_w_et": 0.8820000000000001,
-      "learned_w_other": 0.10599999999999996
+      "split_cov90_joint": 0.9236435469710272
     },
     {
-      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 CV)",
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
       "model": "Base: Plain Ridge",
-      "mae": 0.5698754181673357,
-      "rmse": 0.736552258111332,
-      "spearman": 0.5575650471962367,
-      "split_cov90_marginal": 0.899133692584039,
-      "split_width90_marginal": 2.3496775382060355,
-      "split_cov90_joint": 0.899133692584039,
-      "learned_w_linear": 0.0,
-      "learned_w_et": 1.0,
-      "learned_w_other": 0.0
+      "mae": 0.570258543396628,
+      "rmse": 0.7371476259022615,
+      "spearman": 0.5567414740639426,
+      "split_cov90_marginal": 0.8950781863761077,
+      "split_width90_marginal": 2.3201950826746067,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8965804462700391
     },
     {
-      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 CV)",
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
       "model": "Base: ExtraTrees",
-      "mae": 0.37837401877789745,
-      "rmse": 0.5868493499870988,
-      "spearman": 0.7472305751513462,
-      "split_cov90_marginal": 0.8999544027950496,
-      "split_width90_marginal": 2.0069333333333335,
-      "split_cov90_joint": 0.8999544027950496,
-      "learned_w_linear": 0.0,
-      "learned_w_et": 1.0,
-      "learned_w_other": 0.0
+      "mae": 0.521898312041455,
+      "rmse": 0.6819210006512847,
+      "spearman": 0.638513218262988,
+      "split_cov90_marginal": 0.9001077752117014,
+      "split_width90_marginal": 2.2330666666666663,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8991465982388905
     },
     {
-      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 CV)",
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
       "model": "Base: Random Forest",
-      "mae": 0.44121531548078413,
-      "rmse": 0.6116223246092113,
-      "spearman": 0.725157009632594,
-      "split_cov90_marginal": 0.9011851720258189,
-      "split_width90_marginal": 2.0425188552188547,
-      "split_cov90_joint": 0.9011851720258189,
-      "learned_w_linear": 0.0,
-      "learned_w_et": 1.0,
-      "learned_w_other": 0.0
+      "mae": 0.5291711212433949,
+      "rmse": 0.6883270890140479,
+      "spearman": 0.6305759857525538,
+      "split_cov90_marginal": 0.8972340064349302,
+      "split_width90_marginal": 2.2278505291005284,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8955754648285109
     },
     {
-      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 CV)",
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
+      "model": "Base: XGBoost-L1",
+      "mae": 0.5216815830543076,
+      "rmse": 0.6858585671438768,
+      "spearman": 0.633732330281135,
+      "split_cov90_marginal": 0.9003121138548391,
+      "split_width90_marginal": 2.210226058959961,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8988339648477683
+    },
+    {
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
       "model": "Fixed Blend (0.45 ET, 0.30 RF, 0.25 XGB)",
-      "mae": 0.41768207581427114,
-      "rmse": 0.5919162136511348,
-      "spearman": 0.7427324249115808,
-      "split_cov90_marginal": 0.8990817394050652,
-      "split_width90_marginal": 1.9866354493459066,
-      "split_cov90_joint": 0.8990817394050652,
-      "learned_w_linear": 0.0,
-      "learned_w_et": 1.0,
-      "learned_w_other": 0.0
+      "mae": 0.5219390341730731,
+      "rmse": 0.6779620084257623,
+      "spearman": 0.6436844814651087,
+      "split_cov90_marginal": 0.8989778725252167,
+      "split_width90_marginal": 2.2135703355976886,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8978318112442557
     },
     {
-      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 CV)",
+      "dataset": "UCI Wine Quality (n=6497, p=11, 3x5 profile-group CV)",
       "model": "Nested Adaptive Stacking",
-      "mae": 0.37837401877789745,
-      "rmse": 0.5868493499870988,
-      "spearman": 0.7472305751513462,
-      "split_cov90_marginal": 0.8999544027950496,
-      "split_width90_marginal": 2.0069333333333335,
-      "split_cov90_joint": 0.8999544027950496,
-      "learned_w_linear": 0.0,
-      "learned_w_et": 1.0,
-      "learned_w_other": 0.0
+      "mae": 0.5219252102490758,
+      "rmse": 0.6774441452669834,
+      "spearman": 0.6440823999612254,
+      "split_cov90_marginal": 0.8981058802629243,
+      "split_width90_marginal": 2.2104742462787925,
+      "split_cov90_joint": null,
+      "split_cov90_profile": 0.8966403324640386
     }
   ]
 }

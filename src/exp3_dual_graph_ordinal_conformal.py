@@ -137,6 +137,9 @@ def main():
         ("Training Median", median_fn, False),
         ("Plain Ridge (lam0=1000)", dg_fn(1000.0, 0.0, 0.0), False),
         ("Ridge Tuned (lam0=500)", dg_fn(500.0, 0.0, 0.0), False),
+        ("Matched Ridge (lam0=250)", dg_fn(250.0, 0.0, 0.0), False),
+        ("Matched Feature Graph (lam0=250)", dg_fn(250.0, 500.0, 0.0), False),
+        ("Matched Target Graph (lam0=250)", dg_fn(250.0, 0.0, 80.0), False),
         ("Ablation: Feature Graph G_X only", dg_fn(300.0, 500.0, 0.0), False),
         ("Ablation: Target Graph G_Y only", dg_fn(500.0, 0.0, 80.0), False),
         ("Dual-Graph Linear (G_X + G_Y)", dg_fn(250.0, 500.0, 80.0), True),
@@ -159,12 +162,18 @@ def main():
         combine_banks([banks[DG][i], banks[ET][i], banks[RF][i]], [0.35, 0.45, 0.20]) for i in range(25)]
     stack_w = []
     stack_banks = []
+    tree_stack_banks = []
+    tree_stack_weights = []
     for i, (tr, te) in enumerate(splits):
         bd, be, br = banks[DG][i], banks[ET][i], banks[RF][i]
         w = simplex_weights([bd["P_in"], be["P_in"], br["P_in"]], Y[bd["prop"]])
         stack_w.append(w)
         stack_banks.append(combine_banks([bd, be, br], list(w)))
+        tree_weights = simplex_weights([be["P_in"], br["P_in"]], Y[be["prop"]])
+        tree_stack_weights.append(tree_weights)
+        tree_stack_banks.append(combine_banks([be, br], list(tree_weights)))
     banks["Nested Adaptive Stacking (DG, ET, RF)"] = stack_banks
+    banks["Nested Tree-Only Stacking (ET, RF)"] = tree_stack_banks
 
     # ---------------- metrics
     rows, fold_maes = [], {}
@@ -203,8 +212,13 @@ def main():
     tests = {
         "dg_vs_ridge1000": nadeau_bengio_t(fold_maes[DG], fold_maes["Plain Ridge (lam0=1000)"], ntr, nte),
         "dg_vs_ridge500": nadeau_bengio_t(fold_maes[DG], fold_maes["Ridge Tuned (lam0=500)"], ntr, nte),
+        "dg_vs_matched_ridge250": nadeau_bengio_t(
+            fold_maes[DG], fold_maes["Matched Ridge (lam0=250)"], ntr, nte),
         "stack_vs_rf": nadeau_bengio_t(fold_maes["Nested Adaptive Stacking (DG, ET, RF)"], fold_maes[RF], ntr, nte),
         "stack_vs_et": nadeau_bengio_t(fold_maes["Nested Adaptive Stacking (DG, ET, RF)"], fold_maes[ET], ntr, nte),
+        "stack_vs_tree_stack": nadeau_bengio_t(
+            fold_maes["Nested Adaptive Stacking (DG, ET, RF)"],
+            fold_maes["Nested Tree-Only Stacking (ET, RF)"], ntr, nte),
     }
     print("Nadeau-Bengio corrected paired t-tests:", tests)
 
@@ -278,6 +292,7 @@ def main():
                         "ordinal cut-points and stacking weights",
             "cv5x5": rows,
             "stacking_weights_mean": {"DG": float(W[:, 0].mean()), "ET": float(W[:, 1].mean()), "RF": float(W[:, 2].mean())},
+            "tree_only_stacking_weights_mean": dict(zip(("ET", "RF"), np.mean(tree_stack_weights, axis=0).tolist())),
             "nb_tests": {k: {"t": v[0], "p": v[1]} for k, v in tests.items()},
             "logo": logo_summary,
             "ordinal_calibration": ord_rows,

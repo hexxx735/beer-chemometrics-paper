@@ -1,0 +1,138 @@
+{
+  "rows": 6497,
+  "profiles": 5318,
+  "outer": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "test_rows": 1300,
+      "test_profiles": 1062,
+      "cal_profiles": 852
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "test_rows": 1299,
+      "test_profiles": 1063,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "test_rows": 1300,
+      "test_profiles": 1065,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "test_rows": 1300,
+      "test_profiles": 1063,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "test_rows": 1300,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "test_rows": 1299,
+      "test_profiles": 1063,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "test_rows": 1300,
+      "test_profiles": 1063,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "test_rows": 1300,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "test_rows": 1299,
+      "test_profiles": 1064,
+      "cal_profiles": 851
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "test_rows": 1299,
+      "test_profiles": 1063,
+      "cal_profiles": 851
+    }
+  ],
+  "source": [
+    {
+      "fold": 0,
+      "source_profiles": 20,
+      "additional_excluded": 10
+    },
+    {
+      "fold": 1,
+      "source_profiles": 20,
+      "additional_excluded": 2
+    },
+    {
+      "fold": 2,
+      "source_profiles": 20,
+      "additional_excluded": 5
+    },
+    {
+      "fold": 3,
+      "source_profiles": 20,
+      "additional_excluded": 7
+    },
+    {
+      "fold": 4,
+      "source_profiles": 20,
+      "additional_excluded": 7
+    }
+  ]
+}

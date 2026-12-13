@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"
 
 # One-command full reproduction script for all 10 experiments and 7 publication figures
 PY="${PYTHON_BIN:-python3}"
-export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/mpl_cache}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/.mpl-cache}"
 
 echo "=== Running Primary Belgian Beer Experiments (Exp 1 - Exp 5) ==="
 "$PY" src/exp1_stale_hops_proxy.py

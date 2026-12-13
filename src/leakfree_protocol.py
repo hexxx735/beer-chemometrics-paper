@@ -20,7 +20,7 @@ For every OUTER fold (tr, te), labels of te are never used for fitting anything.
 
 import numpy as np
 from scipy.stats import spearmanr
-from sklearn.model_selection import KFold
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit, KFold
 
 
 # ----------------------------------------------------------------------------- graphs
@@ -90,7 +90,7 @@ def _as2d(P, n):
     return P
 
 
-def outer_fold_bank(fold_fn, tr, te, cal_frac=0.20, n_inner=4, seed=0, need_inner=True):
+def outer_fold_bank(fold_fn, tr, te, cal_frac=0.20, n_inner=4, seed=0, need_inner=True, groups=None):
     """
     fold_fn(train_idx, eval_idx) -> (len(eval_idx), q) predictions, fitting ONLY on train_idx.
     Returns:
@@ -98,18 +98,36 @@ def outer_fold_bank(fold_fn, tr, te, cal_frac=0.20, n_inner=4, seed=0, need_inne
       prop, cal : disjoint index arrays partitioning tr
       P_cal, P_te_prop : predictions of the prop-fitted model at cal and te (split conformal)
       P_in   : inner K-fold OOF predictions on prop (cut-points, stacking weights)
+    When groups are supplied, they also define the calibration and inner OOF split units.
     """
-    rng = np.random.default_rng(seed)
-    perm = rng.permutation(len(tr))
-    n_cal = max(int(round(cal_frac * len(tr))), 10)
-    cal, prop = tr[np.sort(perm[:n_cal])], tr[np.sort(perm[n_cal:])]
+    if groups is None:
+        rng = np.random.default_rng(seed)
+        perm = rng.permutation(len(tr))
+        n_cal = max(int(round(cal_frac * len(tr))), 10)
+        cal, prop = tr[np.sort(perm[:n_cal])], tr[np.sort(perm[n_cal:])]
+    else:
+        groups = np.asarray(groups)
+        if np.intersect1d(groups[tr], groups[te]).size:
+            raise ValueError("Outer training and test partitions share a group")
+        splitter = GroupShuffleSplit(n_splits=1, test_size=cal_frac, random_state=seed)
+        prop_pos, cal_pos = next(splitter.split(tr, groups=groups[tr]))
+        prop, cal = tr[prop_pos], tr[cal_pos]
+        n_cal = len(cal)
+        if np.intersect1d(groups[prop], groups[cal]).size:
+            raise ValueError("Proper training and calibration partitions share a group")
     P_te = _as2d(fold_fn(tr, te), len(te))
     ev = np.concatenate([cal, te])
     P_ev = _as2d(fold_fn(prop, ev), len(ev))
     out = {"P_te": P_te, "prop": prop, "cal": cal, "P_cal": P_ev[:n_cal], "P_te_prop": P_ev[n_cal:]}
     if need_inner:
         P_in = np.zeros((len(prop), P_te.shape[1]))
-        for itr, ite in KFold(n_splits=n_inner, shuffle=True, random_state=seed).split(prop):
+        if groups is None:
+            inner_splits = KFold(n_splits=n_inner, shuffle=True, random_state=seed).split(prop)
+        else:
+            inner_splits = GroupKFold(n_splits=n_inner).split(prop, groups=groups[prop])
+        for itr, ite in inner_splits:
+            if groups is not None and np.intersect1d(groups[prop[itr]], groups[prop[ite]]).size:
+                raise ValueError("Inner training and validation partitions share a group")
             P_in[ite] = _as2d(fold_fn(prop[itr], prop[ite]), len(ite))
         out["P_in"] = P_in
     return out

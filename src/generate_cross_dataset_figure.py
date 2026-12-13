@@ -27,7 +27,8 @@ APIN_FLAT = os.path.join(PROJECT_DIR, "manuscript", "apin_submission", "latex_fl
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
-    "font.size": 9.6,
+    "font.size": 10.1,
+    "pdf.fonttype": 42,
     "axes.titlesize": 10.4,
     "axes.labelsize": 9.4,
     "axes.spines.top": False,
@@ -71,7 +72,7 @@ def main():
     d_cf = pd.DataFrame(dream7["counterfactual"])
     w_cf = pd.DataFrame(wine6["counterfactual"])
 
-    fig, axes = plt.subplots(2, 2, figsize=(9.2, 6.8))
+    fig, axes = plt.subplots(2, 2, figsize=(6.1, 6.35))
     ax1, ax2, ax3, ax4 = axes.ravel()
 
     # Panel a: Predictive Ranking (Macro Spearman across unified leak-free outer splits)
@@ -86,7 +87,7 @@ def main():
         ax1.scatter(vals, ds_y + dy, color=col, marker=mk, s=46, label=lbl, zorder=3)
     ax1.set_yticks(ds_y); ax1.set_yticklabels(ds_lbl); ax1.set_ylim(2.75, -0.45)
     ax1.set_xlim(0.28, 0.80); ax1.set_xlabel("Spearman correlation ↑")
-    ax1.set_title("a   Predictive ranking (unified splits)", loc="left", fontweight="bold")
+    ax1.set_title("a   Predictive ranking", loc="left", fontweight="bold")
     ax1.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.0, ncol=2)
     ax1.grid(True, axis="x", ls=":", alpha=0.45)
 
@@ -94,30 +95,30 @@ def main():
     tail_rows = [
         ("Beer G5–6", b_ord_s.loc["naive_direct", "recall_g5_or_6"] * 100, b_ord_s.loc["quantile_calibrated", "recall_g5_or_6"] * 100),
         ("DREAM G5–6", d_ord_s.loc["naive_direct", "recall_g5_or_6"] * 100, d_ord_s.loc["quantile_calibrated", "recall_g5_or_6"] * 100),
-        ("Wine G3–4 (RF)", w_ord_rf.loc["naive_round", "recall_low_3_4"] * 100, w_ord_rf.loc["quantile_calibrated", "recall_low_3_4"] * 100),
-        ("Wine G8 (RF)", w_ord_rf.loc["naive_round", "recall_g8"] * 100, w_ord_rf.loc["quantile_calibrated", "recall_g8"] * 100),
+        ("Wine 3–4", w_ord_rf.loc["naive_round", "recall_low_3_4"] * 100, w_ord_rf.loc["quantile_calibrated", "recall_low_3_4"] * 100),
+        ("Wine 8", w_ord_rf.loc["naive_round", "recall_g8"] * 100, w_ord_rf.loc["quantile_calibrated", "recall_g8"] * 100),
     ]
     yt = np.arange(len(tail_rows))
     for i, (lbl, v0, v1) in enumerate(tail_rows):
         ax2.plot([v0, v1], [i, i], color="#cbd5e1", lw=2.0, zorder=2)
-    ax2.scatter([r[1] for r in tail_rows], yt, facecolor="white", edgecolor=SLATE, s=52, lw=1.5, label="Direct / Naive", zorder=3)
-    ax2.scatter([r[2] for r in tail_rows], yt, color=BLUE, marker="D", s=50, label="Quantile-matched (inner OOF)", zorder=4)
+    ax2.scatter([r[1] for r in tail_rows], yt, facecolor="white", edgecolor=SLATE, s=52, lw=1.5, label="Direct", zorder=3)
+    ax2.scatter([r[2] for r in tail_rows], yt, color=BLUE, marker="D", s=50, label="Quantile-matched", zorder=4)
     ax2.set_yticks(yt); ax2.set_yticklabels([r[0] for r in tail_rows]); ax2.set_ylim(3.6, -0.45)
-    ax2.set_xlim(-2, 46); ax2.set_xlabel("Tail recall (% ↑)")
-    ax2.set_title("b   Leak-free inner-OOF ordinal tails", loc="left", fontweight="bold")
+    ax2.set_xlim(-2, 49); ax2.set_xlabel("Tail recall (% ↑)")
+    ax2.set_title("b   Ordinal tail recall", loc="left", fontweight="bold")
     ax2.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.0, ncol=2)
     ax2.grid(True, axis="x", ls=":", alpha=0.45)
 
     # Panel c: Semi-Synthetic Oracle FDR@3 (all 3 datasets including Wine Module Selector!)
     for lbl, vals, col, mk, dy in [
         ("Plain Ridge", [pick(b_or, "Plain Ridge", "module_FDR@3") * 100, pick(d_or, "Plain Ridge", "module_FDR@3") * 100, pick(w_or, "Plain Ridge", "FDR@3") * 100], SLATE, "o", -0.14),
-        ("Group-adj. Ridge", [pick(b_or, "Deconfounded Ridge", "module_FDR@3") * 100, pick(d_or, "Group-Adjusted Ridge", "module_FDR@3") * 100, pick(w_or, "Group-Adjusted Ridge", "FDR@3") * 100], TEAL, "^", 0.0),
-        ("Group-adj. Module", [pick(b_or, "Proposed", "module_FDR@3") * 100, pick(d_or, "Proposed", "module_FDR@3") * 100, pick(w_or, "Proposed", "FDR@3") * 100], BLUE, "D", 0.14),
+        ("Adjusted ridge", [pick(b_or, "Deconfounded Ridge", "module_FDR@3") * 100, pick(d_or, "Group-Adjusted Ridge", "module_FDR@3") * 100, pick(w_or, "Group-Adjusted Ridge", "FDR@3") * 100], TEAL, "^", 0.0),
+        ("Adjusted module", [pick(b_or, "Proposed", "module_FDR@3") * 100, pick(d_or, "Proposed", "module_FDR@3") * 100, pick(w_or, "Proposed", "FDR@3") * 100], BLUE, "D", 0.14),
     ]:
         ax3.scatter(vals, ds_y + dy, color=col, marker=mk, s=48, label=lbl, zorder=3)
     ax3.set_yticks(ds_y); ax3.set_yticklabels(ds_lbl); ax3.set_ylim(2.6, -0.45)
     ax3.set_xlim(-2, 52); ax3.set_xlabel("Oracle FDR@3 (% ↓)")
-    ax3.set_title("c   Semi-synthetic oracle attribution", loc="left", fontweight="bold")
+    ax3.set_title("c   Linear oracle attribution", loc="left", fontweight="bold")
     ax3.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.0, ncol=2)
     ax3.grid(True, axis="x", ls=":", alpha=0.45)
 
@@ -135,7 +136,7 @@ def main():
     ax4.scatter([r[2] for r in sp_rows], ys, color=BLUE, marker="D", s=50, label="Proposed SMCE", zorder=4)
     ax4.set_yticks(ys); ax4.set_yticklabels([r[0] for r in sp_rows]); ax4.set_ylim(2.6, -0.45)
     ax4.set_xlim(0, 108); ax4.set_xlabel("Features edited (% ↓)")
-    ax4.set_title("d   Held-out-source edit sparsity", loc="left", fontweight="bold")
+    ax4.set_title("d   Edit sparsity", loc="left", fontweight="bold")
     ax4.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.0, ncol=2)
     ax4.grid(True, axis="x", ls=":", alpha=0.45)
 

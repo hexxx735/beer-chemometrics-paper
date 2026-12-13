@@ -31,6 +31,7 @@ plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
     "font.size": 9.8,
+    "pdf.fonttype": 42,
     "axes.titlesize": 10.6,
     "axes.labelsize": 9.6,
     "xtick.labelsize": 9.0,
@@ -64,7 +65,7 @@ def make_fig1_proxy_and_gate():
     df1 = pd.read_csv(os.path.join(RES_DIR, "exp1_stale_hops_proxy.csv"))
     df2 = pd.read_csv(os.path.join(RES_DIR, "exp2_style_gate.csv"))
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.4, 7.6), gridspec_kw={"height_ratios": [1.0, 1.15]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.6, 7.05), gridspec_kw={"height_ratios": [1.0, 1.15]})
 
     # Panel a: Dot-and-whisker stale_hops MAE
     sel = [
@@ -122,7 +123,7 @@ def make_fig1_proxy_and_gate():
     ax2.set_ylim(41.5, 57.0)
     ax2.set_xlabel("Expected calibration error (ECE ↓)")
     ax2.set_ylabel("Top-1 accuracy (% ↑)")
-    ax2.set_title("b   22-style Beer gate calibration & exact split-conformal LAC set size", loc="left", fontweight="bold")
+    ax2.set_title("b   Beer style gate calibration", loc="left", fontweight="bold")
     ax2.grid(True, ls=":", alpha=0.45)
 
     plt.tight_layout(h_pad=2.0)
@@ -133,7 +134,7 @@ def make_fig2_dual_graph_and_ordinal():
     df3 = pd.read_csv(os.path.join(RES_DIR, "exp3_dual_graph_prediction.csv"))
     ord3 = pd.read_csv(os.path.join(RES_DIR, "exp3_ordinal_calibration.csv"))
 
-    fig = plt.figure(figsize=(8.2, 7.2))
+    fig = plt.figure(figsize=(6.05, 7.1))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], hspace=0.42, wspace=0.22)
     ax1 = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1], sharey=ax1)
@@ -156,7 +157,7 @@ def make_fig2_dual_graph_and_ordinal():
         ax2.scatter(r["macro_spearman"], i, color=r["col"], s=52, zorder=3)
     ax1.set_yticks(y); ax1.set_yticklabels(sub["lbl"]); ax1.invert_yaxis()
     ax1.set_xlabel("Macro MAE ↓"); ax1.set_xlim(0.336, 0.370)
-    ax1.set_title("a   Macro MAE (in-fold graphs)", loc="left", fontweight="bold")
+    ax1.set_title("a   Macro MAE", loc="left", fontweight="bold")
     ax1.grid(True, axis="x", ls=":", alpha=0.45)
 
     plt.setp(ax2.get_yticklabels(), visible=False)
@@ -185,7 +186,7 @@ def make_fig2_dual_graph_and_ordinal():
     ax3.set_yticks(y3); ax3.set_yticklabels([l for _, l in metrics]); ax3.invert_yaxis()
     ax3.set_xlim(-2, 95)
     ax3.set_xlabel("Rate (% ↑)")
-    ax3.set_title("c   Leak-free inner-OOF 7-grade ordinal calibration (Belgian Beer)", loc="left", fontweight="bold")
+    ax3.set_title("c   Ordinal calibration for Beer", loc="left", fontweight="bold")
     ax3.legend(frameon=False, loc="upper right", ncol=1, fontsize=8.8)
     ax3.grid(True, axis="x", ls=":", alpha=0.45)
 
@@ -196,7 +197,7 @@ def make_fig3_oracle_and_deconfounding():
     sim_df = pd.read_csv(os.path.join(RES_DIR, "exp4_semisynthetic_oracle.csv"))
     drv_df = pd.read_csv(os.path.join(RES_DIR, "exp4_real_driver_taxonomy.csv"))
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.4, 7.6), gridspec_kw={"height_ratios": [0.85, 1.35]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.6, 7.05), gridspec_kw={"height_ratios": [0.85, 1.35]})
 
     # Panel a: Horizontal bar chart of Semi-Synthetic Oracle Module FDR@3
     lbl_map = {
@@ -217,7 +218,7 @@ def make_fig3_oracle_and_deconfounding():
     ax1.set_yticks(y); ax1.set_yticklabels(sim_df["lbl"]); ax1.invert_yaxis()
     ax1.set_xlim(0, 96)
     ax1.set_xlabel("Module FDR@3 (% ↓)")
-    ax1.set_title("a   Semi-synthetic ground-truth oracle (30 trials, Beer covariance)", loc="left", fontweight="bold")
+    ax1.set_title("a   Semi-synthetic attribution oracle", loc="left", fontweight="bold")
     ax1.grid(True, axis="x", ls=":", alpha=0.45)
 
     # Panel b: Penalty-matched raw vs group-adjusted half-sample stability (identical lam0=250, lamX=40)
@@ -254,10 +255,10 @@ def make_fig3_oracle_and_deconfounding():
                          arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.75))
 
     ax2.set_xlim(0.35, 1.05); ax2.set_ylim(-0.04, 1.06)
-    ax2.set_xlabel("Raw graph-Ridge module stability π (λ₀=250, λ_X=40)")
-    ax2.set_ylabel("Group-adjusted module stability π (λ₀=250, λ_X=40)")
-    ax2.set_title("b   Penalty-matched observational stability (50 Beer sensory targets)", loc="left", fontweight="bold")
-    ax2.legend(frameon=False, loc="lower left", fontsize=8.8)
+    ax2.set_xlabel("Raw graph-Ridge stability π")
+    ax2.set_ylabel("Group-adjusted stability π")
+    ax2.set_title("b   Penalty-matched stability", loc="left", fontweight="bold")
+    ax2.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=8.8)
     ax2.grid(True, ls=":", alpha=0.45)
 
     plt.tight_layout(h_pad=2.0)
@@ -270,7 +271,7 @@ def make_fig4_counterfactual_pareto():
         d5 = json.load(f)
     ci_map = d5["source_clustered_bootstrap_ci95"]
 
-    fig = plt.figure(figsize=(8.6, 7.6))
+    fig = plt.figure(figsize=(6.25, 7.3))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.1, 1.05], hspace=0.42, wspace=0.25)
     ax1 = fig.add_subplot(gs[0, :])
     ax2 = fig.add_subplot(gs[1, 0])
@@ -304,7 +305,7 @@ def make_fig4_counterfactual_pareto():
     ax1.set_ylim(-2, 106)
     ax1.set_xlabel("Mean number of modified chemical features ‖Δx‖₀ (held-out LOSO sources)")
     ax1.set_ylabel("Delivered indep. joint Top-1 + safe (% ↑)")
-    ax1.set_title("a   Held-out LOSO Beer Pareto frontier under independent frozen tree-ensemble evaluator", loc="left", fontweight="bold")
+    ax1.set_title("a   Joint attainment by edit count", loc="left", fontweight="bold")
     ax1.legend(frameon=False, loc="upper left", fontsize=8.2, ncol=1)
     ax1.grid(True, ls=":", alpha=0.45)
 
@@ -333,13 +334,13 @@ def make_fig4_counterfactual_pareto():
         ax3.scatter(v_opt, i + 0.14, facecolor="white", edgecolor=col, marker="o", s=48, lw=1.5, zorder=3, label="Optimizer post-reset accept" if i == 0 else None)
 
     ax2.set_yticks(y_c); ax2.set_yticklabels([l for _, l, _ in comp_rows]); ax2.invert_yaxis()
-    ax2.set_xlim(30, 108); ax2.set_xlabel("Independent RF-L1 stale non-increase (% ↑)")
-    ax2.set_title("b   Guard transfer (95% CI, 11 sources)", loc="left", fontweight="bold")
+    ax2.set_xlim(30, 108); ax2.set_xlabel("Defect-proxy non-increase (%)")
+    ax2.set_title("b   Defect-proxy transfer", loc="left", fontweight="bold")
     ax2.grid(True, axis="x", ls=":", alpha=0.45)
 
     plt.setp(ax3.get_yticklabels(), visible=False)
-    ax3.set_xlim(25, 108); ax3.set_xlabel("Joint target + proxy pass rate (% ↑)")
-    ax3.set_title("c   Joint target & proxy attainment (k=40)", loc="left", fontweight="bold")
+    ax3.set_xlim(25, 108); ax3.set_xlabel("Joint pass rate (%)")
+    ax3.set_title("c   Joint attainment at k=40", loc="left", fontweight="bold")
     ax3.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=8.1)
     ax3.grid(True, axis="x", ls=":", alpha=0.45)
 

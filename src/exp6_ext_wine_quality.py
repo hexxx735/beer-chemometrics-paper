@@ -1,15 +1,15 @@
 """
 Experiment 6: External Benchmark 1 — UCI Wine Quality (n=6,497, p=11, q=1, Red + White)
 =======================================================================================
-Zero-leakage validation across all three modules:
-6A. Prediction, Nested Adaptive Stacking, Exact Split-Conformal UQ, & Inner-OOF Ordinal
-    Calibration on unified 3 x 5 stratified outer splits (every model shares identical folds).
+Profile-disjoint validation of prediction and editing:
+6A. Prediction, Nested Adaptive Stacking, Profile-Level Split Conformal, and Inner-OOF
+    Ordinal Calibration on shared 3 x 5 stratified, profile-grouped outer splits.
 6B. Semi-Synthetic Oracle (30 trials, real Wine covariance + Red/White confounding) evaluating
     BOTH feature-level Group-Adjusted Ridge AND our Size-Normalized Module Selector (clustering
     free/total SO2 at |rho| >= 0.70), plus real-data Red/White-adjusted half-sample stability.
 6C. Held-Out-Source Sparse Counterfactual Quality Upgrade (100 low-quality wines: 50 Red +
     50 White, q <= 5 -> q >= 6.5) via 5-fold held-out source splits:
-    - All 100 source wines are strictly held out from both optimizer surrogate models AND a
+    - Each held-out source profile is excluded from both optimizer surrogate models and a
       separate independent frozen evaluator (RandomForest + GradientBoosting, never used inside
       the optimizer).
     - Benchmarks dense baselines, same-k Sparse Prototype baseline, and Proposed SMCE.
@@ -28,7 +28,7 @@ import pandas as pd
 import networkx as nx
 from scipy.stats import spearmanr, norm
 from scipy.optimize import minimize
-from sklearn.model_selection import RepeatedStratifiedKFold, KFold
+from sklearn.model_selection import KFold, StratifiedGroupKFold
 from sklearn.preprocessing import StandardScaler, PowerTransformer
 from sklearn.linear_model import Ridge, LogisticRegression
 from sklearn.cross_decomposition import PLSRegression
@@ -42,7 +42,7 @@ from xgboost import XGBRegressor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leakfree_protocol import (
-    spearman_matrix, outer_fold_bank, combine_banks, conformal_metrics, simplex_weights
+    spearman_matrix, outer_fold_bank, combine_banks, conformal_quantile, simplex_weights
 )
 
 warnings.filterwarnings("ignore")
@@ -65,11 +65,22 @@ def load_wine():
     return X, y, wtype, feat_cols
 
 
-def run_exp6a_prediction_ordinal_conformal(X, y, wtype):
+def profile_maxima(values, groups):
+    """One maximum residual per exact physicochemical profile."""
+    _, inverse = np.unique(groups, return_inverse=True)
+    maxima = np.zeros(int(inverse.max()) + 1)
+    np.maximum.at(maxima, inverse, values)
+    return maxima
+
+
+def run_exp6a_prediction_ordinal_conformal(X, y, groups):
     y_int = y.astype(int)
-    rskf = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)
-    splits = list(rskf.split(X, y_int))
     n_rep = 3
+    splits = [
+        split
+        for seed in range(42, 42 + n_rep)
+        for split in StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed).split(X, y_int, groups)
+    ]
 
     def median_fn(tr, ev):
         return np.full(len(ev), np.median(y[tr]))
@@ -114,7 +125,9 @@ def run_exp6a_prediction_ordinal_conformal(X, y, wtype):
     banks = {name: [] for name, _, _ in base_specs}
     for fi, (tr, te) in enumerate(splits):
         for name, fn, need_inner in base_specs:
-            banks[name].append(outer_fold_bank(fn, tr, te, cal_frac=0.20, n_inner=3, seed=fi, need_inner=need_inner))
+            banks[name].append(outer_fold_bank(
+                fn, tr, te, cal_frac=0.20, n_inner=3, seed=fi, need_inner=need_inner, groups=groups,
+            ))
         print(f"  Exp 6A fold {fi + 1}/15 done", flush=True)
 
     # Fixed Blend & Nested Adaptive Stacking on the EXACT SAME 3x5 outer folds!
@@ -132,13 +145,20 @@ def run_exp6a_prediction_ordinal_conformal(X, y, wtype):
 
     rows = []
     for name, blist in banks.items():
-        P_full = np.zeros((n_rep, len(y)))
-        covs, wids = [], []
+        P_full = np.full((n_rep, len(y)), np.nan)
+        row_covs, profile_covs, widths = [], [], []
         for i, (tr, te) in enumerate(splits):
             b = blist[i]
             P_full[i // 5, te] = b["P_te"].ravel()
-            c = conformal_metrics(y, te, b, alpha=0.10)
-            covs.append(c["cov_marginal"]); wids.append(c["width_marginal"])
+            cal = b["cal"]
+            cal_resid = np.abs(y[cal] - b["P_cal"].ravel())
+            test_resid = np.abs(y[te] - b["P_te_prop"].ravel())
+            radius = conformal_quantile(profile_maxima(cal_resid, groups[cal]), alpha=0.10)
+            row_covs.append(float(np.mean(test_resid <= radius)))
+            profile_covs.append(float(np.mean(profile_maxima(test_resid, groups[te]) <= radius)))
+            widths.append(2.0 * radius)
+        if not np.all(np.isfinite(P_full)):
+            raise RuntimeError("Every Wine row must have one prediction per outer CV repeat")
         maes = [mean_absolute_error(y, P_full[r]) for r in range(n_rep)]
         rmses = [np.sqrt(mean_squared_error(y, P_full[r])) for r in range(n_rep)]
         sps = [0.0 if np.isnan(spearmanr(y, P_full[r])[0]) else spearmanr(y, P_full[r])[0] for r in range(n_rep)]
@@ -148,8 +168,9 @@ def run_exp6a_prediction_ordinal_conformal(X, y, wtype):
             "mae_std": float(np.std(maes)),
             "rmse": float(np.mean(rmses)),
             "spearman": float(np.mean(sps)),
-            "split_conf90_cov": float(np.mean(covs)),
-            "split_conf90_width": float(np.mean(wids)),
+            "split_conf90_cov": float(np.mean(row_covs)),
+            "split_conf90_profile_cov": float(np.mean(profile_covs)),
+            "split_conf90_width": float(np.mean(widths)),
         })
     pred_df = pd.DataFrame(rows).sort_values("mae").reset_index(drop=True)
     W = np.array(stack_w)
@@ -194,7 +215,15 @@ def run_exp6a_prediction_ordinal_conformal(X, y, wtype):
                 "recall_g8": float(np.mean(r_g8)), "recall_g9": float(np.mean(r_g9)),
             })
 
-    return pred_df, pd.DataFrame(ord_rows), w_mean
+    fold_sizes = [
+        {
+            "test_rows": int(len(te)),
+            "test_profiles": int(np.unique(groups[te]).size),
+            "calibration_profiles": int(np.unique(groups[b["cal"]]).size),
+        }
+        for (_, te), b in zip(splits, banks[ET])
+    ]
+    return pred_df, pd.DataFrame(ord_rows), w_mean, fold_sizes
 
 
 def run_exp6b_deconfounding_and_oracle(X, y, wtype, feat_cols):
@@ -317,7 +346,7 @@ def run_exp6b_deconfounding_and_oracle(X, y, wtype, feat_cols):
     return oracle_df, attr_df, len(comps)
 
 
-def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
+def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols, groups):
     """
     Held-out-source 5-fold counterfactual upgrade (100 low-quality wines: 50 Red + 50 White, q <= 5)
     evaluated by a strictly separate independent frozen evaluator (RandomForest + GradientBoosting)
@@ -327,6 +356,8 @@ def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
     red_low = rng.choice(np.where((wtype == 0) & (y <= 5))[0], size=50, replace=False)
     white_low = rng.choice(np.where((wtype == 1) & (y <= 5))[0], size=50, replace=False)
     src_idx = np.concatenate([red_low, white_low])
+    if np.unique(groups[src_idx]).size != len(src_idx):
+        raise ValueError("Expected the prespecified Wine source rows to have distinct profiles")
 
     va_i = feat_cols.index("volatile acidity")
     so2_i = feat_cols.index("total sulfur dioxide")
@@ -347,11 +378,18 @@ def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
 
     records = {mk: [] for mk in method_keys}
     kf_src = KFold(n_splits=5, shuffle=True, random_state=42)
+    fold_sizes = []
 
     for fold_i, (_, te_pos) in enumerate(kf_src.split(src_idx)):
         held_out_global = src_idx[te_pos]
-        tr_mask = np.ones(len(y), dtype=bool)
-        tr_mask[held_out_global] = False
+        held_profiles = groups[held_out_global]
+        tr_mask = ~np.isin(groups, held_profiles)
+        if np.intersect1d(groups[tr_mask], held_profiles).size:
+            raise RuntimeError("Training contains a held-out Wine source profile")
+        fold_sizes.append({
+            "test_sources": int(len(held_out_global)),
+            "additional_profile_matches_removed": int((~tr_mask).sum() - len(held_out_global)),
+        })
         Xtr, ytr, wtr = X[tr_mask], y[tr_mask], wtype[tr_mask]
 
         # --- Optimizer Surrogate Models (strictly excluding held_out_global!) ---
@@ -517,15 +555,16 @@ def run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols):
             "mean_norm_mahal": float(dfm["mahal"].mean()),
             "mean_edit_L2_yj": float(dfm["l2"].mean()),
         })
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), fold_sizes
 
 
 def main():
     X, y, wtype, feat_cols = load_wine()
+    profiles, groups = np.unique(X, axis=0, return_inverse=True)
     print(f"Loaded UCI Wine Quality: n={len(y)}, p={len(feat_cols)}, Red={(wtype==0).sum()}, White={(wtype==1).sum()}")
 
-    pred_df, ord_df, w_mean = run_exp6a_prediction_ordinal_conformal(X, y, wtype)
-    print("\n=== Experiment 6A: UCI Wine Prediction & Exact Split-Conformal 90% UQ (Unified 3x5 CV) ===")
+    pred_df, ord_df, w_mean, pred_folds = run_exp6a_prediction_ordinal_conformal(X, y, groups)
+    print("\n=== Experiment 6A: UCI Wine Prediction & Profile-Level Split Conformal (3x5 CV) ===")
     print(pred_df.to_string(index=False))
     print("Nested stacking mean weights:", w_mean)
     print("\n=== Experiment 6A-2: Inner-OOF 7-Grade (3..9) Ordinal Tail Calibration ===")
@@ -537,7 +576,7 @@ def main():
     print("\n=== Experiment 6B-2: Real Wine Attribution (Raw vs Color-Adjusted, Penalty-Matched) ===")
     print(attr_df.to_string(index=False))
 
-    cf_df = run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols)
+    cf_df, cf_folds = run_exp6c_counterfactual_upgrade(X, y, wtype, feat_cols, groups)
     print("\n=== Experiment 6C: Held-Out-Source Sparse Wine Quality Upgrade (100 Wines, Independent Frozen Evaluator) ===")
     print(cf_df.to_string(index=False))
 
@@ -548,8 +587,12 @@ def main():
     cf_df.to_csv(os.path.join(RES_DIR, "exp6_wine_counterfactual.csv"), index=False)
     with open(os.path.join(RES_DIR, "exp6_wine_summary.json"), "w", encoding="utf-8") as f:
         json.dump({
-            "protocol": "Unified 3x5 stratified CV; exact 80/20 split conformal; inner-OOF ordinal cutpoints & stacking; "
-                        "5-fold held-out source counterfactuals with independent RF+GB+ET evaluator.",
+            "protocol": "3x5 stratified-group CV (seeds 42, 43, 44); 20% profile-group calibration "
+                        "and max absolute residual per profile; grouped 3-fold inner-OOF cutpoints and stacking; "
+                        "5-fold counterfactuals excluding source profiles from all fits with a separate RF+GB+ET evaluator.",
+            "n_unique_profiles": int(len(profiles)),
+            "prediction_folds": pred_folds,
+            "counterfactual_folds": cf_folds,
             "prediction": pred_df.to_dict(orient="records"),
             "stacking_weights_mean": w_mean,
             "ordinal": ord_df.to_dict(orient="records"),
