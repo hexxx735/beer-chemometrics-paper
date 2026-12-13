@@ -1,6 +1,6 @@
 # Structure-Constrained Multi-Output Learning, Conformal Uncertainty Quantification, and Defect-Constrained Sparse Counterfactual Editing for Chemical–Sensory Profiles
 
-**Author:** Xuewei He (Zhejiang A&F University, Hangzhou 311300, China)  
+**Author (First & Corresponding Author):** Xuewei He (School of Artificial Intelligence, Zhejiang A&F University, 666 Wusu Street, Lin'an District, Hangzhou 311300, Zhejiang, China)  
 **ORCID:** [0009-0001-8908-2246](https://orcid.org/0009-0001-8908-2246)  
 **Contact:** `3441472104@qq.com`
 
